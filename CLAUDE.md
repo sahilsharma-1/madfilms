@@ -23,41 +23,59 @@ Plain, short sentences. Workflows are labelled illustrative/example; outcomes ar
 | Route | Built from |
 |---|---|
 | `/` | `src/app/page.js`: section order lives here |
-| `/agents` | `Site/Hero`, `agents/AgentWorkforce`, `Site/ui` |
-| `/studio/madfilms` | `Site/Hero`, `Studio/VideoServices`, `Studio/Tracks`, `Studio/Showcase`, `Studio/Enquiry` |
-| `/studio/automate`, `/studio/reality` | `Site/Hero` and `Site/ui`; copy in `src/data/services.js` |
-| `/api/enquiry` | MAD Films form, sent through Resend |
-| `/api/videos` | Vimeo showcase. No longer used by any page |
-
-## Shared design (`src/components/Site/`)
-
-- `site.css`: theme tokens and every `.s-*` style. Loaded once in `src/app/layout.js`; each page's `<main>` has class `s`.
-- `Hero.jsx`: headline plus tilted glass screen. `ui.jsx`: `Cards`, `Rows`, `Steps`, `Tools`, `Faq`, `Strip`, `Cta`, `Btn`. `Band.jsx`: wide film banner. `FilmDialog.jsx`: Vimeo pop-up.
-- `src/data/services.js`: company services (also the nav menu), all video types, and the Automate and Reality copy.
-- Navbar: `components/MAD COMPANY/Navbar.jsx` (space in folder name). Footer: `components/home/Footer.jsx`.
+| `/agents` | `home/AgentLibrary`, `AgentExtras`, `CTA`; data in `home/agentsData.js` |
+| `/studio/madfilms` | `components/Studio/*`: light page built as a video timeline (see below) |
+| `/studio/automate` | `components/Automate/*` (dark, pastel gradient text) |
+| `/studio/reality` | `components/Reality/*` (AR/VR/3D, dark) plus `Madfilms/Reels` |
+| `/api/videos` | `src/lib/vimeo.js`: Vimeo showcase. No longer used by any page |
 
 ## Homepage sections, top to bottom
 
-`Hero`, `Cards` (company services), `Automate` (`#automate`), `CustomAI` (`#custom`), `Packages` (`#packages`, `#saas`), `Band` (MAD Films), `Work` (`#work`), `Process` (`#process`), `Strip`, `RoiAndContact` (`#contact`), `Footer`.
-`Automate`, `CustomAI`, `Packages`, `Work`, `Process`, `RoiAndContact` are in `components/home3/Home3.jsx`; copy in `home3/data.js` or inline.
+All in `components/home3/Home3.jsx` unless noted. Copy is in `home3/data.js` or inline; styles in `home3/home3.css`.
 
-## Visual style (whole site)
+1. `HeroX`: black hero, animated headline, particle ribbon (canvas)
+2. `Cards`: 8 tall cards; the `CARDS` and `CARD_IMG` lists are in Home3.jsx
+3. `VideoBand`: Vimeo embed; its ID is the `VIDEO_ID` inside the function (the exported top-level `VIDEO_ID` is an unused placeholder)
+4. `CustomAI` (`#custom`): "Not another AI tool"
+5. `AgentWorkforce` (`#workers`, `components/agents/`): industry tabs, categories, agent cards, detail panel. Data: `src/data/agents.js` (20 agents), `src/data/industries.js`. Styles: `workforce.css`
+6. `Automate` (`#automate`): task tabs from `TASKS`
+7. `HowCustom`
+8. `Packages` (`#packages`, `#saas`)
+9. `StudioIntro`
+10. `MadFilmsBand` (`#madfilms`, `home2/Sections2.jsx`): includes `VimeoFeature`, showing the first three films in `src/data/films.js`
+11. `Journey` (`#about`)
+12. `Work` (`#work`)
+13. `Process` (`#process`)
+14. `RoiAndContact` (`#contact`)
+15. `home/Footer.jsx`
 
-Owner's reference is a mockup: light and airy, soft blue, lavender and peach glows, navy text, Onest font, headline second line in a blue-to-violet gradient, orange main button and small labels, navy pill buttons, white rounded photo cards with a line icon and round arrow. Do not copy the mockup's invented claims (view counts, client logos).
+## Visual style (homepage and MAD Films)
 
-## Other shared pieces
+Owner's reference: https://sahil-sharma-portfolio.vercel.app, "decent and aesthetic, like Accenture".
+Black, cream and white sections with one violet accent (#7a2be8 on light, #b98aff on dark). Hero titles in bold uppercase Inter; section headings in Fraunces with the last words in violet italics (`<em>`). Small label with a short line above headings, thin rules, square corners, muted photos that gain colour on hover. Fonts are in `src/app/fonts.js`. Avoid loud full-colour sections.
 
+## MAD Films page
+
+- Scrolling moves a playhead along a fixed timeline (`Timeline.jsx`). Its `TRACKS` ids must match section ids. Phones get a progress bar and service menu.
+- `Hero.jsx` (resizable reel, headline wraps around it), `Tracks.jsx` (five service demos), `Showcase.jsx` (films, case studies, process), `Enquiry.jsx`.
+- Styles in `studio.css`, scoped under `.st`. See "Visual style".
 - Films are hand-picked in `src/data/films.js`; posters and light clips are in `/public/films/`. Keep clips under about 3 MB.
-- Agents: `src/data/agents.js` (20) and `src/data/industries.js`. The grid shows 8 first, then "Show all".
-- In `home3.css` and `workforce.css` the last block is the current theme and overrides earlier ones; edit that block.
+
+## Shared pieces
+
+- Navbar: `components/MAD COMPANY/Navbar.jsx` (space in folder name). On the homepage it is `adaptive`: it reads `data-tone="light|dark"` from the section beneath, so every homepage section needs that attribute.
+- CSS scopes: `.mx` (`home.css`), `.h2` (`home2.css`), `.m3-*` (`home3.css`), `.wf-*` (`workforce.css`). Later blocks in `home3.css` and `studio.css` override earlier ones; edit the last block.
 - Photos: `src/data/imagery.js` maps slots to `/public/media/<n>.jpg`, then a Pexels URL. Used through `<Photo slot="hr" />`.
-- Respect reduced motion. Vercel is case-sensitive: the folder is `/images/Carousel/`, capital C.
+- Motion helpers: `home/shared.jsx` (`EASE`, `useLive`, `useStepper`); `Reveal` and `Head` from Home3.jsx. Respect reduced motion.
+- Vercel is case-sensitive: the folder is `/images/Carousel/`, capital C.
 
 ## Easy to edit the wrong file
 
-These are NOT rendered anywhere (older versions):
+These are NOT rendered anywhere (older homepage versions), so edits to them do not show on the site:
 
-- `home2/`: every component (`home2.css` is still loaded by the homepage)
-- `home/`: everything except `Footer`, `shared.jsx` and whatever live files import from there
-- `home3/Home3.jsx`: every section not listed above (`HeroX`, `VideoBand`, `HowCustom`, `StudioIntro`, `Journey`, ...)
-- `Madfilms/`, `Automate/`, `Reality/`: the old pages
+- `home2/`: `AgentsExplorer`, `Hero2`, `CompanyStory`, `Sections1`, `agentsData2.js` and their CSS. In `Sections2`, only `MadFilmsBand` is used.
+- `home/`: everything except `AgentLibrary`, `AgentExtras`, `CTA`, `Footer`, `shared.jsx`, `content.js`, `agentsData.js`, `home.css`
+- `home3/Home3.jsx`: `Hero3` and `Workers`
+- `Madfilms/`: everything except `Reels` (used by MAD Reality). The old Films page
+
+The live equivalent of `AgentsExplorer` is `Automate` in Home3.jsx.

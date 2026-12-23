@@ -1,9 +1,8 @@
 "use client";
 import { useState } from "react";
 import { BOOKING_URL, EMAIL, mailto, whatsappHref } from "@/data/contact";
-import { VIDEO_SERVICES } from "@/data/services";
 
-const SERVICES = [...VIDEO_SERVICES.map((v) => v.title), "AI or automation", "Something else"];
+const SERVICES = ["Film & edit", "Motion", "3D & AI", "Social & UGC", "Decks & design", "Not sure yet"];
 
 export default function Enquiry() {
   const [state, setState] = useState("idle"); // idle | sending | sent | mail
@@ -24,10 +23,10 @@ export default function Enquiry() {
     window.location.href = href;
   };
   return (
-    <section id="contact" className="s-sec st-contact" aria-labelledby="st-contact-t">
-      <div className="s-wrap st-contact-grid">
+    <section id="contact" className="st-sec st-contact" data-tone="light" aria-labelledby="st-contact-t">
+      <div className="st-wrap st-contact-grid">
         <div>
-          <div><p className="s-eyebrow">Contact</p><h2 id="st-contact-t">What should <em>we make?</em></h2></div>
+          <div><p className="st-eyebrow">Contact</p><h2 id="st-contact-t">What should <em>we make?</em></h2></div>
           <p>Tell us a little and we will reply by email.</p>
           <ul>
             <li><a href={mailto("Project enquiry")}>{EMAIL}</a></li>
@@ -44,7 +43,7 @@ export default function Enquiry() {
             <label>Deadline<input name="deadline" maxLength={100} /></label>
             <label className="wide">Project details<textarea name="details" required rows={4} maxLength={4000} /></label>
             <input name="company_site" tabIndex={-1} autoComplete="off" aria-hidden className="st-trap" />
-            <button type="submit" className="s-btn s-btn-orange" disabled={state === "sending"}>{state === "sending" ? "Sending…" : "Send enquiry"}</button>
+            <button type="submit" className="st-btn" disabled={state === "sending"}>{state === "sending" ? "Sending…" : "Send enquiry"}</button>
             {state === "mail" && <p role="status">Your email app should have opened with these details, ready to send. If not, <a href={link}>open it here</a> or write to {EMAIL}.</p>}
           </form>
         )}
