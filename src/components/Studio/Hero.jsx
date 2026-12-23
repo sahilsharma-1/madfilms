@@ -5,6 +5,7 @@ import { ArrowRight, Pause, Play } from "lucide-react";
 import { useReducedMotion } from "framer-motion";
 
 const FOCUS = [
+  ["explain", "Explain", "& Train", "/films/750621517.webp"],
   ["edit", "Film", "& Edit", "/media/13.jpg"],
   ["motion", "Motion", "& Titles", "/films/1210987416.webp"],
   ["space", "3D", "& AI", "/films/human.webp"],
@@ -80,9 +81,9 @@ export default function Hero() {
           {[["tl", -1, -1], ["tr", 1, -1], ["br", 1, 1]].map(([c, sx, sy]) => <i key={c} className={`st-h st-h-${c}`} data-sx={sx} data-sy={sy} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} />)}
           <button type="button" className="st-h st-h-bl" role="slider" aria-label="Resize the reel" aria-valuemin={26} aria-valuemax={100} aria-valuenow={Math.round(w)} onKeyDown={key} data-sx={-1} data-sy={1} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}><b>Drag me</b></button>
         </div>
-        <p className="st-eyebrow">Film / Motion / 3D / Social / Design</p>
+        <p className="st-eyebrow">Explainers / Training / Motion / 3D / Social</p>
         <h1 id="st-h1">We make ideas <em>move.</em></h1>
-        <p className="st-hero-lead">MAD Films is the creative studio inside MAD Company. One team for film, motion, 3D, social and design.</p>
+        <p className="st-hero-lead">MAD Films is the video studio inside MAD Company. We make SaaS explainers, corporate training videos and infographic films, with one team for film, motion, 3D, social and design.</p>
         <a href="#contact" className="st-go">Start a project <i><ArrowRight size={16} /></i></a>
       </div>
       <ul className="st-wrap st-focus">

@@ -45,7 +45,7 @@ export function MadFilmsBand() {
   // Concept tiles instead of photo thumbnails: icon + name + one plain line each. No client claims.
   const items = [
     [Film, "Video editing", "Cuts, pacing and polish for brand and product videos."],
-    [Layers, "Motion graphics", "Animated identities, explainers and title sequences."],
+    [Layers, "Explainers and training", "SaaS explainers, corporate training and infographic videos."],
     [Smartphone, "UGC", "Creator-style content made for social feeds."],
     [Box, "3D", "Product visuals and scenes built in three dimensions."],
     [Sparkles, "AI video", "Generated and AI-assisted footage for ideas that need speed."],
