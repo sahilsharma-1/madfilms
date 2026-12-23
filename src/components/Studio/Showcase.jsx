@@ -13,7 +13,7 @@ export function Films() {
   return (
     <section id="films" className="st-sec st-index" data-tone="light" aria-labelledby="st-films-t">
       <div className="st-wrap">
-        <div><p className="st-eyebrow">Selected films</p><h2 id="st-films-t">Frames <em>that move.</em></h2></div>
+        <div><p className="st-eyebrow">Our work</p><h2 id="st-films-t">Frames <em>that move.</em></h2></div>
         <div className="st-index-grid">
           <ol>
             {FILMS.map((x, k) => (

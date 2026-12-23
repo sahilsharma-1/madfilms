@@ -10,7 +10,7 @@ Commands: `npm run dev`, `npm run build`, `npm run lint`. No tests.
 - Offers: AI agents, business automation, software/SaaS, data, and creative (motion, 3D, AI video, UGC, product films).
 - Packages: MAD START (one workflow), MAD GROW (several), MAD ENTERPRISE (custom system). SaaS items are marked "Coming soon".
 - MAD Studio / MAD Films is the creative arm: "Technology should work. Ideas should move."
-- MAD Films leads with three video services: SaaS explainers, corporate training videos and infographic/data videos (owner's focus from Dec 2026). Films packages (One film, Training series, Video partner) show no prices: each project gets a fixed quote.
+- MAD Films leads with four video services, listed by buyer: SaaS explainers (product demos and launches), training videos (onboarding and HR), factory and industrial films (safety, process, plant tours) and infographic videos (reports and data) (owner's focus from Dec 2026). Films packages (One film, Training series, Video partner) show no prices: each project gets a fixed quote.
 - Main conversion is email to hello@madcompany.in ("Talk to MAD"). madcompany.co does not accept mail; never use it.
 - Contact details, booking link, WhatsApp and social URLs all live in `src/data/contact.js`. Empty values hide their buttons.
 - The MAD Films page has an enquiry form. `/api/enquiry` sends through Resend when `RESEND_API_KEY` and `ENQUIRY_FROM` are set; otherwise the form opens the visitor's email app.
@@ -59,7 +59,7 @@ Black, cream and white sections with one violet accent (#7a2be8 on light, #b98af
 
 - Scrolling moves a playhead along a fixed timeline (`Timeline.jsx`). Its `TRACKS` ids must match section ids. Phones get a progress bar and service menu.
 - `Hero.jsx` (resizable reel, headline wraps around it), `Explain.jsx` (`Explain`: SaaS, training and infographic services, right after the hero; `Plans`: packages, before the enquiry form), `Tracks.jsx` (five service demos), `Showcase.jsx` (films, case studies, process), `Enquiry.jsx`.
-- Section order: Hero, Explain, Edit, Motion, Space, Social, Decks, Films, Work, Process, Plans, Enquiry. The timeline has six lanes, so `--tl` is 8.55rem on desktop.
+- Section order: Hero, Films ("Our work"), Explain, Edit, Motion, Space, Social, Decks, Work, Process, Plans, Enquiry. The timeline puts every clip in one shared lane, so `--tl` is 3.3rem on desktop. The page uses `<Footer films />`, which swaps the Solutions and Industries columns for MAD Films links; other pages keep the default footer.
 - Styles in `studio.css`, scoped under `.st`. See "Visual style".
 - Films are hand-picked in `src/data/films.js`; posters and light clips are in `/public/films/`. Keep clips under about 3 MB.
 

@@ -276,3 +276,9 @@ html:has(.st){scroll-behavior:smooth;scroll-padding-top:4rem}
   .st-plan-grid{grid-template-columns:repeat(3,1fr)}
 }
 @media(min-width:900px) and (min-height:640px){.st{--tl:8.55rem}}
+/* Slim timeline: one shared lane, so the bar takes about a third of the old height. */
+@media(min-width:900px) and (min-height:640px){
+  .st{--tl:3.3rem}
+  .st-tl-names{display:flex;flex-direction:column}.st-tl-names span:not(.st-tl-code){height:1.5rem;border-top:1px solid #ffffff14}
+  .st-tl-lane{height:1.5rem}.st-tl-clip{font-size:.66rem}
+}

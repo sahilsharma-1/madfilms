@@ -79,16 +79,19 @@ export default function Timeline() {
   return (
     <>
       <nav className="st-tl" aria-label="Services timeline">
-        <div className="st-tl-names" aria-hidden><span ref={code} className="st-tl-code">00:00:00:00</span>{TRACKS.map((t) => <span key={t.id} data-on={now === t.id ? 1 : 0}>{t.name}</span>)}</div>
+        <div className="st-tl-names" aria-hidden><span ref={code} className="st-tl-code">00:00:00:00</span><span data-on={current ? 1 : 0}>{current?.name || "MAD Films"}</span></div>
         <div className="st-tl-lanes" ref={lanes}>
           <div className="st-tl-ruler" onPointerDown={scrub} onPointerMove={scrub}>
             {MARKS.map(([id, name]) => clips[id] && <button key={id} type="button" onClick={() => go(id)} onPointerDown={(e) => e.stopPropagation()} style={{ left: `${clips[id].a * 100}%` }}>{name}</button>)}
           </div>
+          {/* Sections never overlap, so every clip shares one lane and the bar stays slim. */}
+          <div className="st-tl-lane">
           {TRACKS.map((t) => (
-            <div key={t.id} className="st-tl-lane">
+            <span key={t.id}>
               {clips[t.id] && <button type="button" onClick={() => go(t.id)} aria-label={`Go to ${t.name}`} aria-current={now === t.id ? "true" : undefined} className="st-tl-clip" style={{ left: `${clips[t.id].a * 100}%`, width: `${(clips[t.id].b - clips[t.id].a) * 100}%`, background: t.color, color: t.ink }}>{t.name}</button>}
-            </div>
+            </span>
           ))}
+          </div>
           <i ref={head} className="st-tl-head" aria-hidden />
         </div>
       </nav>
