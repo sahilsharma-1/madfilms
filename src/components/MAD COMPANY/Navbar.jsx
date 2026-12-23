@@ -9,7 +9,7 @@ import { INDUSTRIES } from "../home/content";
 // Every target is a real route or a homepage anchor. Studio pages render this bar with no props (always dark);
 // the homepage passes `adaptive` and the bar flips between dark and light depending on the section beneath it.
 const LINKS = [
-  { label: "Solutions", href: "/#capabilities" },
+  { label: "Solutions", href: "/#custom" },
   { label: "What We Automate", href: "/#automate" },
   { label: "Packages", href: "/#packages" },
   { label: "Work", href: "/#work" },
@@ -17,10 +17,10 @@ const LINKS = [
   { label: "About", href: "/#about" },
 ];
 const SOLUTIONS = [
-  { name: "AI Agents", line: "Custom agents for the work your teams do.", href: "/#automate" },
+  { name: "AI Agents", line: "Custom agents for the work your teams do.", href: "/#workers" },
   { name: "Business Automation", line: "Workflows that take repetitive work off your team.", href: "/#automate" },
   { name: "SaaS & Software", line: "Products and software built around your business.", href: "/#packages" },
-  { name: "Data & Intelligence", line: "Analytics and systems shaped around your data.", href: "/#capabilities" },
+  { name: "Data & Intelligence", line: "Analytics and systems shaped around your data.", href: "/#custom" },
   { name: "Creative & Motion", line: "Motion, 3D, product films and creative technology.", href: "/#madfilms" },
   { name: "UGC & Content", line: "Creator content and stories for social channels.", href: "/#madfilms" },
 ];
@@ -76,7 +76,7 @@ export default function Navbar({ adaptive = false }) {
         className={`border-b backdrop-blur-xl backdrop-saturate-150 transition-colors duration-500 ${T.solid} ${T.edge}`}>
         <div className="mx-auto flex h-16 max-w-[90rem] items-center justify-between px-5 md:px-8 xl:px-12">
           <Link href="/" aria-label="MAD Company home" className="flex items-center">
-            <Image src="/images/MAD FILMS LOGO.png" alt="MAD" width={180} height={60} priority className={`h-9 w-auto transition ${adaptive && light && !mobile ? "invert" : ""}`} />
+            <Image src={adaptive && light && !mobile ? "/images/mad-logo-light.png" : "/images/mad-logo-dark.png"} alt="MAD" width={556} height={240} priority className="h-10 w-auto" />
           </Link>
 
           <nav aria-label="Primary" className="hidden items-center gap-0.5 lg:flex">
@@ -118,7 +118,7 @@ export default function Navbar({ adaptive = false }) {
                     ))}
                     {menu === "ind" && INDUSTRIES.map((c) => (
                       <li key={c.id}>
-                        <Link href="/#industries" onClick={() => pickIndustry(c.id)} className={`group block rounded-xl px-4 py-3 transition-colors ${T.hover}`}>
+                        <Link href="/#workers" onClick={() => pickIndustry(c.id)} className={`group block rounded-xl px-4 py-3 transition-colors ${T.hover}`}>
                           <span className="flex items-center justify-between text-[15px] font-medium">{c.name}<ArrowUpRight size={14} className="opacity-0 transition group-hover:opacity-60" /></span>
                           <span className={`mt-0.5 block text-sm leading-snug ${T.sub}`}>{c.caps.slice(0, 2).join(", ")}</span>
                         </Link>

@@ -1,6 +1,7 @@
 "use client";
 import { ArrowRight } from "lucide-react";
 import { Reveal } from "../home3/Home3";
+import { mailto } from "@/data/contact";
 
 const INPUTS = ["Your data", "Your tools", "Your rules", "Your team"];
 
@@ -11,7 +12,7 @@ export default function CustomAgentCTA() {
         <p className="wf-eyebrow-on-dark">Custom agents</p>
         <h3>Don&rsquo;t see your workflow?</h3>
         <p>Bring us the work. We&rsquo;ll build the AI that does it.</p>
-        <a className="wf-btn" href="mailto:hello@madcompany.co?subject=Build%20my%20agent">Build My Agent <ArrowRight size={16} aria-hidden /></a>
+        <a className="wf-btn" href={mailto("Build my agent")}>Build My Agent <ArrowRight size={16} aria-hidden /></a>
       </div>
       <ol className="wf-formula" aria-label="Your data, tools, rules and team together make your MAD agent">
         {INPUTS.map((x, i) => (

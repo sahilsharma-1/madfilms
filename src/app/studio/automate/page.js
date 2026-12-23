@@ -9,6 +9,12 @@ import FAQ from "../../../components/Automate/FAQ";
 import CTA from "../../../components/Automate/CTA";
 import Footer from "@/components/home/Footer";
 
+export const metadata = {
+  title: "MAD Automate",
+  description: "AI agents, voice agents and n8n workflows that take repetitive work off your team.",
+  alternates: { canonical: "/studio/automate" },
+};
+
 export default function AutomatePage() {
   return (
     <main className="bg-[#060608] font-body">

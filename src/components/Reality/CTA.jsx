@@ -1,4 +1,5 @@
 import { ArrowUpRight, PhoneCall } from "lucide-react";
+import { callHref, mailto } from "@/data/contact";
 
 export default function CTA() {
   return (
@@ -25,14 +26,14 @@ export default function CTA() {
         </p>
         <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
           <a
-            href="mailto:hello@madcompany.co"
+            href={mailto("Start an AR/VR project")}
             className="inline-flex items-center gap-2 rounded-full bg-black px-7 py-3.5 font-body text-sm font-semibold text-white transition hover:bg-black/80"
           >
             Start a project
             <ArrowUpRight size={16} />
           </a>
           <a
-            href="#"
+            href={callHref}
             className="inline-flex items-center gap-2 rounded-full border border-white/40 bg-white/10 px-7 py-3.5 font-body text-sm font-semibold text-white backdrop-blur transition hover:bg-white/20"
           >
             <PhoneCall size={16} />

@@ -23,7 +23,7 @@ export const metadata = {
 };
 
 const jsonLd = [
-  { "@context": "https://schema.org", "@type": "Organization", name: "MAD Company", url: SITE, description: DESCRIPTION, email: "hello@madcompany.co" },
+  { "@context": "https://schema.org", "@type": "Organization", name: "MAD Company", url: SITE, description: DESCRIPTION, email: "hello@madcompany.in" },
   { "@context": "https://schema.org", "@type": "WebSite", name: "MAD Company", url: SITE },
 ];
 

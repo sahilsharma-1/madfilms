@@ -16,7 +16,7 @@ export const IMG = {
   hero:        slot(1, "Business leader", px(1239291, 1400), "A business leader reviewing a report", "50% 25%"),
   executive:   slot("executive", "Executive", px(2379004), "A leadership team reviewing work together"),
   hr:          slot(2, "Recruiter", px(3184291), "A recruiter in conversation with a candidate"),
-  finance:     slot(3, "Finance professional", px(3184663), "A finance team reviewing documents"),
+  finance:     slot(15, "Finance professional", px(3184663), "A finance team reviewing documents"),
   procurement: slot(4, "Procurement lead", px(3756679), "A team collaborating over a purchase decision"),
   sales:       slot(5, "Sales professional", px(1043471), "A salesperson on a call with a client", "50% 30%"),
   marketing:   slot(6, "Marketing lead", px(3184359), "A marketing team in a modern workspace"),

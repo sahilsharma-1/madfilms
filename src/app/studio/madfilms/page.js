@@ -1,37 +1,44 @@
-import Navbar from "../../../components/MAD COMPANY/Navbar";
-import Hero from "../../../components/Madfilms/Hero";
-import IntroSection from "../../../components/Madfilms/IntroSection";
-import CapabilitiesStrip from "../../../components/Madfilms/CapabilitiesStrip";
-import VideoShowcase from "../../../components/Madfilms/VideoShowcase";
-import Stats from "../../../components/Madfilms/Stats";
-import OurCases from "../../../components/Madfilms/OurCases";
-import Benefits from "../../../components/Madfilms/Benefits";
-import Team from "../../../components/Madfilms/Team";
-import FAQ from "../../../components/Madfilms/FAQ";
-import CTASection from "../../../components/Madfilms/CTASection";
-// import HomeFooter from "@/components/MAD COMPANY/HomeFooter";
-import Reels from "../../../components/Madfilms/Reels";
-// import ClientLogos from "@/components/MAD COMPANY/ClientLogos";
-import Campaigns from "../../../components/Madfilms/Campaigns";
+import { Bricolage_Grotesque, Instrument_Sans } from "next/font/google";
+import Navbar from "@/components/MAD COMPANY/Navbar";
+import Footer from "@/components/home/Footer";
+import Timeline from "@/components/Studio/Timeline";
+import Hero from "@/components/Studio/Hero";
+import { Edit, Motion, Space, Social, Decks } from "@/components/Studio/Tracks";
+import { Films, Work, Process } from "@/components/Studio/Showcase";
+import Enquiry from "@/components/Studio/Enquiry";
+import "@/components/home/home.css";
+import "@/components/Studio/studio.css";
 
+const display = Bricolage_Grotesque({ variable: "--font-st-display", subsets: ["latin"], axes: ["wdth", "opsz"] });
+const text = Instrument_Sans({ variable: "--font-st-text", subsets: ["latin"] });
+
+const TITLE = "MAD Films";
+const DESCRIPTION = "Film, motion, 3D, social and design from MAD Company. We make ideas move.";
+export const metadata = {
+  metadataBase: new URL("https://madcompany.in"),
+  title: TITLE,
+  description: DESCRIPTION,
+  alternates: { canonical: "/studio/madfilms" },
+  openGraph: { title: TITLE, description: DESCRIPTION, url: "/studio/madfilms", images: ["/films/og.jpg"] },
+};
+
+// The page is a timeline. Section ids below are the ones listed in Studio/Timeline.jsx.
 export default function MadfilmsPage() {
   return (
-    <main className="bg-black">
-      <Navbar/>
-       <Hero/>
-      <CapabilitiesStrip />
-       {/* <ClientLogos /> */}
-      <Reels/>
-      <IntroSection />
-      <OurCases />
-      <Campaigns />
-      {/* <VideoShowcase /> */}
-      <Stats />
-      <Benefits />
-      {/* <Team /> */}
-      <FAQ />
-      <CTASection />
-      {/* <HomeFooter />  */}
+    <main className={`st ${display.variable} ${text.variable}`}>
+      <Navbar adaptive />
+      <Hero />
+      <Edit />
+      <Motion />
+      <Space />
+      <Social />
+      <Decks />
+      <Films />
+      <Work />
+      <Process />
+      <Enquiry />
+      <div className="mx st-foot"><Footer /></div>
+      <Timeline />
     </main>
   );
 }

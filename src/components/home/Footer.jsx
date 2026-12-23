@@ -1,19 +1,20 @@
 import Link from "next/link";
 import { FaLinkedin, FaYoutube, FaInstagram } from "react-icons/fa6";
-import { INDUSTRIES, EMAIL } from "./content";
+import { EMAIL, SOCIAL } from "@/data/contact";
+import { INDUSTRIES } from "@/data/industries";
 
-// Set real profile URLs here. Entries left as "#" are not rendered, so no dead links ship.
+// Profile URLs come from src/data/contact.js. Empty ones are not rendered.
 const SOCIALS = [
-  { icon: FaLinkedin, label: "LinkedIn", href: "#" },
-  { icon: FaYoutube, label: "YouTube", href: "#" },
-  { icon: FaInstagram, label: "Instagram", href: "#" },
-].filter((s) => s.href && s.href !== "#");
+  { icon: FaLinkedin, label: "LinkedIn", href: SOCIAL.linkedin },
+  { icon: FaYoutube, label: "YouTube", href: SOCIAL.youtube },
+  { icon: FaInstagram, label: "Instagram", href: SOCIAL.instagram },
+].filter((s) => s.href);
 const COMPANY = [["Work", "/#work"], ["About", "/#about"], ["Careers", `mailto:${EMAIL}?subject=Careers`], ["Contact", "/#contact"]];
 const SOLUTIONS = [
-  ["AI Agents", "/#agents"],
-  ["Business Automation", "/#agents"],
+  ["AI Agents", "/#workers"],
+  ["Business Automation", "/#automate"],
   ["SaaS & Software", "/#packages"],
-  ["Data & Intelligence", "/#capabilities"],
+  ["Data & Intelligence", "/#custom"],
   ["Creative & Motion", "/#madfilms"],
   ["UGC & Content", "/#madfilms"],
 ];
@@ -39,7 +40,7 @@ export default function Footer() {
             )}
           </div>
           <Col title="Solutions">{SOLUTIONS.map(([label, href]) => <A key={label} href={href}>{label}</A>)}</Col>
-          <Col title="Industries">{INDUSTRIES.map((s) => <A key={s.id} href="/#industries">{s.name}</A>)}</Col>
+          <Col title="Industries">{INDUSTRIES.filter((s) => s.id !== "all").slice(0, 7).map((s) => <A key={s.id} href="/#workers">{s.label}</A>)}</Col>
           <Col title="Company">{COMPANY.map(([l, h]) => <A key={l} href={h}>{l}</A>)}</Col>
         </div>
       </div>

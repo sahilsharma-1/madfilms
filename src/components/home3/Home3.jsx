@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, Check } from "lucide-react";
 import { Photo } from "../home2/ui";
-import { IMG } from "@/data/imagery";
+import { mailto } from "@/data/contact";
 import { EASE } from "../home/shared";
 import { TASKS, WORKERS, PACKAGES, SAAS, JOURNEY, STEPS, INTEGRATIONS, WORKS } from "./data";
 import "./home3.css";
@@ -35,7 +35,7 @@ export function Hero3() {
           <ol className="m3-trail" aria-label="How it works"><li>Your business</li><li>MAD AI</li><li>Understand</li><li>Work</li><li>Report</li><li><b>You approve</b></li></ol>
         </div>
         <div className="m3-hero-visual">
-          <Image src="/carousel/1.jpg" alt="A business leader reviewing work in an office" fill priority sizes="(max-width: 900px) 100vw, 46vw" className="m3-cover" />
+          <Image src="/images/Carousel/1.jpg" alt="A business leader reviewing work in an office" fill priority sizes="(max-width: 900px) 100vw, 46vw" className="m3-cover" />
           <div className="m3-hero-card" style={{ "--d": d.dark, "--s": d.soft }}>
             <div className="m3-card-top"><small>Example workflow</small><AnimatePresence mode="wait"><motion.b key={d.id} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.3 }}>{d.label}</motion.b></AnimatePresence></div>
             <ul>{d.steps.map((s, k) => <motion.li key={d.id + k} initial={{ opacity: 0.2 }} animate={{ opacity: 1 }} transition={{ delay: k * 0.35 }}><i />{s}</motion.li>)}</ul>
@@ -173,7 +173,7 @@ export function Process() {
 }
 
 export function RoiAndContact() {
-  const paths = [["Automate my workflow", "Automate%20my%20workflow"], ["Build my product", "Build%20my%20product"], ["Create my content", "Create%20my%20content"]];
+  const paths = ["Automate my workflow", "Build my product", "Create my content"];
   return (
     <>
       <section className="m3-sec m3-warm" data-tone="light" aria-labelledby="m3-roi">
@@ -181,8 +181,8 @@ export function RoiAndContact() {
       </section>
       <section id="contact" className="m3-sec m3-dark m3-cta" data-tone="dark" aria-labelledby="m3-ct">
         <div className="m3-wrap"><p className="m3-eyebrow">Talk to MAD</p><h2 id="m3-ct" className="m3-big">What should we build for you?</h2><p className="m3-lead on-dark">Tell us the work you want to automate, the product you want to build, or the story you want to tell.</p>
-          <div className="m3-paths">{paths.map(([l, s]) => <a key={l} href={`mailto:hello@madcompany.co?subject=${s}`}>{l.toUpperCase()} <ArrowRight size={15} /></a>)}</div>
-          <a href="mailto:hello@madcompany.co" className="m3-btn m3-btn-light">Talk to MAD <ArrowRight size={16} /></a></div>
+          <div className="m3-paths">{paths.map((l) => <a key={l} href={mailto(l)}>{l.toUpperCase()} <ArrowRight size={15} /></a>)}</div>
+          <a href={mailto("Talk to MAD")} className="m3-btn m3-btn-light">Talk to MAD <ArrowRight size={16} /></a></div>
       </section>
     </>
   );
@@ -190,7 +190,7 @@ export function RoiAndContact() {
 
 /* ---------- Accenture-style black opening: animated headline over a moving gradient, then tall editorial cards, then the company video ---------- */
 export const VIDEO_ID = "76979871"; // PLACEHOLDER Vimeo id. Replace with MAD's own video id.
-// Card images: save Shutterstock files as /public/carousel/c1.jpg ... c8.jpg. Until then each card shows its gradient.
+// Card images are set in CARD_IMG below.
 const CARDS = [
   { k: "AI & Automation", t: "Agents that take repetitive work off your team", d: "Resume screening, lead research, invoices, support and reporting. Built around your workflow, with your people approving.", href: "#automate", img: "c1", a: "#8a2342", b: "#1b2a5a" },
   { k: "Custom AI", t: "An AI system built around your data and rules", d: "Not another tool. Agents connected to your data, your tools, your rules and the way your team works.", href: "#custom", img: "c2", a: "#1f4fa8", b: "#0a1330" },
@@ -202,16 +202,7 @@ const CARDS = [
   { k: "How we work", t: "You bring the problem. We build the solution.", d: "Six clear steps from describing the job to launching it and improving it.", href: "#process", img: "c8", a: "#b88a2c", b: "#1a1206" },
 ];
 
-const FALL = { c1: ["/images/Carousel/1.jpg", IMG.hr.remote], c2: ["/carousel/2.jpg", IMG.it.remote], c3: ["/carousel/3.jpg", IMG.finance.remote], c4: ["/carousel/2.jpg", IMG.procurement.remote], c5: ["/carousel/5.jpg", IMG.sales.remote], c6: ["/carousel/11.jpg", IMG.creator.remote], c7: ["/carousel/14.jpg", IMG.story1.remote], c8: ["/carousel/17.jpg", IMG.human.remote] };
-function Slot({ id, alts = [], className = "" }) {
-  const list = [`/carousel/${id}.jpg`, `/carousel/${id}.jpeg`, `/carousel/${id}.png`, `/carousel/${id}.webp`, ...alts];
-  const [i, setI] = useState(0);
-  const ref = useRef(null);
-  const src = list[i];
-  useEffect(() => { const el = ref.current; if (el && el.complete && el.naturalWidth === 0) setI((v) => v + 1); }, [src]);
-  if (!src) return null;
-  return <img ref={ref} key={src} src={src} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" className={className} onError={() => setI((v) => v + 1)} />;
-}
+const CARD_IMG = { c1: "/images/Carousel/1.jpg", c2: "/images/Carousel/c1.jpg", c3: "/media/14.jpg", c4: "/media/7.jpg", c5: "/media/8.jpg", c6: "/media/12.jpg", c7: "/media/6.jpg", c8: "/media/17.jpg" };
 
 function Ribbon({ paused }) {
   const cv = useRef(null);
@@ -286,7 +277,7 @@ export function Cards() {
             <Reveal key={c.k} delay={(i % 4) * 0.08 + Math.floor(i / 4) * 0.12}>
               <article className={`m3-card ${c.light ? "is-light" : ""} ${open === i ? "is-open" : ""}`} style={{ "--a": c.a, "--b": c.b }}
                 onMouseEnter={() => setOpen(i)} onMouseLeave={() => setOpen(null)} onFocus={() => setOpen(i)} onBlur={() => setOpen(null)}>
-                <div className="m3-card-art" aria-hidden><i /><i /><Slot id={c.img} alts={FALL[c.img]} className="m3-card-img" /></div>
+                <div className="m3-card-art" aria-hidden><i /><i /><Image src={CARD_IMG[c.img]} alt="" fill sizes="(max-width: 700px) 100vw, 25vw" className="m3-card-img" /></div>
                 <span className="m3-card-no">0{i + 1}</span>
                 <span className="m3-card-k">{c.k}</span>
                 <h3 className="m3-card-t">{c.t}</h3>

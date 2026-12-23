@@ -9,6 +9,12 @@ import CTA from "../../../components/Reality/CTA";
 import Footer from "@/components/home/Footer";
 import Reels from "../../../components/Madfilms/Reels.jsx";
 
+export const metadata = {
+  title: "MAD Reality",
+  description: "WebAR, 360 tours, 3D configurators and VR experiences from MAD Company.",
+  alternates: { canonical: "/studio/reality" },
+};
+
 export default function RealityPage() {
   return (
     <main className="bg-[#060608] font-body">

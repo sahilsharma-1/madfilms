@@ -1,5 +1,6 @@
 // Single source of truth for homepage copy. No invented clients, outcomes or numbers live here.
-export const EMAIL = "hello@madcompany.co";
+import { EMAIL } from "@/data/contact";
+export { EMAIL };
 export const MAIL = `mailto:${EMAIL}?subject=Build%20with%20MAD`;
 
 export const SERVICES = [
