@@ -83,7 +83,7 @@ export default function Hero() {
         </div>
         <p className="st-eyebrow">Explainers / Training / Motion / 3D / Social</p>
         <h1 id="st-h1">We make ideas <em>move.</em></h1>
-        <p className="st-hero-lead">MAD Films is the video studio inside MAD Company. We make SaaS explainers, corporate training videos and infographic films, with one team for film, motion, 3D, social and design.</p>
+        <p className="st-hero-lead">MAD Films is the video studio inside MAD Company. We make SaaS explainers, training videos, factory and industrial films and infographic videos, with one team for film, motion, 3D, social and design.</p>
         <a href="#contact" className="st-go">Start a project <i><ArrowRight size={16} /></i></a>
       </div>
       <ul className="st-wrap st-focus">

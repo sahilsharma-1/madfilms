@@ -10,7 +10,7 @@ Commands: `npm run dev`, `npm run build`, `npm run lint`. No tests.
 - Offers: AI agents, business automation, software/SaaS, data, and creative (motion, 3D, AI video, UGC, product films).
 - Packages: MAD START (one workflow), MAD GROW (several), MAD ENTERPRISE (custom system). SaaS items are marked "Coming soon".
 - MAD Studio / MAD Films is the creative arm: "Technology should work. Ideas should move."
-- MAD Films leads with three video services: SaaS explainers, corporate training videos and infographic/data videos (owner's focus from Dec 2026). Films packages (One film, Training series, Video partner) show no prices: each project gets a fixed quote.
+- MAD Films leads with four video services, listed by buyer: SaaS explainers (product demos and launches), training videos (onboarding and HR), factory and industrial films (safety, process, plant tours) and infographic videos (reports and data) (owner's focus from Dec 2026). Films packages (One film, Training series, Video partner) show no prices: each project gets a fixed quote.
 - Main conversion is email to hello@madcompany.in ("Talk to MAD"). madcompany.co does not accept mail; never use it.
 - Contact details, booking link, WhatsApp and social URLs all live in `src/data/contact.js`. Empty values hide their buttons.
 - The MAD Films page has an enquiry form. `/api/enquiry` sends through Resend when `RESEND_API_KEY` and `ENQUIRY_FROM` are set; otherwise the form opens the visitor's email app.

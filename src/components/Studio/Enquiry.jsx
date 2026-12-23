@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { BOOKING_URL, EMAIL, mailto, whatsappHref } from "@/data/contact";
 
-const SERVICES = ["SaaS explainer", "Training videos", "Infographic video", "Film & edit", "Motion", "3D & AI", "Social & UGC", "Decks & design", "Not sure yet"];
+const SERVICES = ["SaaS explainer", "Training videos", "Factory film", "Infographic video", "Film & edit", "Motion", "3D & AI", "Social & UGC", "Decks & design", "Not sure yet"];
 
 export default function Enquiry() {
   const [state, setState] = useState("idle"); // idle | sending | sent | mail

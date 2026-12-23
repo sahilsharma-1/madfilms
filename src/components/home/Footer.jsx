@@ -20,7 +20,7 @@ const SOLUTIONS = [
 ];
 
 // MAD Films page only: keep the footer about video work, not the AI industries list.
-const FILM_SERVICES = [["SaaS explainers", "#explain"], ["Training videos", "#explain"], ["Infographic videos", "#explain"], ["Our work", "#films"], ["Packages", "#plans"], ["Contact", "#contact"]];
+const FILM_SERVICES = [["SaaS explainers", "#explain"], ["Training videos", "#explain"], ["Factory films", "#explain"], ["Infographic videos", "#explain"], ["Our work", "#films"], ["Packages", "#plans"], ["Contact", "#contact"]];
 const FILM_STUDIO = [["Film & edit", "#edit"], ["Motion", "#motion"], ["3D & AI", "#space"], ["Social & UGC", "#social"], ["Decks & design", "#decks"]];
 
 const Col = ({ title, children }) => (

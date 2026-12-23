@@ -1,23 +1,29 @@
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { mailto } from "@/data/contact";
 
-/* SaaS explainers, training and infographic video: the three things MAD Films leads with.
+/* The services MAD Films leads with, listed by who is buying.
    Samples are real films from src/data/films.js. Leave `samples` empty until a matching film exists. */
 const KINDS = [
   {
-    id: "saas", t: "SaaS explainers", for: "Product and marketing teams",
+    id: "saas", t: "SaaS explainers", for: "Product demos and launches",
     d: "Show what your product does and why it matters in 60 to 90 seconds. For your homepage, sales calls, launches and onboarding emails.",
     gets: ["Script and storyboard", "Voiceover and music", "Interface animation", "16:9, square and vertical cuts"],
     samples: [["750621517", "Console, isometric explainer"], ["1210863131", "Talent Attraction Dashboard, product teaser"]],
   },
   {
-    id: "training", t: "Corporate training videos", for: "L&D, HR and enablement teams",
+    id: "training", t: "Training videos", for: "Onboarding and HR",
     d: "Onboarding, compliance, product and process training as short modules people actually finish. Built around what learners must be able to do afterwards.",
     gets: ["Learning goals first", "Chapters of 2 to 5 minutes", "Captions on every video", "Files ready for your LMS"],
     samples: [],
   },
   {
-    id: "data", t: "Infographic and data videos", for: "Leadership, sales and internal comms",
+    id: "factory", t: "Factory and industrial films", for: "Safety, process and plant tours",
+    d: "Safety inductions, standard operating procedures and line walkthroughs your floor teams can follow, plus plant tours for clients, auditors and new hires.",
+    gets: ["Safety and SOP videos", "Process and machine walkthroughs", "Plant tours", "Filmed on site, animated or both"],
+    samples: [],
+  },
+  {
+    id: "data", t: "Infographic videos", for: "Reports and data",
     d: "Reports, results and processes turned into motion that people remember. For town halls, investor updates, annual reviews and sales decks.",
     gets: ["Charts and diagrams in motion", "Your brand colours and type", "Short cuts for social", "Easy to update next quarter"],
     samples: [],
@@ -29,8 +35,8 @@ export function Explain() {
     <section id="explain" className="st-sec st-explain" data-tone="light" aria-labelledby="st-explain-t">
       <div className="st-wrap">
         <div className="st-explain-top">
-          <div><p className="st-eyebrow">Explainers and training</p><h2 id="st-explain-t">Hard ideas, <em>made simple.</em></h2></div>
-          <p>Short animated films that explain a product, a process or a policy. For SaaS companies, learning teams and anyone with something complex to teach.</p>
+          <div><p className="st-eyebrow">What we make</p><h2 id="st-explain-t">Hard ideas, <em>made simple.</em></h2></div>
+          <p>Pick by who the video is for. Short films that explain a product, a process, a safety rule or a set of numbers.</p>
         </div>
         <ol className="st-kinds">
           {KINDS.map((k, i) => (
