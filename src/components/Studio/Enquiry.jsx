@@ -23,10 +23,10 @@ export default function Enquiry() {
     window.location.href = href;
   };
   return (
-    <section id="contact" className="st-sec st-contact" data-tone="dark" aria-labelledby="st-contact-t">
+    <section id="contact" className="st-sec st-contact" data-tone="light" aria-labelledby="st-contact-t">
       <div className="st-wrap st-contact-grid">
         <div>
-          <h2 id="st-contact-t">What should we make?</h2>
+          <div><p className="st-eyebrow">Contact</p><h2 id="st-contact-t">What should <em>we make?</em></h2></div>
           <p>Tell us a little and we will reply by email.</p>
           <ul>
             <li><a href={mailto("Project enquiry")}>{EMAIL}</a></li>

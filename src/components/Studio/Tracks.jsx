@@ -29,7 +29,7 @@ export function Edit() {
   return (
     <section id="edit" className="st-sec st-edit" data-tone="light" aria-labelledby="st-edit-t">
       <div className="st-wrap st-edit-top">
-        <h2 id="st-edit-t">The edit is where it becomes a film.</h2>
+        <div><p className="st-eyebrow">Film and edit</p><h2 id="st-edit-t">The edit is where it <em>becomes a film.</em></h2></div>
         <div>
           <p>Brand films, event cuts, adverts and explainers. We shape the story, the colour and the pace. Switch it while it plays.</p>
           <div className="st-switch" role="group" aria-label="Compare footage">
@@ -72,24 +72,24 @@ export function Motion() {
   const out = 1 - seg(T, 0.5, 0.66);
   const word = seg(T, 0.72, 0.95);
   return (
-    <section id="motion" className="st-sec st-motion" data-tone="light" aria-labelledby="st-motion-t">
+    <section id="motion" className="st-sec st-motion" data-tone="dark" aria-labelledby="st-motion-t">
       <div className="st-wrap st-motion-top">
-        <h2 id="st-motion-t">Motion gives a brand a pulse.</h2>
+        <div><p className="st-eyebrow">Motion</p><h2 id="st-motion-t">Motion gives a brand <em>a pulse.</em></h2></div>
         <p>Logo animation, titles, explainers and interface motion. Move across the stage to scrub ours.</p>
       </div>
       <div className="st-stage" ref={box} onPointerMove={scrub} onPointerDown={scrub}>
         <svg viewBox="-25 0 640 300" role="img" aria-label="The MAD logo being built from three shapes">
           <g opacity={out}>
-            <rect x="60" y={-90 + 130 * drop(0)} width="120" height="120" fill="#ff5a4f" transform={`rotate(${90 * (1 - drop(0))} 120 100)`} />
-            <path d="M320 40 L390 160 H250 Z" fill="#2440ff" transform={`translate(0 ${-220 * (1 - drop(0.07))}) rotate(${-120 * (1 - drop(0.07))} 320 110)`} />
-            <circle cx="520" cy={-90 + 190 * drop(0.14)} r="62" fill="#fff" />
+            <rect x="60" y={-90 + 130 * drop(0)} width="120" height="120" fill="#8f3dff" transform={`rotate(${90 * (1 - drop(0))} 120 100)`} />
+            <path d="M320 40 L390 160 H250 Z" fill="#4f7bff" transform={`translate(0 ${-220 * (1 - drop(0.07))}) rotate(${-120 * (1 - drop(0.07))} 320 110)`} />
+            <circle cx="520" cy={-90 + 190 * drop(0.14)} r="62" fill="#ff8ad8" />
           </g>
-          <g fill="none" stroke="#111216" strokeWidth="30" strokeLinejoin="miter" strokeMiterlimit="6">
+          <g fill="none" stroke="#fff" strokeWidth="30" strokeLinejoin="miter" strokeMiterlimit="6">
             <path pathLength="1" d="M66 176 V50 L122 128 L178 50 V176" strokeDasharray="1.001" strokeDashoffset={draw(0.34)} opacity={T > 0.34 ? 1 : 0} />
             <path pathLength="1" d="M240 176 L320 48 L400 176" strokeDasharray="1.001" strokeDashoffset={draw(0.42)} opacity={T > 0.42 ? 1 : 0} />
             <path pathLength="1" d="M445 161 H487 A48 48 0 0 0 487 65 H430" strokeDasharray="1.001" strokeDashoffset={draw(0.5)} opacity={T > 0.5 ? 1 : 0} />
           </g>
-          <g className="st-films" fill="#111216">{[..."FILMS"].map((c, k) => <text key={k} x={295 + (k - 2) * (18 + 62 * word)} y={250 + 24 * (1 - word)} opacity={word} textAnchor="middle">{c}</text>)}</g>
+          <g className="st-films" fill="#fff">{[..."FILMS"].map((c, k) => <text key={k} x={295 + (k - 2) * (18 + 62 * word)} y={250 + 24 * (1 - word)} opacity={word} textAnchor="middle">{c}</text>)}</g>
         </svg>
       </div>
       <div className="st-wrap st-keys">
@@ -124,7 +124,7 @@ export function Space() {
         <video ref={vid} src="/films/human.mp4" poster="/films/human.webp" muted loop playsInline preload="metadata" aria-hidden />
       </div>
       <div className="st-wrap st-space-copy">
-        <h2 id="st-space-t">Things no camera can reach.</h2>
+        <div><p className="st-eyebrow">3D and AI</p><h2 id="st-space-t">Things no camera <em>can reach.</em></h2></div>
         <p>Product visuals, 3D worlds and AI-assisted film for ideas that would be too slow, too costly or impossible to shoot.</p>
         <p className="st-hint">Drag to turn</p>
       </div>
@@ -150,7 +150,7 @@ export function Social() {
   return (
     <section id="social" className="st-sec st-social" data-tone="light" aria-labelledby="st-social-t">
       <div className="st-wrap st-social-top">
-        <h2 id="st-social-t">Made for the thumb.</h2>
+        <div><p className="st-eyebrow">Social and UGC</p><h2 id="st-social-t">Made to stop <em>the thumb.</em></h2></div>
         <div><p>Vertical video, UGC and campaign cutdowns that earn the first second. These Shorts are live on the Nestlé Careers channel.</p>
           <div className="st-arrows"><button type="button" onClick={() => by(-1)} aria-label="Previous shorts"><ArrowLeft size={20} /></button><button type="button" onClick={() => by(1)} aria-label="More shorts"><ArrowRight size={20} /></button></div></div>
       </div>
@@ -185,10 +185,10 @@ export function Decks() {
   const L = SLIDES.length;
   const step = (d) => setN((v) => (v + d + L) % L);
   return (
-    <section id="decks" className="st-sec st-decks" data-tone="light" aria-labelledby="st-decks-t">
+    <section id="decks" className="st-sec st-decks" data-tone="dark" aria-labelledby="st-decks-t">
       <div className="st-wrap st-decks-grid">
         <div className="st-decks-copy">
-          <h2 id="st-decks-t">Slides people actually follow.</h2>
+          <div><p className="st-eyebrow">Decks and design</p><h2 id="st-decks-t">Slides people <em>actually follow.</em></h2></div>
           <p>Presentations, toolkits and campaign design with one clear idea on every page.</p>
           <div className="st-arrows"><button type="button" onClick={() => step(-1)} aria-label="Previous slide"><ArrowLeft size={20} /></button><button type="button" onClick={() => step(1)} aria-label="Next slide"><ArrowRight size={20} /></button></div>
           <p className="st-decks-now" aria-live="polite">{SLIDES[n].t}</p>

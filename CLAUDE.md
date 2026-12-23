@@ -49,17 +49,22 @@ All in `components/home3/Home3.jsx` unless noted. Copy is in `home3/data.js` or 
 14. `RoiAndContact` (`#contact`)
 15. `home/Footer.jsx`
 
+## Visual style (homepage and MAD Films)
+
+Owner's reference: https://sahil-sharma-portfolio.vercel.app, "decent and aesthetic, like Accenture".
+Black, cream and white sections with one violet accent (#7a2be8 on light, #b98aff on dark). Hero titles in bold uppercase Inter; section headings in Fraunces with the last words in violet italics (`<em>`). Small label with a short line above headings, thin rules, square corners, muted photos that gain colour on hover. Fonts are in `src/app/fonts.js`. Avoid loud full-colour sections.
+
 ## MAD Films page
 
 - Scrolling moves a playhead along a fixed timeline (`Timeline.jsx`). Its `TRACKS` ids must match section ids. Phones get a progress bar and service menu.
 - `Hero.jsx` (resizable reel, headline wraps around it), `Tracks.jsx` (five service demos), `Showcase.jsx` (films, case studies, process), `Enquiry.jsx`.
-- Styles in `studio.css`, scoped under `.st`. Cool white, ink, cobalt, yellow, coral; square corners; Bricolage Grotesque and Instrument Sans.
+- Styles in `studio.css`, scoped under `.st`. See "Visual style".
 - Films are hand-picked in `src/data/films.js`; posters and light clips are in `/public/films/`. Keep clips under about 3 MB.
 
 ## Shared pieces
 
 - Navbar: `components/MAD COMPANY/Navbar.jsx` (space in folder name). On the homepage it is `adaptive`: it reads `data-tone="light|dark"` from the section beneath, so every homepage section needs that attribute.
-- CSS scopes: `.mx` (`home.css`), `.h2` (`home2.css`), `.m3-*` (`home3.css`), `.wf-*` (`workforce.css`). Homepage font is Geist.
+- CSS scopes: `.mx` (`home.css`), `.h2` (`home2.css`), `.m3-*` (`home3.css`), `.wf-*` (`workforce.css`). Later blocks in `home3.css` and `studio.css` override earlier ones; edit the last block.
 - Photos: `src/data/imagery.js` maps slots to `/public/media/<n>.jpg`, then a Pexels URL. Used through `<Photo slot="hr" />`.
 - Motion helpers: `home/shared.jsx` (`EASE`, `useLive`, `useStepper`); `Reveal` and `Head` from Home3.jsx. Respect reduced motion.
 - Vercel is case-sensitive: the folder is `/images/Carousel/`, capital C.

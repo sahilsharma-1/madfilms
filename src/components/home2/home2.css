@@ -17,7 +17,7 @@
 .h2-btn { display:inline-flex; align-items:center; gap:.5rem; height:2.9rem; padding-inline:1.35rem; border-radius:9999px; font-size:.9rem; font-weight:500; transition: background .25s, color .25s, border-color .25s; white-space: nowrap; }
 .h2-btn-ink { background: var(--navy); color:#fff; } .h2-btn-ink:hover { background:#16346a; }
 .h2-btn-line { border:1px solid rgba(13,21,38,.25); } .h2-btn-line:hover { border-color: var(--ink); }
-.h2-btn-light { background:#fff; color:#111; } .h2-btn-orange { background:#ff5a1f; color:#fff; } .h2-btn-orange:hover { background:#ff7a45; }
+.h2-btn-light { background:#fff; color:#111; } .h2-btn-orange { background:#7a2be8; color:#fff; } .h2-btn-orange:hover { background:#9d55ff; }
 .h2 a:focus-visible, .h2 button:focus-visible { outline:2px solid var(--w-acc,#2f6fe4); outline-offset:3px; }
 
 /* photo */

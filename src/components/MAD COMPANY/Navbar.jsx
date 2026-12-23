@@ -87,7 +87,7 @@ export default function Navbar({ adaptive = false }) {
           </nav>
 
           <div className="hidden items-center gap-2 lg:flex">
-            <Link href="/studio/madfilms" className="rounded-full border border-[#ff5a1f] px-4 py-2 text-sm font-semibold tracking-wide text-[#ff5a1f] transition-colors hover:bg-[#ff5a1f] hover:text-white">MAD FILMS</Link>
+            <Link href="/studio/madfilms" className="rounded-full border border-[#8f3dff] px-4 py-2 text-sm font-semibold tracking-wide text-[#8f3dff] transition-colors hover:bg-[#8f3dff] hover:text-white">MAD FILMS</Link>
             <Link href="/#contact" className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-colors ${T.cta}`}>
               Talk to MAD <span aria-hidden>→</span>
             </Link>
@@ -144,7 +144,7 @@ export default function Navbar({ adaptive = false }) {
                 {l.label === "Solutions" && <div className="grid grid-cols-2 gap-x-3 pb-3">{SOLUTIONS.map((s) => <Link key={s.name} href={s.href} onClick={() => setMobile(false)} className="py-2 text-sm text-white/65">{s.name}</Link>)}</div>}
               </motion.li>))}
             </ul>
-            <Link href="/studio/madfilms" onClick={() => setMobile(false)} className="mt-5 block rounded-full border border-[#ff5a1f] py-3 text-center text-sm font-semibold text-[#ff5a1f]">Explore MAD Films</Link>
+            <Link href="/studio/madfilms" onClick={() => setMobile(false)} className="mt-5 block rounded-full border border-[#8f3dff] py-3 text-center text-sm font-semibold text-[#8f3dff]">Explore MAD Films</Link>
             <Link href="/#contact" onClick={() => setMobile(false)} className="mt-5 flex items-center justify-center gap-2 rounded-full bg-white py-4 text-sm font-medium text-black">Talk to MAD <span aria-hidden>→</span></Link>
           </motion.div>
         )}

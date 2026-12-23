@@ -1,4 +1,4 @@
-import { Bricolage_Grotesque, Instrument_Sans } from "next/font/google";
+import { fontVars } from "@/app/fonts";
 import Navbar from "@/components/MAD COMPANY/Navbar";
 import Footer from "@/components/home/Footer";
 import Timeline from "@/components/Studio/Timeline";
@@ -8,9 +8,6 @@ import { Films, Work, Process } from "@/components/Studio/Showcase";
 import Enquiry from "@/components/Studio/Enquiry";
 import "@/components/home/home.css";
 import "@/components/Studio/studio.css";
-
-const display = Bricolage_Grotesque({ variable: "--font-st-display", subsets: ["latin"], axes: ["wdth", "opsz"] });
-const text = Instrument_Sans({ variable: "--font-st-text", subsets: ["latin"] });
 
 const TITLE = "MAD Films";
 const DESCRIPTION = "Film, motion, 3D, social and design from MAD Company. We make ideas move.";
@@ -25,7 +22,7 @@ export const metadata = {
 // The page is a timeline. Section ids below are the ones listed in Studio/Timeline.jsx.
 export default function MadfilmsPage() {
   return (
-    <main className={`st ${display.variable} ${text.variable}`}>
+    <main className={`st ${fontVars}`}>
       <Navbar adaptive />
       <Hero />
       <Edit />

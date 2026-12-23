@@ -1,3 +1,4 @@
+import { fontVars } from "@/app/fonts";
 import Navbar from "@/components/MAD COMPANY/Navbar";
 import { HeroX, Cards, VideoBand, Automate, CustomAI, HowCustom, Packages, StudioIntro, Journey, Work, Process, RoiAndContact } from "@/components/home3/Home3";
 import AgentWorkforce from "@/components/agents/AgentWorkforce";
@@ -29,7 +30,7 @@ const jsonLd = [
 
 export default function Home() {
   return (
-    <main className="mx h2 m3-root">
+    <main className={`mx h2 m3-root ${fontVars}`}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <a href="#automate" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-full focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:text-black">Skip to content</a>
       <Navbar adaptive />

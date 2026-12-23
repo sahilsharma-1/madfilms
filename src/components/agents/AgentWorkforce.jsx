@@ -57,7 +57,7 @@ export default function AgentWorkforce() {
       <div className="m3-wrap">
         <Head
           eyebrow="AI agents that do real business work"
-          title={<span id="wf-title">Meet your AI workforce</span>}
+          title={<span id="wf-title">Meet your <em>AI workforce</em></span>}
           lead="Tell us what kind of business you run. We'll show you the work an AI workforce can take off your team's hands."
         />
 

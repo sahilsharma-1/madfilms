@@ -52,7 +52,7 @@ export function Automate() {
   return (
     <section id="automate" className="m3-sec" data-tone="light" aria-labelledby="m3-au">
       <div className="m3-wrap">
-        <Head eyebrow="What we automate" title="What work should your team stop doing manually?" lead="Bring us the repetitive work. We build the AI system around it." />
+        <Head eyebrow="What we automate" title={<>What work should your team <em>stop doing manually?</em></>} lead="Bring us the repetitive work. We build the AI system around it." />
         <div className="m3-tabs" role="tablist" aria-label="Tasks we automate">
           {TASKS.map((x) => <button key={x.id} role="tab" aria-selected={x.id === id} onClick={() => setId(x.id)} className="m3-tab" style={{ "--d": x.dark }}>{x.label}</button>)}
         </div>
@@ -74,7 +74,7 @@ export function CustomAI() {
   return (
     <section id="custom" className="m3-sec m3-dark" data-tone="dark" aria-labelledby="m3-cu">
       <div className="m3-wrap m3-custom">
-        <Head dark eyebrow="Custom AI" title={<>Not another AI tool.<br />Your AI system.</>} lead="We build agents around your data, your tools, your rules and the way your team works." />
+        <Head dark eyebrow="Custom AI" title={<>Not another AI tool.<br /><em>Your AI system.</em></>} lead="We build agents around your data, your tools, your rules and the way your team works." />
         <div className="m3-system" aria-label="Your data, tools, rules and team combine into your MAD agent">
           <div className="m3-inputs">{inputs.map((x, k) => <motion.div key={x} className="m3-input" initial={{ opacity: 0, x: -16 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: 0.15 * k, duration: 0.6, ease: EASE }}><span>{x}</span><motion.i initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true }} transition={{ delay: 0.15 * k + 0.4, duration: 0.7 }} /></motion.div>)}</div>
           <motion.div className="m3-agent" initial={{ opacity: 0, scale: 0.92 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ delay: 1.1, duration: 0.8, ease: EASE }}><small>Built for you</small><b>Your MAD agent</b></motion.div>
@@ -109,7 +109,7 @@ export function HowCustom() {
   return (
     <section className="m3-sec m3-warm" data-tone="light" aria-labelledby="m3-hc">
       <div className="m3-wrap">
-        <Head eyebrow="How custom is custom?" title="Built around the way your company works." />
+        <Head eyebrow="How custom is custom?" title={<>Built around the way <em>your company works.</em></>} />
         <ol className="m3-four" id="m3-hc">{four.map((x, k) => <li key={x}><span>0{k + 1}</span>{x}</li>)}</ol>
         <div className="m3-links" aria-label="Systems MAD can connect to"><span className="m3-core">MAD agent</span>{INTEGRATIONS.map((x) => <span key={x} className="m3-node">{x}</span>)}</div>
       </div>
@@ -121,7 +121,7 @@ export function Packages() {
   return (
     <section id="packages" className="m3-sec" data-tone="light" aria-labelledby="m3-pk">
       <div className="m3-wrap">
-        <Head eyebrow="Packages" title="Start with one workflow. Build from there." />
+        <Head eyebrow="Packages" title={<>Start with one workflow. <em>Build from there.</em></>} />
         <div className="m3-pk">{PACKAGES.map((p, k) => <Reveal key={p.name} delay={k * 0.08} className="m3-pk-col"><p className="m3-eyebrow">{p.name}</p><h3>{p.line}</h3><ul>{p.rows.map((r) => <li key={r}>{r}</li>)}</ul><a href="#contact">Talk to MAD <ArrowRight size={14} /></a></Reveal>)}</div>
         <div id="saas" className="m3-saas"><div><p className="m3-eyebrow">MAD SaaS</p><h3>Need something ready to go?</h3><p>Some workflows don&rsquo;t need to start from zero.</p></div>
           <ul>{SAAS.map((s) => <li key={s}>{s}<em>Coming soon</em></li>)}</ul></div>
@@ -133,7 +133,7 @@ export function Packages() {
 export function StudioIntro() {
   return (
     <section className="m3-sec m3-dark m3-studio-intro" data-tone="dark" aria-label="MAD Studio">
-      <div className="m3-wrap"><Reveal><h2 className="m3-big">Technology should work.<br /><span>Ideas should move.</span></h2><p className="m3-lead on-dark">MAD Studio is where the work gets seen: motion design, 3D, AI video, UGC, product films, social and campaign content.</p><Link href="/studio/madfilms" className="m3-btn m3-btn-light">Visit MAD Studio <ArrowRight size={16} /></Link></Reveal></div>
+      <div className="m3-wrap"><Reveal><h2 className="m3-big">Technology should work.<br /><em>Ideas should move.</em></h2><p className="m3-lead on-dark">MAD Studio is where the work gets seen: motion design, 3D, AI video, UGC, product films, social and campaign content.</p><Link href="/studio/madfilms" className="m3-btn m3-btn-light">Visit MAD Studio <ArrowRight size={16} /></Link></Reveal></div>
     </section>
   );
 }
@@ -142,7 +142,7 @@ export function Journey() {
   return (
     <section id="about" className="m3-sec" data-tone="light" aria-labelledby="m3-jr">
       <div className="m3-wrap">
-        <Head eyebrow="One partner" title="From system to story." lead="One MAD team can build the system and tell the story around it." />
+        <Head eyebrow="One partner" title={<>From system <em>to story.</em></>} lead="One MAD team can build the system and tell the story around it." />
         <ol className="m3-journey" id="m3-jr">{JOURNEY.map((x, k) => <motion.li key={x} initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.06 * k }}><span>0{k + 1}</span>{x}</motion.li>)}</ol>
       </div>
     </section>
@@ -153,7 +153,7 @@ export function Work() {
   return (
     <section id="work" className="m3-sec m3-warm" data-tone="light" aria-labelledby="m3-wo">
       <div className="m3-wrap">
-        <Head eyebrow="Work" title="Built for real-world business." />
+        <Head eyebrow="Work" title={<>Built for <em>real‑world business.</em></>} />
         <div className="m3-work" id="m3-wo">{WORKS.map(([t, src, c], k) => <Reveal key={t} delay={k * 0.08} className={k === 0 ? "m3-work-big" : ""}><div className="m3-work-img"><Image src={src} alt={`${t} project`} fill sizes="(max-width: 800px) 100vw, 40vw" /></div><div className="m3-work-cap"><b>{t}</b><span>{c}</span></div></Reveal>)}</div>
         <p className="m3-note">Project names describe MAD work experience only and do not imply endorsement, partnership or current engagement.</p>
       </div>
@@ -165,7 +165,7 @@ export function Process() {
   return (
     <section id="process" className="m3-sec" data-tone="light" aria-labelledby="m3-pr">
       <div className="m3-wrap">
-        <Head eyebrow="How MAD works" title={<>You bring the problem.<br />We build the solution.</>} />
+        <Head eyebrow="How MAD works" title={<>You bring the problem.<br /><em>We build the solution.</em></>} />
         <ol className="m3-process" id="m3-pr">{STEPS.map(([t, s], k) => <li key={t}><span>0{k + 1}</span><b>{t}</b><p>{s}</p></li>)}</ol>
       </div>
     </section>
@@ -177,10 +177,10 @@ export function RoiAndContact() {
   return (
     <>
       <section className="m3-sec m3-warm" data-tone="light" aria-labelledby="m3-roi">
-        <div className="m3-wrap m3-roi"><h2 id="m3-roi" className="m3-h2">Automate the hours.<br />Keep the people.</h2><p className="m3-lead">MAD removes repetitive work so people can spend more time on judgment, relationships, creativity and decisions. Time saved depends on the process and how it is used.</p></div>
+        <div className="m3-wrap m3-roi"><h2 id="m3-roi" className="m3-h2">Automate the hours.<br /><em>Keep the people.</em></h2><p className="m3-lead">MAD removes repetitive work so people can spend more time on judgment, relationships, creativity and decisions. Time saved depends on the process and how it is used.</p></div>
       </section>
       <section id="contact" className="m3-sec m3-dark m3-cta" data-tone="dark" aria-labelledby="m3-ct">
-        <div className="m3-wrap"><p className="m3-eyebrow">Talk to MAD</p><h2 id="m3-ct" className="m3-big">What should we build for you?</h2><p className="m3-lead on-dark">Tell us the work you want to automate, the product you want to build, or the story you want to tell.</p>
+        <div className="m3-wrap"><p className="m3-eyebrow">Talk to MAD</p><h2 id="m3-ct" className="m3-big">What should we <em>build for you?</em></h2><p className="m3-lead on-dark">Tell us the work you want to automate, the product you want to build, or the story you want to tell.</p>
           <div className="m3-paths">{paths.map((l) => <a key={l} href={mailto(l)}>{l.toUpperCase()} <ArrowRight size={15} /></a>)}</div>
           <a href={mailto("Talk to MAD")} className="m3-btn m3-btn-light">Talk to MAD <ArrowRight size={16} /></a></div>
       </section>
@@ -192,14 +192,14 @@ export function RoiAndContact() {
 export const VIDEO_ID = "76979871"; // PLACEHOLDER Vimeo id. Replace with MAD's own video id.
 // Card images are set in CARD_IMG below.
 const CARDS = [
-  { k: "AI & Automation", t: "Agents that take repetitive work off your team", d: "Resume screening, lead research, invoices, support and reporting. Built around your workflow, with your people approving.", href: "#automate", img: "c1", a: "#8a2342", b: "#1b2a5a" },
-  { k: "Custom AI", t: "An AI system built around your data and rules", d: "Not another tool. Agents connected to your data, your tools, your rules and the way your team works.", href: "#custom", img: "c2", a: "#1f4fa8", b: "#0a1330" },
-  { k: "Software & SaaS", t: "Products and internal tools built for your business", d: "Custom software and ready-to-use workflow products. Products not yet live are labelled Coming soon.", href: "#packages", img: "c3", a: "#6b6f7a", b: "#15171c", light: true },
-  { k: "Data & Intelligence", t: "Your information, joined up and usable", d: "Systems that bring your records, spreadsheets and databases together so work and reporting run on one picture.", href: "#custom", img: "c4", a: "#1c7a4a", b: "#08150e" },
-  { k: "AI Workers", t: "A worker for sales, support, HR and finance", d: "Pick the repetitive job. See what an agent does step by step, and where a person approves.", href: "#workers", img: "c5", a: "#5b3a9a", b: "#120b24" },
-  { k: "MAD Studio", t: "Motion, 3D, AI video, UGC and product films", d: "When the work needs to be seen, the same team creates the motion, video and content around it.", href: "/studio/madfilms", img: "c6", a: "#c2681a", b: "#1c0d04" },
-  { k: "Work", t: "Projects already part of MAD's portfolio", d: "A selection of existing work across creative, data and content.", href: "#work", img: "c7", a: "#7d8696", b: "#11151c", light: true },
-  { k: "How we work", t: "You bring the problem. We build the solution.", d: "Six clear steps from describing the job to launching it and improving it.", href: "#process", img: "c8", a: "#b88a2c", b: "#1a1206" },
+  { k: "AI & Automation", t: "Agents that take repetitive work off your team", d: "Resume screening, lead research, invoices, support and reporting. Built around your workflow, with your people approving.", href: "#automate", img: "c1", a: "#2a0f45", b: "#2a0f45" },
+  { k: "Custom AI", t: "An AI system built around your data and rules", d: "Not another tool. Agents connected to your data, your tools, your rules and the way your team works.", href: "#custom", img: "c2", a: "#050506", b: "#050506" },
+  { k: "Software & SaaS", t: "Products and internal tools built for your business", d: "Custom software and ready-to-use workflow products. Products not yet live are labelled Coming soon.", href: "#packages", img: "c3", a: "#e9e6df", b: "#e9e6df", light: true },
+  { k: "Data & Intelligence", t: "Your information, joined up and usable", d: "Systems that bring your records, spreadsheets and databases together so work and reporting run on one picture.", href: "#custom", img: "c4", a: "#15135a", b: "#15135a" },
+  { k: "AI Workers", t: "A worker for sales, support, HR and finance", d: "Pick the repetitive job. See what an agent does step by step, and where a person approves.", href: "#workers", img: "c5", a: "#4a1029", b: "#4a1029" },
+  { k: "MAD Studio", t: "Motion, 3D, AI video, UGC and product films", d: "When the work needs to be seen, the same team creates the motion, video and content around it.", href: "/studio/madfilms", img: "c6", a: "#2a0f45", b: "#2a0f45" },
+  { k: "Work", t: "Projects already part of MAD's portfolio", d: "A selection of existing work across creative, data and content.", href: "#work", img: "c7", a: "#d9d8dc", b: "#d9d8dc", light: true },
+  { k: "How we work", t: "You bring the problem. We build the solution.", d: "Six clear steps from describing the job to launching it and improving it.", href: "#process", img: "c8", a: "#15135a", b: "#15135a" },
 ];
 
 const CARD_IMG = { c1: "/images/Carousel/1.jpg", c2: "/images/Carousel/c1.jpg", c3: "/media/14.jpg", c4: "/media/7.jpg", c5: "/media/8.jpg", c6: "/media/12.jpg", c7: "/media/6.jpg", c8: "/media/17.jpg" };
@@ -223,7 +223,7 @@ function Ribbon({ paused }) {
         const x = p.u * w;
         const y = h * 0.52 + Math.sin(p.u * 5 + t) * h * 0.2 + Math.sin(p.u * 11 - t * 1.4) * h * 0.05 + p.v * h * 0.55 * th * (0.55 + 0.45 * Math.sin(p.u * 7 + t * 0.6)) + mx * (p.u - 0.5) * 18;
         ctx.globalAlpha = (0.15 + 0.7 * th) * (p.g ? 0.95 : 0.55);
-        ctx.fillStyle = p.g ? "#e8c77a" : "#ffffff";
+        ctx.fillStyle = p.g ? "#a866ff" : "#ffffff";
         ctx.fillRect(x, y, p.s, p.s);
       }
     };
@@ -309,7 +309,7 @@ export function VideoBand() {
           <p className="m3-eyebrow">What MAD does</p>
 
           <h2 id="m3-vd" className="m3-h2">
-            One company. Technology that works, and stories that move.
+            Technology that works, and <em>stories that move.</em>
           </h2>
 
           <p className="m3-lead">

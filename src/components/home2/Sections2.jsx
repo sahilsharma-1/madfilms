@@ -54,15 +54,15 @@ export function MadFilmsBand() {
   ];
   return (
     <section id="madfilms" data-tone="dark" aria-labelledby="h2-mf" className="h2-film h2-grain relative overflow-hidden h2-sec" data-world="film">
-      <div aria-hidden className="absolute inset-0" style={{ background: "radial-gradient(60% 60% at 80% 20%, rgba(255,90,31,.25), transparent 70%), radial-gradient(40% 40% at 0% 100%, rgba(200,30,20,.2), transparent 70%)" }} />
+      <div aria-hidden className="absolute inset-0" style={{ background: "radial-gradient(60% 60% at 80% 20%, rgba(122,43,232,.32), transparent 70%), radial-gradient(40% 40% at 0% 100%, rgba(35,16,79,.5), transparent 70%)" }} />
       <div className="h2-wrap relative">
-        <p className="h2-eyebrow" style={{ color: "#ff7a45" }}>MAD STUDIO · A CAPABILITY OF MAD COMPANY</p>
-        <h2 id="h2-mf" className="mt-3 max-w-6xl font-semibold leading-[.95] tracking-[-.05em]" style={{ fontSize: "clamp(2.7rem,7vw,6.8rem)" }}>And when the work needs to be seen,<br /><span style={{ color: "#ff8054" }}>we make that too.</span></h2>
+        <p className="h2-eyebrow" style={{ color: "#b98aff" }}>MAD STUDIO · A CAPABILITY OF MAD COMPANY</p>
+        <h2 id="h2-mf" className="m3-big">And when the work needs to be seen, <em style={{ color: "#b98aff" }}>we make that too.</em></h2>
         <p className="mt-5 max-w-2xl text-[1rem] leading-relaxed text-white/65 md:text-[1.15rem]">From product films to motion systems, UGC and AI-powered content, MAD Studio helps businesses turn ideas into visual experiences.</p>
         <ul className="mt-8 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
           {items.map(([Icon, name, line], k) => (
-            <li key={name} className={`rounded-[6px] border p-4 md:p-5 ${k === items.length - 1 ? "col-span-2" : ""}`} style={{ borderColor: "rgba(255,255,255,.16)", background: "linear-gradient(160deg, rgba(255,128,84,.10), rgba(255,255,255,.02))" }}>
-              <span className="grid h-10 w-10 place-items-center rounded-full" style={{ background: "rgba(255,128,84,.16)", color: "#ff8054" }}><Icon size={18} strokeWidth={1.7} aria-hidden /></span>
+            <li key={name} className={`rounded-[6px] border p-4 md:p-5 ${k === items.length - 1 ? "col-span-2" : ""}`} style={{ borderColor: "rgba(255,255,255,.16)", background: "linear-gradient(160deg, rgba(157,85,255,.10), rgba(255,255,255,.02))" }}>
+              <span className="grid h-10 w-10 place-items-center rounded-full" style={{ background: "rgba(157,85,255,.16)", color: "#b98aff" }}><Icon size={18} strokeWidth={1.7} aria-hidden /></span>
               <p className="mt-4 text-[1.05rem] font-semibold tracking-[-.02em]">{name}</p>
               <p className="mt-1 text-[.82rem] leading-snug text-white/60">{line}</p>
             </li>

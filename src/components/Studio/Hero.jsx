@@ -1,7 +1,16 @@
 "use client";
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Pause, Play } from "lucide-react";
 import { useReducedMotion } from "framer-motion";
+
+const FOCUS = [
+  ["edit", "Film", "& Edit", "/media/13.jpg"],
+  ["motion", "Motion", "& Titles", "/films/1210987416.webp"],
+  ["space", "3D", "& AI", "/films/human.webp"],
+  ["social", "Social", "& UGC", "/media/11.jpg"],
+  ["decks", "Decks", "& Design", "/media/6.jpg"],
+];
 
 // The reel cuts between these. Add your own showreel by replacing the list with one { v: "/films/reel.mp4" } entry.
 const REEL = [
@@ -57,7 +66,7 @@ export default function Hero() {
   };
 
   return (
-    <section className="st-hero" data-tone="light" aria-labelledby="st-h1">
+    <section className="st-hero" data-tone="dark" aria-labelledby="st-h1">
       <div className="st-wrap st-hero-flow" ref={wrap}>
         <div className={`st-canvas ${held ? "is-held" : ""}`} style={{ width: `${w}%` }}>
           <div className="st-reel">
@@ -71,12 +80,16 @@ export default function Hero() {
           {[["tl", -1, -1], ["tr", 1, -1], ["br", 1, 1]].map(([c, sx, sy]) => <i key={c} className={`st-h st-h-${c}`} data-sx={sx} data-sy={sy} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} />)}
           <button type="button" className="st-h st-h-bl" role="slider" aria-label="Resize the reel" aria-valuemin={26} aria-valuemax={100} aria-valuenow={Math.round(w)} onKeyDown={key} data-sx={-1} data-sy={1} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}><b>Drag me</b></button>
         </div>
-        <h1 id="st-h1">We make ideas move.</h1>
+        <p className="st-eyebrow">Film / Motion / 3D / Social / Design</p>
+        <h1 id="st-h1">We make ideas <em>move.</em></h1>
+        <p className="st-hero-lead">MAD Films is the creative studio inside MAD Company. One team for film, motion, 3D, social and design.</p>
+        <a href="#contact" className="st-go">Start a project <i><ArrowRight size={16} /></i></a>
       </div>
-      <div className="st-wrap st-hero-foot">
-        <p>MAD Films is the creative studio inside MAD Company. Film, motion, 3D, social and design, made by one team.</p>
-        <a href="#contact" className="st-btn">Start a project <ArrowRight size={18} /></a>
-      </div>
+      <ul className="st-wrap st-focus">
+        {FOCUS.map(([id, a, b, src]) => (
+          <li key={id}><a href={`#${id}`}><h2>{a}<br />{b}</h2><Image src={src} alt="" fill sizes="(max-width: 900px) 50vw, 20vw" /></a></li>
+        ))}
+      </ul>
     </section>
   );
 }
