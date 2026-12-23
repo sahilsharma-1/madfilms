@@ -37,7 +37,7 @@ export default function MadfilmsPage() {
       <Process />
       <Plans />
       <Enquiry />
-      <div className="mx st-foot"><Footer /></div>
+      <div className="mx st-foot"><Footer films /></div>
       <Timeline />
     </main>
   );

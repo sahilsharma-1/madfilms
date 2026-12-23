@@ -19,6 +19,10 @@ const SOLUTIONS = [
   ["UGC & Content", "/#madfilms"],
 ];
 
+// MAD Films page only: keep the footer about video work, not the AI industries list.
+const FILM_SERVICES = [["SaaS explainers", "#explain"], ["Training videos", "#explain"], ["Infographic videos", "#explain"], ["Our work", "#films"], ["Packages", "#plans"], ["Contact", "#contact"]];
+const FILM_STUDIO = [["Film & edit", "#edit"], ["Motion", "#motion"], ["3D & AI", "#space"], ["Social & UGC", "#social"], ["Decks & design", "#decks"]];
+
 const Col = ({ title, children }) => (
   <nav aria-label={title}>
     <p className="mx-small mb-5">{title}</p>
@@ -27,20 +31,25 @@ const Col = ({ title, children }) => (
 );
 const A = ({ href, children }) => (<li><Link href={href} className="text-[.95rem] transition-colors hover:text-white" style={{ color: "var(--soft)" }}>{children}</Link></li>);
 
-export default function Footer() {
+export default function Footer({ films = false }) {
   return (
     <footer data-tone="dark" className="mx-dark relative overflow-hidden">
       <div className="mx-wrap pt-8">
         <div className="grid gap-12 border-t py-16 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]" style={{ borderColor: "var(--line)" }}>
           <div>
-            <p className="max-w-[16rem] text-[1.35rem] leading-snug tracking-tight">Technology and creative systems for the work your business needs done.</p>
+            <p className="max-w-[16rem] text-[1.35rem] leading-snug tracking-tight">{films ? "SaaS explainers, training and infographic videos from MAD Films." : "Technology and creative systems for the work your business needs done."}</p>
             <a href={`mailto:${EMAIL}`} className="mt-6 inline-block text-[.95rem] underline underline-offset-4" style={{ color: "var(--soft)" }}>{EMAIL}</a>
             {SOCIALS.length > 0 && (
               <div className="mt-6 flex items-center gap-5">{SOCIALS.map((s) => (<a key={s.label} href={s.href} aria-label={s.label} className="transition-colors hover:text-white" style={{ color: "var(--mute)" }}><s.icon size={17} /></a>))}</div>
             )}
           </div>
-          <Col title="Solutions">{SOLUTIONS.map(([label, href]) => <A key={label} href={href}>{label}</A>)}</Col>
-          <Col title="Industries">{INDUSTRIES.filter((s) => s.id !== "all").slice(0, 7).map((s) => <A key={s.id} href="/#workers">{s.label}</A>)}</Col>
+          {films ? <>
+            <Col title="MAD Films">{FILM_SERVICES.map(([label, href]) => <A key={label} href={href}>{label}</A>)}</Col>
+            <Col title="Studio">{FILM_STUDIO.map(([label, href]) => <A key={label} href={href}>{label}</A>)}</Col>
+          </> : <>
+            <Col title="Solutions">{SOLUTIONS.map(([label, href]) => <A key={label} href={href}>{label}</A>)}</Col>
+            <Col title="Industries">{INDUSTRIES.filter((s) => s.id !== "all").slice(0, 7).map((s) => <A key={s.id} href="/#workers">{s.label}</A>)}</Col>
+          </>}
           <Col title="Company">{COMPANY.map(([l, h]) => <A key={l} href={h}>{l}</A>)}</Col>
         </div>
       </div>
