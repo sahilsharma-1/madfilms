@@ -4,13 +4,14 @@ import { Menu, X } from "lucide-react";
 
 // One lane per service. `id` must match the section id on the page.
 export const TRACKS = [
+  { id: "explain", name: "Explain & train", color: "#d9c6ff", ink: "#111216" },
   { id: "edit", name: "Film & edit", color: "#8f3dff", ink: "#fff" },
   { id: "motion", name: "Motion", color: "#3d63d8", ink: "#fff" },
   { id: "space", name: "3D & AI", color: "#e4e2dc", ink: "#111216" },
   { id: "social", name: "Social & UGC", color: "#a8325e", ink: "#fff" },
   { id: "decks", name: "Decks", color: "#c79a45", ink: "#111216" },
 ];
-const MARKS = [["films", "Films"], ["work", "Work"], ["process", "Process"], ["contact", "Contact"]];
+const MARKS = [["films", "Films"], ["work", "Work"], ["process", "Process"], ["plans", "Packages"], ["contact", "Contact"]];
 const pad = (n) => String(n).padStart(2, "0");
 const go = (id) => document.getElementById(id)?.scrollIntoView();
 

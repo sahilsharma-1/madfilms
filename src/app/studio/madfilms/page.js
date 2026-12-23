@@ -5,12 +5,13 @@ import Timeline from "@/components/Studio/Timeline";
 import Hero from "@/components/Studio/Hero";
 import { Edit, Motion, Space, Social, Decks } from "@/components/Studio/Tracks";
 import { Films, Work, Process } from "@/components/Studio/Showcase";
+import { Explain, Plans } from "@/components/Studio/Explain";
 import Enquiry from "@/components/Studio/Enquiry";
 import "@/components/home/home.css";
 import "@/components/Studio/studio.css";
 
 const TITLE = "MAD Films";
-const DESCRIPTION = "Film, motion, 3D, social and design from MAD Company. We make ideas move.";
+const DESCRIPTION = "SaaS explainer videos, corporate training videos and infographic animation from MAD Films, the video studio of MAD Company. Plus film, motion, 3D, social and design.";
 export const metadata = {
   metadataBase: new URL("https://madcompany.in"),
   title: TITLE,
@@ -25,6 +26,7 @@ export default function MadfilmsPage() {
     <main className={`st ${fontVars}`}>
       <Navbar adaptive />
       <Hero />
+      <Explain />
       <Edit />
       <Motion />
       <Space />
@@ -33,6 +35,7 @@ export default function MadfilmsPage() {
       <Films />
       <Work />
       <Process />
+      <Plans />
       <Enquiry />
       <div className="mx st-foot"><Footer /></div>
       <Timeline />

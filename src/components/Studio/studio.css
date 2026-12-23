@@ -247,3 +247,32 @@ html:has(.st){scroll-behavior:smooth;scroll-padding-top:4rem}
   .st-tl-head{background:#fff}.st-tl-head::before{border-top-color:#fff}
 }
 @media(prefers-reduced-motion:reduce){html:has(.st){scroll-behavior:auto}.st *,.st *::before,.st *::after{animation:none!important;transition:none!important}}
+
+/* ---- Explainers, training and packages (Explain.jsx) ---- */
+.st-focus li:nth-child(5){grid-column:auto}.st-focus li:nth-child(6){grid-column:auto}
+.st-explain{background:#fff}
+.st-explain-top{display:grid;gap:1.4rem}
+.st-kinds{margin-top:3rem;border-top:1px solid var(--ink)}
+.st-kinds>li{display:grid;gap:1rem;padding:2rem 0;border-bottom:1px solid var(--line)}
+.st-num{display:block;font-size:.8rem;font-weight:600;color:var(--soft);font-variant-numeric:tabular-nums;margin-bottom:.4rem}
+.st-kinds h3,.st-plan h3{font-size:clamp(1.6rem,2.4vw,2.3rem);line-height:1.08}
+.st-sec .st-for{margin-top:.5rem;font-size:.74rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--cobalt)}
+.st-kinds>li>p{color:var(--soft)}
+.st-gets{display:flex;flex-wrap:wrap;gap:.45rem}.st-gets li{padding:.35rem .75rem;border:1px solid var(--line);font-size:.86rem;font-weight:500}
+.st-sec .st-watch{display:flex;flex-direction:column;gap:.35rem;margin-top:1rem}
+.st-watch a{display:inline-flex;align-items:center;gap:.4rem;font-weight:600;font-size:.92rem;color:var(--cobalt)}.st-watch a:hover{color:var(--ink)}
+.st-plans{background:#f8f6f1}
+.st-plan-grid{margin-top:3rem;display:grid;gap:1rem}
+.st-plan{display:flex;flex-direction:column;gap:.9rem;padding:clamp(1.5rem,3vw,2.2rem);background:#fff;border-top:2px solid var(--ink)}
+.st-plan:nth-child(2){border-color:var(--cobalt)}
+.st-plan>p:not(.st-for){color:var(--soft)}
+.st-plan ul{display:grid;gap:.5rem;padding-top:.9rem;border-top:1px solid var(--line);font-size:.95rem}
+.st-plan ul li{padding-left:1.1rem;position:relative}.st-plan ul li::before{content:"";position:absolute;left:0;top:.62em;width:.45rem;height:1px;background:var(--cobalt)}
+.st-plan .st-go{margin-top:auto;padding-top:.8rem}.st-plan .st-go i{color:#fff}.st-plan .st-go:hover i{background:var(--ink);color:#fff}
+@media(min-width:900px){
+  .st-focus{grid-template-columns:repeat(6,1fr)}
+  .st-explain-top{grid-template-columns:1.7fr 1fr;align-items:end;gap:3rem}
+  .st-kinds>li{grid-template-columns:1fr 1.2fr 1fr;gap:3rem;align-items:start}
+  .st-plan-grid{grid-template-columns:repeat(3,1fr)}
+}
+@media(min-width:900px) and (min-height:640px){.st{--tl:8.55rem}}
