@@ -59,7 +59,7 @@ Black, cream and white sections with one violet accent (#7a2be8 on light, #b98af
 
 - Scrolling moves a playhead along a fixed timeline (`Timeline.jsx`). Its `TRACKS` ids must match section ids. Phones get a progress bar and service menu.
 - `Hero.jsx` (resizable reel, headline wraps around it), `Explain.jsx` (`Explain`: SaaS, training and infographic services, right after the hero; `Plans`: packages, before the enquiry form), `Tracks.jsx` (five service demos), `Showcase.jsx` (films, case studies, process), `Enquiry.jsx`.
-- Section order: Hero, Explain, Edit, Motion, Space, Social, Decks, Films, Work, Process, Plans, Enquiry. The timeline has six lanes, so `--tl` is 8.55rem on desktop.
+- Section order: Hero, Films ("Our work"), Explain, Edit, Motion, Space, Social, Decks, Work, Process, Plans, Enquiry. The timeline has six lanes, so `--tl` is 8.55rem on desktop.
 - Styles in `studio.css`, scoped under `.st`. See "Visual style".
 - Films are hand-picked in `src/data/films.js`; posters and light clips are in `/public/films/`. Keep clips under about 3 MB.
 

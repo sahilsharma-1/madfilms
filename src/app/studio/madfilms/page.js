@@ -26,13 +26,13 @@ export default function MadfilmsPage() {
     <main className={`st ${fontVars}`}>
       <Navbar adaptive />
       <Hero />
+      <Films />
       <Explain />
       <Edit />
       <Motion />
       <Space />
       <Social />
       <Decks />
-      <Films />
       <Work />
       <Process />
       <Plans />
