@@ -1,30 +1,25 @@
 import Navbar from "@/components/MAD COMPANY/Navbar";
-import AgentLibrary from "@/components/home/AgentLibrary";
-import AgentExtras from "@/components/home/AgentExtras";
-import CTA from "@/components/home/CTA";
 import Footer from "@/components/home/Footer";
-import "@/components/home/home.css";
+import Hero from "@/components/Site/Hero";
+import AgentWorkforce from "@/components/agents/AgentWorkforce";
+import { Cta, Steps } from "@/components/Site/ui";
+import "@/components/home3/home3.css";
 
 export const metadata = {
   title: "AI Agents",
-  description: "Purpose-built AI agents for the work your teams do every day: HR, customer service, finance, procurement, sales, marketing, IT, operations and healthcare.",
+  description: "Purpose-built AI agents for sales, support, HR, finance and operations, shaped around your business and approved by your team.",
   alternates: { canonical: "/agents" },
 };
 
 export default function AgentsPage() {
   return (
-    <main className="mx">
+    <main className="s m3-root">
       <Navbar />
-      <section data-tone="dark" aria-labelledby="ag-hero" className="mx-dark mx-hero-bg relative overflow-hidden pb-20 pt-40 md:pb-28 md:pt-48">
-        <div aria-hidden className="mx-dots absolute inset-0" />
-        <div className="mx-wrap relative">
-          <h1 id="ag-hero" className="mx-display" style={{ fontSize: "clamp(2.7rem,6vw,6rem)" }}>AI that gets work done.</h1>
-          <p className="mx-lead mt-6">Purpose-built agents for the work your teams do every day.</p>
-        </div>
-      </section>
-      <AgentLibrary headless />
-      <AgentExtras />
-      <CTA />
+      <Hero label="AI agents for 14 kinds of business" title="AI that gets" accent="work done." lead="Pick your industry, see the work an agent can take on, and keep your people in charge of the decisions."
+        cta={["Find your agent", "#workers"]} noteTop="Example" note="Missed call. Reply sent. Booking made." reel={[{ i: "/images/agents/agent-07-ai-receptionist.jpg" }, { i: "/images/agents/agent-08-whatsapp-concierge.jpg" }, { i: "/images/agents/agent-19-reporting-insights.jpg" }]} />
+      <AgentWorkforce />
+      <Steps label="How it works" title="People stay in control." items={[["You ask", "Give the agent a job in plain language."], ["It understands", "It reads your rules, data and tools."], ["It works", "It does the routine part and flags anything unusual."], ["You decide", "A person approves, edits or sends it back."]]} />
+      <Cta title="Have a job that takes too much time?" lead="Tell us what your team does manually. We will show you how it could be automated." subject="Build my agent" />
       <Footer />
     </main>
   );

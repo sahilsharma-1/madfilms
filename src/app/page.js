@@ -1,24 +1,23 @@
-import { fontVars } from "@/app/fonts";
 import Navbar from "@/components/MAD COMPANY/Navbar";
-import { HeroX, Cards, VideoBand, Automate, CustomAI, HowCustom, Packages, StudioIntro, Journey, Work, Process, RoiAndContact } from "@/components/home3/Home3";
-import AgentWorkforce from "@/components/agents/AgentWorkforce";
-import { MadFilmsBand } from "@/components/home2/Sections2";
 import Footer from "@/components/home/Footer";
-import "@/components/home/home.css";
+import Hero from "@/components/Site/Hero";
+import Band from "@/components/Site/Band";
+import { Btn, Cards, Strip } from "@/components/Site/ui";
+import { Automate, CustomAI, Packages, Work, Process, RoiAndContact } from "@/components/home3/Home3";
+import { COMPANY_SERVICES } from "@/data/services";
+import { FILMS } from "@/data/films";
 import "@/components/home2/home2.css";
 
-const SITE = "https://madcompany.in";
+const SITE = "https://www.madcompany.in";
 const TITLE = "MAD Company | AI and creative systems for business";
-const DESCRIPTION =
-  "MAD builds custom AI agents, automation systems, software and creative technology around the way your business works.";
+const DESCRIPTION = "MAD builds custom AI agents, automation systems, software and creative technology around the way your business works.";
 
 export const metadata = {
-  metadataBase: new URL(SITE),
-  title: TITLE,
+  title: { absolute: TITLE },
   description: DESCRIPTION,
-  keywords: ["MAD Company", "AI agents", "business automation", "software", "creative technology", "MAD Studio"],
+  keywords: ["MAD Company", "AI agents", "business automation", "software", "video production", "MAD Films"],
   alternates: { canonical: "/" },
-  openGraph: { title: TITLE, description: DESCRIPTION, url: SITE, siteName: "MAD Company", type: "website", locale: "en_IN" },
+  openGraph: { title: TITLE, description: DESCRIPTION, url: SITE, siteName: "MAD Company", type: "website", locale: "en_IN", images: ["/films/og.jpg"] },
   twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION },
   robots: { index: true, follow: true },
 };
@@ -27,26 +26,28 @@ const jsonLd = [
   { "@context": "https://schema.org", "@type": "Organization", name: "MAD Company", url: SITE, description: DESCRIPTION, email: "hello@madcompany.in" },
   { "@context": "https://schema.org", "@type": "WebSite", name: "MAD Company", url: SITE },
 ];
+const film = FILMS.find((f) => f.id === "1215370497");
 
 export default function Home() {
   return (
-    <main className={`mx h2 m3-root ${fontVars}`}>
+    <main className="s h2 m3-root">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <a href="#automate" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-full focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:text-black">Skip to content</a>
-      <Navbar adaptive />
-      <HeroX />
-      <Cards />
-      <VideoBand />
-      <CustomAI />
-      <AgentWorkforce />
+      <a href="#services" className="s-skip">Skip to content</a>
+      <Navbar />
+      <Hero label="AI agents · Automation · Software · Film" title="AI that works" accent="for your business."
+        lead="We build custom AI agents, software and film around your data, your tools and the way your team works."
+        cta={["See what we automate", "#automate"]} film={film} noteTop="Work, handled" note="Your team approves every step"
+        reel={[{ i: "/media/1.jpg", pos: "70% 30%" }]} />
+      <Cards title="One team for technology and story." lead="Start with one service, or let us join them up." items={COMPANY_SERVICES} />
       <Automate />
-      <HowCustom />
+      <CustomAI />
       <Packages />
-      <StudioIntro />
-      <MadFilmsBand />
-      <Journey />
+      <Band label="MAD Films" title={<>Stories that <em>move people.</em></>} lead="Brand films, social ads, 3D, explainers and AI video from our own studio." img="/media/12.jpg" film={FILMS[0]}>
+        <Btn href="/studio/madfilms#services">See all video services</Btn>
+      </Band>
       <Work />
       <Process />
+      <Strip items={[["Layers", "End to end", "From first idea to launch."], ["Sparkles", "Creative and technology", "One team for both."], ["Users", "People in control", "Your team approves the work."]]} />
       <RoiAndContact />
       <Footer />
     </main>

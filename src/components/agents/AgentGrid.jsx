@@ -1,17 +1,25 @@
 "use client";
+import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Plus } from "lucide-react";
 import { PAIRS } from "@/data/agents";
 import { AgentIcon } from "./AgentArt";
 import { EASE } from "../home/shared";
 
+const FIRST = 8;
+
 /** Touch-friendly agent list. Cards are real buttons; the selected card shows its accent. */
 export default function AgentGrid({ agents, selectedKey, onSelect, groupKey, labelledBy }) {
   const still = useReducedMotion();
+  // Remembers which list was expanded, so changing industry or category starts short again.
+  const [openFor, setOpenFor] = useState(null);
+  const all = openFor === groupKey || agents.length <= FIRST || agents.findIndex((a) => a.key === selectedKey) >= FIRST;
+  const shown = all ? agents : agents.slice(0, FIRST);
   return (
+    <>
     <motion.ul key={groupKey} className="wf-grid" aria-labelledby={labelledBy}
       initial={still ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, ease: EASE }}>
-      {agents.map((a, i) => {
+      {shown.map((a, i) => {
         const p = PAIRS[a.accent], on = a.key === selectedKey;
         return (
           <motion.li key={a.key} initial={still ? false : { opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35, delay: Math.min(i, 8) * 0.03, ease: EASE }}>
@@ -28,5 +36,7 @@ export default function AgentGrid({ agents, selectedKey, onSelect, groupKey, lab
         );
       })}
     </motion.ul>
+    {!all && <button type="button" className="s-btn s-btn-line wf-more" onClick={() => setOpenFor(groupKey)}>Show all {agents.length} agents <Plus size={17} aria-hidden /></button>}
+    </>
   );
 }

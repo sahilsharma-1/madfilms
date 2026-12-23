@@ -1,55 +1,32 @@
+import Image from "next/image";
 import Link from "next/link";
 import { FaLinkedin, FaYoutube, FaInstagram } from "react-icons/fa6";
-import { EMAIL, SOCIAL } from "@/data/contact";
-import { INDUSTRIES } from "@/data/industries";
+import { ArrowRight } from "lucide-react";
+import { EMAIL, SOCIAL, mailto } from "@/data/contact";
+import { VIDEO_SERVICES } from "@/data/services";
 
 // Profile URLs come from src/data/contact.js. Empty ones are not rendered.
-const SOCIALS = [
-  { icon: FaLinkedin, label: "LinkedIn", href: SOCIAL.linkedin },
-  { icon: FaYoutube, label: "YouTube", href: SOCIAL.youtube },
-  { icon: FaInstagram, label: "Instagram", href: SOCIAL.instagram },
-].filter((s) => s.href);
-const COMPANY = [["Work", "/#work"], ["About", "/#about"], ["Careers", `mailto:${EMAIL}?subject=Careers`], ["Contact", "/#contact"]];
-const SOLUTIONS = [
-  ["AI Agents", "/#workers"],
-  ["Business Automation", "/#automate"],
-  ["SaaS & Software", "/#packages"],
-  ["Data & Intelligence", "/#custom"],
-  ["Creative & Motion", "/#madfilms"],
-  ["UGC & Content", "/#madfilms"],
+const SOCIALS = [[FaInstagram, "Instagram", SOCIAL.instagram], [FaLinkedin, "LinkedIn", SOCIAL.linkedin], [FaYoutube, "YouTube", SOCIAL.youtube]].filter((s) => s[2]);
+const COLS = [
+  ["Services", [["AI Agents", "/agents"], ["Automation", "/studio/automate"], ["Software & SaaS", "/#packages"], ["MAD Films", "/studio/madfilms"], ["AR, VR & 3D", "/studio/reality"]]],
+  ["Video", VIDEO_SERVICES.map((v) => [v.title, `/studio/madfilms#video-${v.id}`])],
+  ["Company", [["Work", "/#work"], ["Packages", "/#packages"], ["How we work", "/#process"], ["Careers", mailto("Careers")], ["Contact", "/#contact"]]],
 ];
-
-const Col = ({ title, children }) => (
-  <nav aria-label={title}>
-    <p className="mx-small mb-5">{title}</p>
-    <ul className="space-y-3">{children}</ul>
-  </nav>
-);
-const A = ({ href, children }) => (<li><Link href={href} className="text-[.95rem] transition-colors hover:text-white" style={{ color: "var(--soft)" }}>{children}</Link></li>);
 
 export default function Footer() {
   return (
-    <footer data-tone="dark" className="mx-dark relative overflow-hidden">
-      <div className="mx-wrap pt-8">
-        <div className="grid gap-12 border-t py-16 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]" style={{ borderColor: "var(--line)" }}>
-          <div>
-            <p className="max-w-[16rem] text-[1.35rem] leading-snug tracking-tight">Technology and creative systems for the work your business needs done.</p>
-            <a href={`mailto:${EMAIL}`} className="mt-6 inline-block text-[.95rem] underline underline-offset-4" style={{ color: "var(--soft)" }}>{EMAIL}</a>
-            {SOCIALS.length > 0 && (
-              <div className="mt-6 flex items-center gap-5">{SOCIALS.map((s) => (<a key={s.label} href={s.href} aria-label={s.label} className="transition-colors hover:text-white" style={{ color: "var(--mute)" }}><s.icon size={17} /></a>))}</div>
-            )}
-          </div>
-          <Col title="Solutions">{SOLUTIONS.map(([label, href]) => <A key={label} href={href}>{label}</A>)}</Col>
-          <Col title="Industries">{INDUSTRIES.filter((s) => s.id !== "all").slice(0, 7).map((s) => <A key={s.id} href="/#workers">{s.label}</A>)}</Col>
-          <Col title="Company">{COMPANY.map(([l, h]) => <A key={l} href={h}>{l}</A>)}</Col>
+    <footer className="s-foot"><div className="s-wrap">
+      <div className="s-foot-grid">
+        <div>
+          <Image src="/images/mad-logo-light.png" alt="MAD" width={531} height={240} className="s-foot-logo" />
+          <p>AI, software and film for businesses, made by one team.</p>
+          <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+          {SOCIALS.length > 0 && <div className="s-social">{SOCIALS.map(([Icon, l, h]) => <a key={l} href={h} aria-label={l} target="_blank" rel="noopener noreferrer"><Icon size={16} /></a>)}</div>}
         </div>
+        {COLS.map(([t, links]) => <nav key={t} aria-label={t}><b>{t}</b><ul>{links.map(([l, h]) => <li key={l}>{h.startsWith("mailto") ? <a href={h}>{l}</a> : <Link href={h}>{l}</Link>}</li>)}</ul></nav>)}
+        <div className="s-foot-cta"><b>Let&rsquo;s create together</b><p>Have a project in mind? We&rsquo;d love to hear from you.</p><Link href="/studio/madfilms#contact" className="s-btn s-btn-navy">Start a project <ArrowRight size={17} aria-hidden /></Link></div>
       </div>
-      <div aria-hidden className="mx-wrap select-none">
-        <p className="-mb-[.16em] text-center font-medium leading-[.8] tracking-[-.07em]" style={{ fontSize: "clamp(9rem, 34vw, 34rem)", color: "transparent", WebkitTextStroke: "1px rgba(255,255,255,.2)" }}>MAD</p>
-      </div>
-      <div className="mx-wrap relative pb-8 pt-6">
-        <p className="mx-small">&copy; {new Date().getFullYear()} MAD Company</p>
-      </div>
-    </footer>
+      <p className="s-foot-end">&copy; {new Date().getFullYear()} MAD Company. All rights reserved.</p>
+    </div></footer>
   );
 }

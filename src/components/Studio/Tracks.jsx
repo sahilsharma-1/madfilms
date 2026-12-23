@@ -27,9 +27,9 @@ export function Edit() {
   }, [live, still]);
   const pick = (v) => { shown.current = true; setFinal(v); };
   return (
-    <section id="edit" className="st-sec st-edit" data-tone="light" aria-labelledby="st-edit-t">
-      <div className="st-wrap st-edit-top">
-        <div><p className="st-eyebrow">Film and edit</p><h2 id="st-edit-t">The edit is where it <em>becomes a film.</em></h2></div>
+    <section id="edit" className="s-sec st-edit" aria-labelledby="st-edit-t">
+      <div className="s-wrap st-edit-top">
+        <div><p className="s-eyebrow">Film and edit</p><h2 id="st-edit-t">The edit is where it <em>becomes a film.</em></h2></div>
         <div>
           <p>Brand films, event cuts, adverts and explainers. We shape the story, the colour and the pace. Switch it while it plays.</p>
           <div className="st-switch" role="group" aria-label="Compare footage">
@@ -43,14 +43,14 @@ export function Edit() {
         <div className="st-raw" aria-hidden><span>REC</span><span>A001 C003</span></div>
         <div className="st-final" aria-hidden><p key={Math.floor(time / 2)}>{CAPTIONS[Math.floor(time / 2) % 3]}</p></div>
       </div>
-      <p className="st-wrap st-small">Demonstration on stock footage.</p>
+      <p className="s-wrap st-small">Demonstration on stock footage.</p>
     </section>
   );
 }
 
 /* 2. MOTION: the logo build is a pure function of t, so it can be scrubbed in either direction. */
 const KEYS = [0, 0.22, 0.45, 0.62, 0.8, 1];
-export function Motion() {
+function Motion() {
   const box = useRef(null);
   const live = useInView(box, { margin: "-20% 0px" });
   const still = useReducedMotion();
@@ -72,17 +72,17 @@ export function Motion() {
   const out = 1 - seg(T, 0.5, 0.66);
   const word = seg(T, 0.72, 0.95);
   return (
-    <section id="motion" className="st-sec st-motion" data-tone="dark" aria-labelledby="st-motion-t">
-      <div className="st-wrap st-motion-top">
-        <div><p className="st-eyebrow">Motion</p><h2 id="st-motion-t">Motion gives a brand <em>a pulse.</em></h2></div>
+    <article className="st-panel st-motion" aria-labelledby="st-motion-t">
+      <div className="st-motion-top">
+        <div><p className="s-eyebrow">Motion</p><h3 id="st-motion-t">Motion gives a brand <em>a pulse.</em></h3></div>
         <p>Logo animation, titles, explainers and interface motion. Move across the stage to scrub ours.</p>
       </div>
       <div className="st-stage" ref={box} onPointerMove={scrub} onPointerDown={scrub}>
         <svg viewBox="-25 0 640 300" role="img" aria-label="The MAD logo being built from three shapes">
           <g opacity={out}>
-            <rect x="60" y={-90 + 130 * drop(0)} width="120" height="120" fill="#8f3dff" transform={`rotate(${90 * (1 - drop(0))} 120 100)`} />
+            <rect x="60" y={-90 + 130 * drop(0)} width="120" height="120" fill="#7f8cff" transform={`rotate(${90 * (1 - drop(0))} 120 100)`} />
             <path d="M320 40 L390 160 H250 Z" fill="#4f7bff" transform={`translate(0 ${-220 * (1 - drop(0.07))}) rotate(${-120 * (1 - drop(0.07))} 320 110)`} />
-            <circle cx="520" cy={-90 + 190 * drop(0.14)} r="62" fill="#ff8ad8" />
+            <circle cx="520" cy={-90 + 190 * drop(0.14)} r="62" fill="#ff7a3c" />
           </g>
           <g fill="none" stroke="#fff" strokeWidth="30" strokeLinejoin="miter" strokeMiterlimit="6">
             <path pathLength="1" d="M66 176 V50 L122 128 L178 50 V176" strokeDasharray="1.001" strokeDashoffset={draw(0.34)} opacity={T > 0.34 ? 1 : 0} />
@@ -92,16 +92,16 @@ export function Motion() {
           <g className="st-films" fill="#fff">{[..."FILMS"].map((c, k) => <text key={k} x={295 + (k - 2) * (18 + 62 * word)} y={250 + 24 * (1 - word)} opacity={word} textAnchor="middle">{c}</text>)}</g>
         </svg>
       </div>
-      <div className="st-wrap st-keys">
+      <div className="st-keys">
         <div className="st-keys-lane" aria-hidden>{KEYS.map((k) => <i key={k} data-on={T >= k - 0.01 ? 1 : 0} style={{ left: `${k * 100}%` }} />)}</div>
         <input type="range" min="0" max="1" step="0.01" value={T} onChange={(e) => take(+e.target.value)} aria-label="Scrub the logo animation" />
       </div>
-    </section>
+    </article>
   );
 }
 
 /* 3. 3D & AI: dragging sideways moves through the render, which turns the head. */
-export function Space() {
+function Space() {
   const box = useRef(null);
   const vid = useRef(null);
   const live = useInView(box, { margin: "-15% 0px" });
@@ -114,7 +114,7 @@ export function Space() {
   }, [live, held, still]);
   const seek = (s) => { const v = vid.current; if (v.duration) v.currentTime = ((s % v.duration) + v.duration) % v.duration; };
   return (
-    <section id="space" className="st-sec st-space" data-tone="dark" aria-labelledby="st-space-t">
+    <article className="st-panel st-space" aria-labelledby="st-space-t">
       <div className="st-space-view" ref={box} role="slider" tabIndex={0} aria-label="Turn the 3D figure" aria-valuemin={0} aria-valuemax={100} aria-valuenow={50} aria-valuetext="Use left and right arrow keys to turn"
         onKeyDown={(e) => { const d = { ArrowLeft: -0.4, ArrowRight: 0.4 }[e.key]; if (d) { e.preventDefault(); setHeld(true); seek(vid.current.currentTime + d); } }}
         onBlur={() => setHeld(false)}
@@ -123,12 +123,18 @@ export function Space() {
         onPointerUp={() => { drag.current = null; setHeld(false); }} onPointerCancel={() => { drag.current = null; setHeld(false); }}>
         <video ref={vid} src="/films/human.mp4" poster="/films/human.webp" muted loop playsInline preload="metadata" aria-hidden />
       </div>
-      <div className="st-wrap st-space-copy">
-        <div><p className="st-eyebrow">3D and AI</p><h2 id="st-space-t">Things no camera <em>can reach.</em></h2></div>
+      <div className="st-space-copy">
+        <div><p className="s-eyebrow">3D and AI</p><h3 id="st-space-t">Things no camera <em>can reach.</em></h3></div>
         <p>Product visuals, 3D worlds and AI-assisted film for ideas that would be too slow, too costly or impossible to shoot.</p>
         <p className="st-hint">Drag to turn</p>
       </div>
-    </section>
+    </article>
+  );
+}
+
+export function Lab() {
+  return (
+    <section className="s-sec" aria-label="Motion and 3D"><div className="s-wrap st-lab"><Motion /><Space /></div></section>
   );
 }
 
@@ -148,9 +154,9 @@ export function Social() {
   const row = useRef(null);
   const by = (d) => row.current.scrollBy({ left: d * row.current.clientWidth * 0.7, behavior: "smooth" });
   return (
-    <section id="social" className="st-sec st-social" data-tone="light" aria-labelledby="st-social-t">
-      <div className="st-wrap st-social-top">
-        <div><p className="st-eyebrow">Social and UGC</p><h2 id="st-social-t">Made to stop <em>the thumb.</em></h2></div>
+    <section id="social" className="s-sec st-social" aria-labelledby="st-social-t">
+      <div className="s-wrap st-social-top">
+        <div><p className="s-eyebrow">Social and UGC</p><h2 id="st-social-t">Made to stop <em>the thumb.</em></h2></div>
         <div><p>Vertical video, UGC and campaign cutdowns that earn the first second. These Shorts are live on the Nestlé Careers channel.</p>
           <div className="st-arrows"><button type="button" onClick={() => by(-1)} aria-label="Previous shorts"><ArrowLeft size={20} /></button><button type="button" onClick={() => by(1)} aria-label="More shorts"><ArrowRight size={20} /></button></div></div>
       </div>
@@ -185,10 +191,10 @@ export function Decks() {
   const L = SLIDES.length;
   const step = (d) => setN((v) => (v + d + L) % L);
   return (
-    <section id="decks" className="st-sec st-decks" data-tone="dark" aria-labelledby="st-decks-t">
-      <div className="st-wrap st-decks-grid">
+    <section id="decks" className="s-sec st-decks" aria-labelledby="st-decks-t">
+      <div className="s-wrap st-decks-grid">
         <div className="st-decks-copy">
-          <div><p className="st-eyebrow">Decks and design</p><h2 id="st-decks-t">Slides people <em>actually follow.</em></h2></div>
+          <div><p className="s-eyebrow">Decks and design</p><h2 id="st-decks-t">Slides people <em>actually follow.</em></h2></div>
           <p>Presentations, toolkits and campaign design with one clear idea on every page.</p>
           <div className="st-arrows"><button type="button" onClick={() => step(-1)} aria-label="Previous slide"><ArrowLeft size={20} /></button><button type="button" onClick={() => step(1)} aria-label="Next slide"><ArrowRight size={20} /></button></div>
           <p className="st-decks-now" aria-live="polite">{SLIDES[n].t}</p>

@@ -164,3 +164,12 @@
 .wf-index ul{list-style:none;margin:0;padding:0;font-size:.8rem;line-height:1.45;color:#515b6b}.wf-index li{padding:.3rem 0;border-top:1px solid var(--line)}.wf-index b{color:#0e1117}
 
 @media(prefers-reduced-motion:reduce){.wf,.wf-tab,.wf-cat,.wf-card,.wf-band,.wf-card-go svg{transition:none}.wf-card:hover{transform:none}}
+
+/* ---- Light theme: one blue accent instead of a colour per agent ---- */
+.wf,.wf *{--d:#1d3fe0!important;--s:#eef2ff!important}
+.wf{--line:#dfe4f3;background:none}
+.wf-tab{border-radius:10px 10px 0 0}.wf-band,.wf-band-art,.wf-card,.wf-panel,.wf-problem,.wf-outcome,.wf-agent-art,.wf-gov,.wf-custom,.wf-bubbles,.wf-formula li>span,.wf-formula-res{border-radius:14px!important}
+.wf-panel{border-top-width:1px}.wf-card[aria-pressed=true]{box-shadow:none}.wf-bubbles{background:#f4f6fd}
+.wf h3,.wf-panel-head h3{color:var(--navy)}.wf-custom h3{color:#fff}
+.wf-custom{background:var(--navy)}.wf-formula b{background:#ff7a3c}.wf-formula-eq{color:#ff9a6b}
+.wf-more{display:flex;width:fit-content;margin:1.5rem auto 0}

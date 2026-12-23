@@ -1,19 +1,18 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Play, X } from "lucide-react";
-import { FILMS, player, poster } from "@/data/films";
+import { useState } from "react";
+import { ArrowUpRight, Play } from "lucide-react";
+import { FILMS, poster } from "@/data/films";
+import FilmDialog from "../Site/FilmDialog";
 
 /* Index of real films. Pointing at a title swaps the large frame; clicking plays it. */
 export function Films() {
   const [n, setN] = useState(0);
   const [open, setOpen] = useState(null);
-  const dlg = useRef(null);
-  useEffect(() => { if (open) dlg.current?.showModal(); }, [open]);
   const f = FILMS[n];
   return (
-    <section id="films" className="st-sec st-index" data-tone="light" aria-labelledby="st-films-t">
-      <div className="st-wrap">
-        <div><p className="st-eyebrow">Selected films</p><h2 id="st-films-t">Frames <em>that move.</em></h2></div>
+    <section id="films" className="s-sec st-index" aria-labelledby="st-films-t">
+      <div className="s-wrap">
+        <div className="s-head"><div><p className="s-eyebrow">Selected films</p><h2 id="st-films-t">Frames <em>that move.</em></h2></div></div>
         <div className="st-index-grid">
           <ol>
             {FILMS.map((x, k) => (
@@ -33,9 +32,7 @@ export function Films() {
           </button>
         </div>
       </div>
-      <dialog ref={dlg} className="st-dialog" aria-label={open?.title} onClose={() => setOpen(null)} onClick={(e) => { if (e.target === e.currentTarget) dlg.current.close(); }}>
-        {open && <div><iframe src={player(open.id)} title={open.title} allow="autoplay; fullscreen; picture-in-picture" allowFullScreen /><button type="button" onClick={() => dlg.current.close()} aria-label="Close film"><X size={22} /></button></div>}
-      </dialog>
+      <FilmDialog film={open} onClose={() => setOpen(null)} />
     </section>
   );
 }
@@ -57,9 +54,9 @@ const WORK = [
 ];
 export function Work() {
   return (
-    <section id="work" className="st-sec st-work" data-tone="light" aria-labelledby="st-work-t">
-      <div className="st-wrap">
-        <div><p className="st-eyebrow">Case studies</p><h2 id="st-work-t">Creative work <em>at global scale.</em></h2></div>
+    <section id="work" className="s-sec st-work" aria-labelledby="st-work-t">
+      <div className="s-wrap">
+        <div className="s-head"><div><p className="s-eyebrow">Case studies</p><h2 id="st-work-t">Creative work <em>at global scale.</em></h2></div></div>
         {WORK.map((w) => (
           <article key={w.t}>
             <div className="st-work-img">
@@ -82,10 +79,10 @@ export function Work() {
 const STEPS = [["Brief", "You tell us the idea, the audience and the date."], ["Concept", "We come back with a direction you can react to."], ["Create", "We shoot, design, animate and edit."], ["Revise", "You leave notes on the cut. We tighten it."], ["Deliver", "Final files in every format you need."]];
 export function Process() {
   return (
-    <section id="process" className="st-sec st-process" data-tone="dark" aria-labelledby="st-process-t">
-      <div className="st-wrap">
-        <div><p className="st-eyebrow">How we work</p><h2 id="st-process-t">From brief <em>to final cut.</em></h2></div>
-        <ol>{STEPS.map(([t, d]) => <li key={t}><b>{t}</b><p>{d}</p></li>)}</ol>
+    <section id="process" className="s-sec s-tint st-process" aria-labelledby="st-process-t">
+      <div className="s-wrap">
+        <div className="s-head"><div><p className="s-eyebrow">How we work</p><h2 id="st-process-t">From brief <em>to final cut.</em></h2></div></div>
+        <ol className="s-steps">{STEPS.map(([t, d], k) => <li key={t}><span>{k + 1}</span><b>{t}</b><p>{d}</p></li>)}</ol>
       </div>
     </section>
   );

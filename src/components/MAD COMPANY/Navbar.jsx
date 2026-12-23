@@ -1,154 +1,42 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
-import { Menu, X, ChevronDown, ArrowUpRight } from "lucide-react";
-import { INDUSTRIES } from "../home/content";
+import { useEffect, useState } from "react";
+import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
+import { COMPANY_SERVICES } from "@/data/services";
 
-// Every target is a real route or a homepage anchor. Studio pages render this bar with no props (always dark);
-// the homepage passes `adaptive` and the bar flips between dark and light depending on the section beneath it.
-const LINKS = [
-  { label: "Solutions", href: "/#custom" },
-  { label: "What We Automate", href: "/#automate" },
-  { label: "Packages", href: "/#packages" },
-  { label: "Work", href: "/#work" },
-  { label: "Studio", href: "/studio/madfilms" },
-  { label: "About", href: "/#about" },
-];
-const SOLUTIONS = [
-  { name: "AI Agents", line: "Custom agents for the work your teams do.", href: "/#workers" },
-  { name: "Business Automation", line: "Workflows that take repetitive work off your team.", href: "/#automate" },
-  { name: "SaaS & Software", line: "Products and software built around your business.", href: "/#packages" },
-  { name: "Data & Intelligence", line: "Analytics and systems shaped around your data.", href: "/#custom" },
-  { name: "Creative & Motion", line: "Motion, 3D, product films and creative technology.", href: "/#madfilms" },
-  { name: "UGC & Content", line: "Creator content and stories for social channels.", href: "/#madfilms" },
-];
-const EASE = [0.21, 0.47, 0.32, 0.98];
-const DARK = { bar: "text-white", solid: "bg-[#05070b]/85", link: "text-white/75 hover:bg-white/10 hover:text-white", sub: "text-white/50", rule: "border-white/10", hover: "hover:bg-white/8", cta: "bg-white text-black hover:bg-[#dbeafe]", edge: "border-white/10" };
-const LIGHT = { bar: "text-[#0f0e14]", solid: "bg-[#f7f6f3]/85", link: "text-black/65 hover:bg-black/5 hover:text-black", sub: "text-black/50", rule: "border-black/10", hover: "hover:bg-black/5", cta: "bg-[#0f0e14] text-white hover:bg-[#1d4ed8]", edge: "border-black/10" };
+const LINKS = [["AI Agents", "/agents"], ["MAD Films", "/studio/madfilms"], ["Work", "/#work"], ["Packages", "/#packages"], ["Contact", "/#contact"]];
 
-export default function Navbar({ adaptive = false }) {
-  const [light, setLight] = useState(false);
+export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
-  const [menu, setMenu] = useState(null); // "what" | "ind" | null
+  const [menu, setMenu] = useState(false);
   const [mobile, setMobile] = useState(false);
-  const header = useRef(null);
-
   useEffect(() => {
-    let raf = 0;
-    const tick = () => {
-      raf = 0;
-      setScrolled(window.scrollY > 8);
-      if (!adaptive) return;
-      const el = document.elementsFromPoint(window.innerWidth / 2, 40).find((n) => n.closest?.("[data-tone]"));
-      const tone = el?.closest("[data-tone]")?.getAttribute("data-tone");
-      if (tone) setLight(tone === "light");
-    };
-    const onScroll = () => { if (!raf) raf = requestAnimationFrame(tick); };
-    tick();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => { window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); cancelAnimationFrame(raf); };
-  }, [adaptive]);
-
+    const f = () => setScrolled(window.scrollY > 8);
+    f();
+    window.addEventListener("scroll", f, { passive: true });
+    return () => window.removeEventListener("scroll", f);
+  }, []);
   useEffect(() => {
     document.body.style.overflow = mobile ? "hidden" : "";
-    const esc = (e) => { if (e.key === "Escape") { setMobile(false); setMenu(null); } };
+    const esc = (e) => { if (e.key === "Escape") { setMenu(false); setMobile(false); } };
     window.addEventListener("keydown", esc);
     return () => { document.body.style.overflow = ""; window.removeEventListener("keydown", esc); };
   }, [mobile]);
-
-  const open = !!menu || mobile;
-  const T = adaptive && light && !mobile ? LIGHT : DARK;
-  const pickIndustry = (id) => { setMenu(null); setMobile(false); if (typeof window !== "undefined") window.dispatchEvent(new CustomEvent("mad:industry", { detail: id })); };
-
-  const Trigger = ({ id, children }) => (
-    <button onMouseEnter={() => setMenu(id)} onFocus={() => setMenu(id)} onClick={() => setMenu((m) => (m === id ? null : id))} aria-expanded={menu === id} aria-haspopup="true"
-      className={`flex items-center gap-1 rounded-full px-4 py-2 text-sm transition-colors ${T.link}`}>
-      {children} <ChevronDown size={14} className={`transition-transform ${menu === id ? "rotate-180" : ""}`} />
-    </button>
-  );
-
+  const shut = () => { setMenu(false); setMobile(false); };
   return (
-    <header ref={header} className={`fixed inset-x-0 top-0 z-50 ${T.bar}`} onMouseLeave={() => setMenu(null)}>
-      <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: EASE }}
-        className={`border-b backdrop-blur-xl backdrop-saturate-150 transition-colors duration-500 ${T.solid} ${T.edge}`}>
-        <div className="mx-auto flex h-16 max-w-[90rem] items-center justify-between px-5 md:px-8 xl:px-12">
-          <Link href="/" aria-label="MAD Company home" className="flex items-center">
-            <Image src={adaptive && light && !mobile ? "/images/mad-logo-light.png" : "/images/mad-logo-dark.png"} alt="MAD" width={556} height={240} priority className="h-10 w-auto" />
-          </Link>
-
-          <nav aria-label="Primary" className="hidden items-center gap-0.5 lg:flex">
-            {LINKS.map((l) => (
-              l.label === "Solutions" ? <Trigger key={l.label} id="what">{l.label}</Trigger> :
-                <Link key={l.label} href={l.href} onMouseEnter={() => setMenu(null)} className={`rounded-full px-4 py-2 text-sm transition-colors ${T.link}`}>{l.label}</Link>
-            ))}
-          </nav>
-
-          <div className="hidden items-center gap-2 lg:flex">
-            <Link href="/studio/madfilms" className="rounded-full border border-[#8f3dff] px-4 py-2 text-sm font-semibold tracking-wide text-[#8f3dff] transition-colors hover:bg-[#8f3dff] hover:text-white">MAD FILMS</Link>
-            <Link href="/#contact" className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-colors ${T.cta}`}>
-              Talk to MAD <span aria-hidden>→</span>
-            </Link>
-          </div>
-
-          <button className="-mr-2 p-2 lg:hidden" onClick={() => setMobile((v) => !v)} aria-label={mobile ? "Close menu" : "Open menu"} aria-expanded={mobile}>
-            {mobile ? <X size={24} /> : <Menu size={24} />}
-          </button>
-        </div>
-
-        {/* Desktop mega menu */}
-        <div className="hidden lg:block" aria-hidden={!menu}>
-          <AnimatePresence initial={false}>
-            {menu && (
-              <motion.div key="panel" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.32, ease: EASE }} className="overflow-hidden">
-                <div className={`mx-auto grid max-w-[90rem] grid-cols-[260px_1fr] gap-12 border-t px-12 py-9 ${T.rule}`}>
-                  <p className={`max-w-[15rem] text-[1.05rem] leading-snug tracking-tight ${T.sub}`}>
-                    {menu === "what" ? "One partner. From AI strategy to production." : "AI across every part of your business."}
-                  </p>
-                  <ul className="grid grid-cols-3 gap-x-6 gap-y-1">
-                    {menu === "what" && SOLUTIONS.map((c) => (
-                      <li key={c.name}>
-                        <Link href={c.href} onClick={() => setMenu(null)} className={`group block rounded-xl px-4 py-3 transition-colors ${T.hover}`}>
-                          <span className="flex items-center justify-between text-[15px] font-medium">{c.name}<ArrowUpRight size={14} className="opacity-0 transition group-hover:opacity-60" /></span>
-                          <span className={`mt-0.5 block text-sm leading-snug ${T.sub}`}>{c.line}</span>
-                        </Link>
-                      </li>
-                    ))}
-                    {menu === "ind" && INDUSTRIES.map((c) => (
-                      <li key={c.id}>
-                        <Link href="/#workers" onClick={() => pickIndustry(c.id)} className={`group block rounded-xl px-4 py-3 transition-colors ${T.hover}`}>
-                          <span className="flex items-center justify-between text-[15px] font-medium">{c.name}<ArrowUpRight size={14} className="opacity-0 transition group-hover:opacity-60" /></span>
-                          <span className={`mt-0.5 block text-sm leading-snug ${T.sub}`}>{c.caps.slice(0, 2).join(", ")}</span>
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </div>
-      </motion.div>
-
-      {/* Mobile sheet */}
-      <AnimatePresence>
-        {mobile && (
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }}
-            className="fixed inset-x-0 bottom-0 top-16 overflow-y-auto bg-[#05070b] px-6 pb-10 pt-6 text-white lg:hidden">
-            <p className="mb-2 text-sm text-white/45">MAD Company</p>
-            <ul>
-              {LINKS.map((l, i) => (<motion.li key={l.label} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.025 * i, duration: 0.35 }} className="border-b border-white/10">
-                <Link href={l.href} onClick={() => setMobile(false)} className="block py-3.5 text-xl font-medium tracking-tight">{l.label}</Link>
-                {l.label === "Solutions" && <div className="grid grid-cols-2 gap-x-3 pb-3">{SOLUTIONS.map((s) => <Link key={s.name} href={s.href} onClick={() => setMobile(false)} className="py-2 text-sm text-white/65">{s.name}</Link>)}</div>}
-              </motion.li>))}
-            </ul>
-            <Link href="/studio/madfilms" onClick={() => setMobile(false)} className="mt-5 block rounded-full border border-[#8f3dff] py-3 text-center text-sm font-semibold text-[#8f3dff]">Explore MAD Films</Link>
-            <Link href="/#contact" onClick={() => setMobile(false)} className="mt-5 flex items-center justify-center gap-2 rounded-full bg-white py-4 text-sm font-medium text-black">Talk to MAD <span aria-hidden>→</span></Link>
-          </motion.div>
-        )}
-      </AnimatePresence>
+    <header className={`s-nav ${scrolled || menu || mobile ? "is-solid" : ""}`} onMouseLeave={() => setMenu(false)}>
+      <div className="s-wrap s-nav-bar">
+        <Link href="/" onClick={shut} aria-label="MAD Company home"><Image src="/images/mad-logo-light.png" alt="MAD" width={531} height={240} preload className="s-nav-logo" /></Link>
+        <nav aria-label="Primary">
+          <button type="button" aria-expanded={menu} aria-controls="s-menu" onMouseEnter={() => setMenu(true)} onClick={() => setMenu((v) => !v)}>Services <ChevronDown size={15} aria-hidden /></button>
+          {LINKS.map(([l, h]) => <Link key={l} href={h} onMouseEnter={() => setMenu(false)} onClick={shut}>{l}</Link>)}
+        </nav>
+        <Link href="/studio/madfilms#contact" onClick={shut} className="s-btn s-btn-navy s-nav-cta">Start a project <ArrowRight size={16} aria-hidden /></Link>
+        <button type="button" className="s-nav-burger" onClick={() => setMobile((v) => !v)} aria-expanded={mobile} aria-label={mobile ? "Close menu" : "Open menu"}>{mobile ? <X size={24} /> : <Menu size={24} />}</button>
+      </div>
+      {menu && <div id="s-menu" className="s-menu"><ul className="s-wrap">{COMPANY_SERVICES.map((s) => <li key={s.title}><Link href={s.href} onClick={shut}><b>{s.title}</b><span>{s.line}</span></Link></li>)}</ul></div>}
+      {mobile && <div className="s-sheet"><p>Services</p>{COMPANY_SERVICES.map((s) => <Link key={s.title} href={s.href} onClick={shut}>{s.title}</Link>)}<p>Company</p>{LINKS.slice(2).map(([l, h]) => <Link key={l} href={h} onClick={shut}>{l}</Link>)}<Link href="/studio/madfilms#contact" onClick={shut} className="s-btn s-btn-orange">Start a project</Link></div>}
     </header>
   );
 }
