@@ -37,7 +37,7 @@ export default async function ServicePage({ params }) {
   const s = serviceBySlug(service);
   if (!s) notFound();
   const photo = PHOTOS[s.photo];
-  const films = [...s.samples.map((id) => FILMS.find((f) => f.id === id)).filter(Boolean), ...(s.youtube || [])];
+  const films = [...(s.youtube || []), ...s.samples.map((id) => FILMS.find((f) => f.id === id)).filter(Boolean)];
   const others = SERVICES.filter((o) => o.slug !== s.slug);
   const nestle = films.some((f) => f.title.includes("Nestl"));
   const yt = films.some((f) => f.yt);
@@ -87,6 +87,7 @@ export default async function ServicePage({ params }) {
           <div className="st-wrap">
             <div><p className="st-eyebrow">Samples</p><h2 id="sv-samples-t">Press play, <em>right here.</em></h2></div>
             <div className="sv-player-grid">{films.map((f) => <SamplePlayer key={f.id || f.yt} film={f} />)}</div>
+            {s.note && <p className="st-small">{s.note}</p>}
             {yt && YOUTUBE && <p className="st-small"><a href={YOUTUBE} target="_blank" rel="noopener noreferrer">More on our YouTube channel</a></p>}
             {nestle && <p className="st-small">Nestlé work was made by a member of the MAD team as Multimedia Specialist. It does not imply a current engagement or endorsement.</p>}
           </div>
