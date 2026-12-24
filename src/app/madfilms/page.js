@@ -16,8 +16,8 @@ export const metadata = {
   metadataBase: new URL("https://madcompany.in"),
   title: TITLE,
   description: DESCRIPTION,
-  alternates: { canonical: "/studio/madfilms" },
-  openGraph: { title: TITLE, description: DESCRIPTION, url: "/studio/madfilms", images: ["/films/og.jpg"] },
+  alternates: { canonical: "/madfilms" },
+  openGraph: { title: TITLE, description: DESCRIPTION, url: "/madfilms", images: ["/films/og.jpg"] },
 };
 
 // The page is a timeline. Section ids below are the ones listed in Studio/Timeline.jsx.

@@ -25,7 +25,8 @@ Plain, short sentences. Workflows are labelled illustrative/example; outcomes ar
 |---|---|
 | `/` | `src/app/page.js`: section order lives here |
 | `/agents` | `home/AgentLibrary`, `AgentExtras`, `CTA`; data in `home/agentsData.js` |
-| `/studio/madfilms` | `components/Studio/*`: light page built as a video timeline (see below) |
+| `/madfilms` | `components/Studio/*`: light page built as a video timeline (see below) |
+| `/studio/madfilms` | Permanent redirect to `/madfilms` (`next.config.mjs`); old links in emails and LinkedIn still use it |
 | `/studio/automate` | `components/Automate/*` (dark, pastel gradient text) |
 | `/studio/reality` | `components/Reality/*` (AR/VR/3D, dark) plus `Madfilms/Reels` |
 | `/api/videos` | `src/lib/vimeo.js`: Vimeo showcase. No longer used by any page |
@@ -35,14 +36,14 @@ Plain, short sentences. Workflows are labelled illustrative/example; outcomes ar
 All in `components/home3/Home3.jsx` unless noted. Copy is in `home3/data.js` or inline; styles in `home3/home3.css`.
 
 1. `HeroX`: black hero, animated headline, particle ribbon (canvas)
-2. `Cards`: 8 tall cards; the `CARDS` and `CARD_IMG` lists are in Home3.jsx
-3. `VideoBand`: Vimeo embed; its ID is the `VIDEO_ID` inside the function (the exported top-level `VIDEO_ID` is an unused placeholder)
-4. `CustomAI` (`#custom`): "Not another AI tool"
-5. `AgentWorkforce` (`#workers`, `components/agents/`): industry tabs, categories, agent cards, detail panel. Data: `src/data/agents.js` (20 agents), `src/data/industries.js`. Styles: `workforce.css`
-6. `Automate` (`#automate`): task tabs from `TASKS`
-7. `HowCustom`
-8. `Packages` (`#packages`, `#saas`)
-9. `StudioIntro`
+2. `StudioIntro` (`#studio`): "Creative studio", introduces MAD Films with a button to /madfilms
+3. `Cards`: 8 tall cards; the `CARDS` and `CARD_IMG` lists are in Home3.jsx
+4. `VideoBand`: Vimeo embed; its ID is the `VIDEO_ID` inside the function (the exported top-level `VIDEO_ID` is an unused placeholder)
+5. `CustomAI` (`#custom`): "Not another AI tool"
+6. `AgentWorkforce` (`#workers`, `components/agents/`): industry tabs, categories, agent cards, detail panel. Data: `src/data/agents.js` (20 agents), `src/data/industries.js`. Styles: `workforce.css`
+7. `Automate` (`#automate`): task tabs from `TASKS`
+8. `HowCustom`
+9. `Packages` (`#packages`, `#saas`)
 10. `MadFilmsBand` (`#madfilms`, `home2/Sections2.jsx`): includes `VimeoFeature`, showing the first three films in `src/data/films.js`
 11. `Journey` (`#about`)
 12. `Work` (`#work`)
