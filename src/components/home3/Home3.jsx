@@ -6,6 +6,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, Check } from "lucide-react";
 import { Photo } from "../home2/ui";
 import { mailto } from "@/data/contact";
+import { PHOTOS } from "@/data/photos";
 import { EASE } from "../home/shared";
 import { TASKS, WORKERS, PACKAGES, SAAS, JOURNEY, STEPS, INTEGRATIONS, WORKS } from "./data";
 import "./home3.css";
@@ -133,7 +134,8 @@ export function Packages() {
 export function StudioIntro() {
   return (
     <section id="studio" className="m3-sec m3-dark m3-studio-intro" data-tone="dark" aria-label="MAD Films, our creative studio">
-      <div className="m3-wrap"><Reveal><p className="m3-eyebrow">Creative studio</p><h2 className="m3-big">Technology should work.<br /><em>Ideas should move.</em></h2><p className="m3-lead on-dark">MAD Films is our creative studio: SaaS explainers, training videos, factory and industrial films, infographic videos, motion design, 3D and AI video.</p><Link href="/madfilms" className="m3-btn m3-btn-light">Explore MAD Films <ArrowRight size={16} /></Link></Reveal></div>
+      <div className="m3-studio-photo" aria-hidden><Image src={PHOTOS.shoot.src} alt="" fill sizes="100vw" /></div>
+      <div className="m3-wrap"><Reveal><p className="m3-eyebrow">Creative studio</p><h2 className="m3-big">Technology should work.<br /><em>Ideas should move.</em></h2><p className="m3-lead on-dark">MAD Films is our creative studio: SaaS explainer videos, training videos, corporate and industrial films, and motion graphics, plus 3D and AI video.</p><Link href="/madfilms" className="m3-btn m3-btn-light">Explore MAD Films <ArrowRight size={16} /></Link></Reveal></div>
     </section>
   );
 }

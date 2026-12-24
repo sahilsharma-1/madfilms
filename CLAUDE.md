@@ -26,6 +26,8 @@ Plain, short sentences. Workflows are labelled illustrative/example; outcomes ar
 | `/` | `src/app/page.js`: section order lives here |
 | `/agents` | `home/AgentLibrary`, `AgentExtras`, `CTA`; data in `home/agentsData.js` |
 | `/madfilms` | `components/Studio/*`: light page built as a video timeline (see below) |
+| `/madfilms/[service]` | One page per service in `src/data/services.js` (SaaS explainers, training videos, corporate films, motion graphics), with click-to-play samples (`Studio/SamplePlayer.jsx`, Vimeo or YouTube) |
+| `/sitemap.xml`, `/robots.txt` | `app/sitemap.js` and `app/robots.js`; add new public routes to the sitemap |
 | `/studio/madfilms` | Permanent redirect to `/madfilms` (`next.config.mjs`); old links in emails and LinkedIn still use it |
 | `/studio/automate` | `components/Automate/*` (dark, pastel gradient text) |
 | `/studio/reality` | `components/Reality/*` (AR/VR/3D, dark) plus `Madfilms/Reels` |
@@ -82,3 +84,9 @@ These are NOT rendered anywhere (older homepage versions), so edits to them do n
 - `Madfilms/`: everything except `Reels` (used by MAD Reality). The old Films page
 
 The live equivalent of `AgentsExplorer` is `Automate` in Home3.jsx.
+
+## Photos and services
+- Real stock photos live in `src/data/photos.js` (Pexels, credits kept there). Swap one by saving `/public/media/people/<key>.jpg` and changing its `src`. `next.config.mjs` allows images.pexels.com for next/image.
+- Service copy lives in `src/data/services.js`. Only list samples that are real MAD work and fit the service; no invented clients, results, prices or reviews.
+- MAD Films' YouTube channel is `YOUTUBE` in `src/data/contact.js` (also shown as the footer's YouTube icon).
+- The enquiry form (`app/api/enquiry/route.js`) sends to `EMAIL` in `src/data/contact.js` through Resend; without RESEND_API_KEY and ENQUIRY_FROM it falls back to the visitor's email app, to the same address.
