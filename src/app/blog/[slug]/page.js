@@ -71,7 +71,7 @@ export default async function PostPage({ params }) {
           <h2 id="bl-cta-t">{service.ask}</h2>
           <p>Tell us what it&rsquo;s for and who will watch it. We reply by email with a fixed quote.</p>
           <p className="bl-cta-links">
-            <Link className="bl-btn" href="/studio/madfilms#contact">Start an enquiry</Link>
+            <Link className="bl-btn" href="/madfilms#contact">Start an enquiry</Link>
             <a href={mailto(`Enquiry: ${service.label}`)}>Or write to us</a>
           </p>
         </div>
