@@ -6,6 +6,7 @@ import { MadFilmsBand } from "@/components/home2/Sections2";
 import Footer from "@/components/home/Footer";
 import "@/components/home/home.css";
 import "@/components/home2/home2.css";
+import { SOCIAL_URLS } from "@/data/contact";
 
 const SITE = "https://madcompany.in";
 const TITLE = "MAD Company | AI and creative systems for business";
@@ -24,7 +25,7 @@ export const metadata = {
 };
 
 const jsonLd = [
-  { "@context": "https://schema.org", "@type": "Organization", name: "MAD Company", url: SITE, description: DESCRIPTION, email: "hello@madcompany.in" },
+  { "@context": "https://schema.org", "@type": "Organization", name: "MAD Company", url: SITE, description: DESCRIPTION, email: "hello@madcompany.in", sameAs: SOCIAL_URLS },
   { "@context": "https://schema.org", "@type": "WebSite", name: "MAD Company", url: SITE },
 ];
 

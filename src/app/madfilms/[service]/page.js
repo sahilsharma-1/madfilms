@@ -9,7 +9,7 @@ import SamplePlayer from "@/components/Studio/SamplePlayer";
 import { SERVICES, serviceBySlug } from "@/data/services";
 import { FILMS } from "@/data/films";
 import { PHOTOS } from "@/data/photos";
-import { YOUTUBE } from "@/data/contact";
+import { YOUTUBE, SOCIAL_URLS } from "@/data/contact";
 import "@/components/home/home.css";
 import "@/components/Studio/studio.css";
 
@@ -42,7 +42,7 @@ export default async function ServicePage({ params }) {
   const nestle = films.some((f) => f.title.includes("Nestl"));
   const yt = films.some((f) => f.yt);
   const jsonLd = [
-    { "@context": "https://schema.org", "@type": "Service", name: s.title, serviceType: s.name, description: s.description, url: `${SITE}/madfilms/${s.slug}`, areaServed: "Worldwide", provider: { "@type": "Organization", name: "MAD Company", url: SITE, email: "hello@madcompany.in" } },
+    { "@context": "https://schema.org", "@type": "Service", name: s.title, serviceType: s.name, description: s.description, url: `${SITE}/madfilms/${s.slug}`, areaServed: "Worldwide", provider: { "@type": "Organization", name: "MAD Company", url: SITE, email: "hello@madcompany.in", sameAs: SOCIAL_URLS } },
     { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: s.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
     { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
       { "@type": "ListItem", position: 1, name: "MAD Company", item: SITE },

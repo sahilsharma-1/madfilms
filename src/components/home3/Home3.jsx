@@ -7,6 +7,7 @@ import { ArrowRight, Check } from "lucide-react";
 import { Photo } from "../home2/ui";
 import { mailto } from "@/data/contact";
 import { PHOTOS } from "@/data/photos";
+import SocialLinks from "@/components/SocialLinks";
 import { EASE } from "../home/shared";
 import { TASKS, WORKERS, PACKAGES, SAAS, JOURNEY, STEPS, INTEGRATIONS, WORKS } from "./data";
 import "./home3.css";
@@ -260,6 +261,7 @@ export function HeroX() {
           <b>Work, handled.</b>
           <p>MAD builds custom AI agents and automation around your company&rsquo;s data, tools, rules and workflows.</p>
           <a href="#automate" className="m3-hx-link">See what we automate <i><ArrowRight size={12} /></i></a>
+          <SocialLinks size={15} className="m3-hx-social" />
         </motion.div>
         <button type="button" className="m3-hx-pause" onClick={() => setPaused((v) => !v)} aria-label={paused ? "Play background animation" : "Pause background animation"}>{paused ? <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z" /></svg> : <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M5 4h5v16H5zM14 4h5v16h-5z" /></svg>}</button>
       </div>

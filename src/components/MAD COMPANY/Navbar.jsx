@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X, ChevronDown, ArrowUpRight } from "lucide-react";
 import { INDUSTRIES } from "../home/content";
+import SocialLinks from "../SocialLinks";
 
 // Every target is a real route or a homepage anchor. Studio pages render this bar with no props (always dark);
 // the homepage passes `adaptive` and the bar flips between dark and light depending on the section beneath it.
@@ -87,6 +88,7 @@ export default function Navbar({ adaptive = false }) {
           </nav>
 
           <div className="hidden items-center gap-2 lg:flex">
+            <SocialLinks size={15} className="mr-1 hidden items-center xl:flex" linkClass={`grid h-9 w-8 place-items-center rounded-full transition-colors ${T.link}`} />
             <Link href="/madfilms" className="rounded-full border border-[#8f3dff] px-4 py-2 text-sm font-semibold tracking-wide text-[#8f3dff] transition-colors hover:bg-[#8f3dff] hover:text-white">MAD FILMS</Link>
             <Link href="/#contact" className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-colors ${T.cta}`}>
               Talk to MAD <span aria-hidden>→</span>
@@ -146,6 +148,8 @@ export default function Navbar({ adaptive = false }) {
             </ul>
             <Link href="/madfilms" onClick={() => setMobile(false)} className="mt-5 block rounded-full border border-[#8f3dff] py-3 text-center text-sm font-semibold text-[#8f3dff]">Explore MAD Films</Link>
             <Link href="/#contact" onClick={() => setMobile(false)} className="mt-5 flex items-center justify-center gap-2 rounded-full bg-white py-4 text-sm font-medium text-black">Talk to MAD <span aria-hidden>→</span></Link>
+            <p className="mb-1 mt-8 text-sm text-white/45">Follow MAD Company</p>
+            <SocialLinks size={20} className="-ml-3 flex items-center" linkClass="grid h-12 w-12 place-items-center text-white/80 transition-colors hover:text-white" />
           </motion.div>
         )}
       </AnimatePresence>
