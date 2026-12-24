@@ -88,5 +88,6 @@ The live equivalent of `AgentsExplorer` is `Automate` in Home3.jsx.
 ## Photos and services
 - Real stock photos live in `src/data/photos.js` (Pexels, credits kept there). Swap one by saving `/public/media/people/<key>.jpg` and changing its `src`. `next.config.mjs` allows images.pexels.com for next/image.
 - Service copy lives in `src/data/services.js`. Only list samples that are real MAD work and fit the service; no invented clients, results, prices or reviews.
+- Samples MAD made only to show a style (like the made-up app Okaylane) sit in a service's `youtube` list with a `poster` in `public/samples/` (small WebP) and a `note` that says they are samples; never present them as client work.
 - MAD Films' YouTube channel is `YOUTUBE` in `src/data/contact.js` (also shown as the footer's YouTube icon).
 - The enquiry form (`app/api/enquiry/route.js`) sends to `EMAIL` in `src/data/contact.js` through Resend; without RESEND_API_KEY and ENQUIRY_FROM it falls back to the visitor's email app, to the same address.

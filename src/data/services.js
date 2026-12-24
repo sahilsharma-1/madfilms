@@ -18,7 +18,11 @@ export const SERVICES = [
     gets: ["Script and storyboard", "Voiceover and music", "Interface and motion animation", "16:9, square and vertical versions"],
     also: "Product teasers, feature updates and interface walkthroughs.",
     samples: ["750621517", "1210863131"],
-    youtube: [{ yt: "xzntDKWTqJs", title: "mCURA for doctors", kind: "Product short", len: "YouTube", tall: true }],
+    youtube: [
+      { yt: "2-Da3GDpabI", title: "Okaylane: one-tap approvals", kind: "Sample explainer by MAD Company", len: "0:38", tall: true, poster: "/samples/saas-sample-01.webp" },
+      { yt: "xzntDKWTqJs", title: "mCURA for doctors", kind: "Product short", len: "YouTube", tall: true },
+    ],
+    note: "Okaylane is a made-up app. MAD Company made this sample to show the style; no client is involved.",
     faq: [
       ["How long should a SaaS explainer be?", "Most homepage explainers work best at 60 to 90 seconds. Feature and onboarding videos can be shorter, or a longer walkthrough split into chapters."],
       ["Do you need access to our product?", "A screen recording or design files are enough to start. We rebuild the interface in motion so it stays sharp and on brand."],
@@ -39,6 +43,10 @@ export const SERVICES = [
     gets: ["Learning goals and script", "Chapters of 2 to 5 minutes", "Captions on every video", "Files ready for your LMS"],
     also: "We can also make interactive training videos, with questions and choices between chapters, and language versions on request.",
     samples: [],
+    youtube: [
+      { yt: "_ewrzyVyaSk", title: "Can you spot the fake email?", kind: "Sample training lesson by MAD Company", len: "0:35", tall: true, poster: "/samples/training-sample-01.webp" },
+    ],
+    note: "A sample lesson MAD Company made to show the style. The company, emails and people in it are made up.",
     faq: [
       ["Can training videos be interactive?", "Yes. We can add questions, choices and checkpoints between chapters, and export for most learning platforms. Tell us which LMS you use."],
       ["Animated or filmed?", "Animation suits policies, processes and anything hard to film. Filming suits people skills and real workplaces. Many modules mix both."],
