@@ -1,14 +1,8 @@
 import Link from "next/link";
-import { FaLinkedin, FaYoutube, FaInstagram } from "react-icons/fa6";
 import { EMAIL, SOCIAL } from "@/data/contact";
+import SocialLinks from "@/components/SocialLinks";
 import { INDUSTRIES } from "@/data/industries";
 
-// Profile URLs come from src/data/contact.js. Empty ones are not rendered.
-const SOCIALS = [
-  { icon: FaLinkedin, label: "LinkedIn", href: SOCIAL.linkedin },
-  { icon: FaYoutube, label: "YouTube", href: SOCIAL.youtube },
-  { icon: FaInstagram, label: "Instagram", href: SOCIAL.instagram },
-].filter((s) => s.href);
 const COMPANY = [["Work", "/#work"], ["About", "/#about"], ["Blog", "/blog"], ["Careers", `mailto:${EMAIL}?subject=Careers`], ["Contact", "/#contact"]];
 const SOLUTIONS = [
   ["AI Agents", "/#workers"],
@@ -39,9 +33,7 @@ export default function Footer({ films = false }) {
           <div>
             <p className="max-w-[16rem] text-[1.35rem] leading-snug tracking-tight">{films ? "SaaS explainers, training videos, corporate films and motion graphics from MAD Films." : "Technology and creative systems for the work your business needs done."}</p>
             <a href={`mailto:${EMAIL}`} className="mt-6 inline-block text-[.95rem] underline underline-offset-4" style={{ color: "var(--soft)" }}>{EMAIL}</a>
-            {SOCIALS.length > 0 && (
-              <div className="mt-6 flex items-center gap-5">{SOCIALS.map((s) => (<a key={s.label} href={s.href} aria-label={s.label} className="transition-colors hover:text-white" style={{ color: "var(--mute)" }}><s.icon size={17} /></a>))}</div>
-            )}
+            <SocialLinks className="mt-6 flex items-center gap-1" linkClass="grid h-10 w-10 place-items-center transition-colors hover:text-white" style={{ color: "var(--mute)" }} />
           </div>
           {films ? <>
             <Col title="MAD Films">{FILM_SERVICES.map(([label, href]) => <A key={label} href={href}>{label}</A>)}</Col>

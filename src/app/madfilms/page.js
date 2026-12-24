@@ -8,7 +8,7 @@ import { Films, Work, Process } from "@/components/Studio/Showcase";
 import { Explain, Plans } from "@/components/Studio/Explain";
 import Enquiry from "@/components/Studio/Enquiry";
 import { SERVICES } from "@/data/services";
-import { SOCIAL } from "@/data/contact";
+import { SOCIAL_URLS } from "@/data/contact";
 import "@/components/home/home.css";
 import "@/components/Studio/studio.css";
 
@@ -18,7 +18,7 @@ const SITE = "https://madcompany.in";
 const jsonLd = {
   "@context": "https://schema.org", "@type": "ProfessionalService", name: "MAD Films", url: `${SITE}/madfilms`, description: DESCRIPTION,
   parentOrganization: { "@type": "Organization", name: "MAD Company", url: SITE }, areaServed: "Worldwide",
-  sameAs: [SOCIAL.youtube].filter(Boolean),
+  sameAs: SOCIAL_URLS,
   hasOfferCatalog: { "@type": "OfferCatalog", name: "Video production", itemListElement: SERVICES.map((s) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: s.title, url: `${SITE}/madfilms/${s.slug}` } })) },
 };
 export const metadata = {

@@ -209,3 +209,7 @@
 .m3-card:hover .m3-card-img,.m3-card.is-open .m3-card-img{filter:none;mix-blend-mode:normal;opacity:1}
 .m3-card.is-light .m3-card-art::after{background:linear-gradient(var(--b) 8%,#0000 60%)}
 .m3-card-t{font-size:clamp(1rem,1.55vw,1.35rem);letter-spacing:-.03em;font-weight:700}
+
+/* social icons under the hero text */
+.m3-hx-social{display:flex;gap:.2rem;margin:.6rem 0 0 -.6rem;padding:0;list-style:none}
+.m3-hx-social a{display:grid;place-items:center;width:2.5rem;height:2.5rem;color:rgba(255,255,255,.7);transition:color .2s}.m3-hx-social a:hover{color:#fff}
