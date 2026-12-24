@@ -35,6 +35,7 @@ export default function Home() {
       <a href="#automate" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-full focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:text-black">Skip to content</a>
       <Navbar adaptive />
       <HeroX />
+      <StudioIntro />
       <Cards />
       <VideoBand />
       <CustomAI />
@@ -42,7 +43,6 @@ export default function Home() {
       <Automate />
       <HowCustom />
       <Packages />
-      <StudioIntro />
       <MadFilmsBand />
       <Journey />
       <Work />

@@ -10,7 +10,7 @@ export const SERVICES = [
   { id: "products", name: "AI Products", line: "Software and SaaS with intelligence built in.", href: "/#services" },
   { id: "data", name: "Data Intelligence", line: "Connected data that answers real questions.", href: "/#services" },
   { id: "experience", name: "Digital Experience", line: "Interfaces and immersive experiences people enjoy using.", href: "/studio/reality" },
-  { id: "creative", name: "AI Content & Creative", line: "Brand, film and content, produced with AI.", href: "/studio/madfilms" },
+  { id: "creative", name: "AI Content & Creative", line: "Brand, film and content, produced with AI.", href: "/madfilms" },
   { id: "integration", name: "Enterprise Integration", line: "Connected to the CRM, ERP and APIs you already run.", href: "/#services" },
 ];
 
@@ -111,7 +111,7 @@ export const CASES = [
     outcome: "In pilot across MENA, Oceania, the Philippines and MYSG.",
     metrics: [["562", "active users onboarded"], ["620K+", "employee advocacy content reach"]],
     img: { src: "/images/projects/Talent Attraction Insights.jpg", alt: "Talent Attraction Insights dashboard" },
-    href: "/studio/madfilms",
+    href: "/madfilms",
   },
   {
     id: "mod", client: "Ministry of Defence", sector: "Government",

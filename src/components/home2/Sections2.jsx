@@ -40,7 +40,7 @@ export function MarketingFlow() {
   );
 }
 
-/* 08 MAD FILMS: dark and cinematic. CTA opens the EXISTING /studio/madfilms route. */
+/* 08 MAD FILMS: dark and cinematic. CTA opens the EXISTING /madfilms route. */
 export function MadFilmsBand() {
   // Concept tiles instead of photo thumbnails: icon + name + one plain line each. No client claims.
   const items = [
@@ -73,7 +73,7 @@ export function MadFilmsBand() {
           <div>
             <p className="text-[.75rem] uppercase tracking-[.1em] text-white/45">Selected work · NESTLEVEL Digital Podcast · Recruiter Toolkit · Talent Attraction Insights</p>
           </div>
-          <Link href="/studio/madfilms" className="h2-btn h2-btn-orange">Explore MAD Studio <span aria-hidden>→</span></Link>
+          <Link href="/madfilms" className="h2-btn h2-btn-orange">Explore MAD Studio <span aria-hidden>→</span></Link>
         </div>
       </div>
     </section>

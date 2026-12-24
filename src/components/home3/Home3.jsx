@@ -132,8 +132,8 @@ export function Packages() {
 
 export function StudioIntro() {
   return (
-    <section className="m3-sec m3-dark m3-studio-intro" data-tone="dark" aria-label="MAD Studio">
-      <div className="m3-wrap"><Reveal><h2 className="m3-big">Technology should work.<br /><em>Ideas should move.</em></h2><p className="m3-lead on-dark">MAD Studio is where the work gets seen: SaaS explainers, corporate training videos, infographic animation, motion design, 3D, AI video, UGC and product films.</p><Link href="/studio/madfilms" className="m3-btn m3-btn-light">Visit MAD Studio <ArrowRight size={16} /></Link></Reveal></div>
+    <section id="studio" className="m3-sec m3-dark m3-studio-intro" data-tone="dark" aria-label="MAD Films, our creative studio">
+      <div className="m3-wrap"><Reveal><p className="m3-eyebrow">Creative studio</p><h2 className="m3-big">Technology should work.<br /><em>Ideas should move.</em></h2><p className="m3-lead on-dark">MAD Films is our creative studio: SaaS explainers, training videos, factory and industrial films, infographic videos, motion design, 3D and AI video.</p><Link href="/madfilms" className="m3-btn m3-btn-light">Explore MAD Films <ArrowRight size={16} /></Link></Reveal></div>
     </section>
   );
 }
@@ -197,7 +197,7 @@ const CARDS = [
   { k: "Software & SaaS", t: "Products and internal tools built for your business", d: "Custom software and ready-to-use workflow products. Products not yet live are labelled Coming soon.", href: "#packages", img: "c3", a: "#e9e6df", b: "#e9e6df", light: true },
   { k: "Data & Intelligence", t: "Your information, joined up and usable", d: "Systems that bring your records, spreadsheets and databases together so work and reporting run on one picture.", href: "#custom", img: "c4", a: "#15135a", b: "#15135a" },
   { k: "AI Workers", t: "A worker for sales, support, HR and finance", d: "Pick the repetitive job. See what an agent does step by step, and where a person approves.", href: "#workers", img: "c5", a: "#4a1029", b: "#4a1029" },
-  { k: "MAD Studio", t: "Explainers, training videos, motion and 3D", d: "SaaS explainers, corporate training and infographic videos, plus motion, 3D, AI video, UGC and product films.", href: "/studio/madfilms", img: "c6", a: "#2a0f45", b: "#2a0f45" },
+  { k: "MAD Studio", t: "Explainers, training videos, motion and 3D", d: "SaaS explainers, corporate training and infographic videos, plus motion, 3D, AI video, UGC and product films.", href: "/madfilms", img: "c6", a: "#2a0f45", b: "#2a0f45" },
   { k: "Work", t: "Projects already part of MAD's portfolio", d: "A selection of existing work across creative, data and content.", href: "#work", img: "c7", a: "#d9d8dc", b: "#d9d8dc", light: true },
   { k: "How we work", t: "You bring the problem. We build the solution.", d: "Six clear steps from describing the job to launching it and improving it.", href: "#process", img: "c8", a: "#15135a", b: "#15135a" },
 ];
