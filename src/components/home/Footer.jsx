@@ -9,7 +9,7 @@ const SOCIALS = [
   { icon: FaYoutube, label: "YouTube", href: SOCIAL.youtube },
   { icon: FaInstagram, label: "Instagram", href: SOCIAL.instagram },
 ].filter((s) => s.href);
-const COMPANY = [["Work", "/#work"], ["About", "/#about"], ["Careers", `mailto:${EMAIL}?subject=Careers`], ["Contact", "/#contact"]];
+const COMPANY = [["Work", "/#work"], ["About", "/#about"], ["Blog", "/blog"], ["Careers", `mailto:${EMAIL}?subject=Careers`], ["Contact", "/#contact"]];
 const SOLUTIONS = [
   ["AI Agents", "/#workers"],
   ["Business Automation", "/#automate"],

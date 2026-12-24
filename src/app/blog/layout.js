@@ -9,7 +9,7 @@ export default function BlogLayout({ children }) {
     <div className={`bl ${fontVars}`}>
       <Navbar adaptive />
       <main>{children}</main>
-      <div className="mx"><Footer /></div>
+      <div className="mx"><Footer films /></div>
     </div>
   );
 }
