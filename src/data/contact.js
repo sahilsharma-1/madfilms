@@ -2,7 +2,8 @@
 export const EMAIL = "hello@madcompany.in";
 export const BOOKING_URL = ""; // e.g. "https://calendly.com/your-name/intro-call". Empty: "Schedule a call" opens an email instead.
 export const WHATSAPP = "";    // digits only with country code, e.g. "919876543210". Empty: no WhatsApp link is shown.
-export const SOCIAL = { linkedin: "", youtube: "", instagram: "" }; // full profile URLs. Empty ones are not shown.
+export const YOUTUBE = "https://www.youtube.com/@whitehorseproduction-c3b"; // MAD Films' YouTube channel (named WhiteHorse on YouTube)
+export const SOCIAL = { linkedin: "", youtube: YOUTUBE, instagram: "" }; // full profile URLs. Empty ones are not shown.
 
 export const mailto = (subject, body) => `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}${body ? `&body=${encodeURIComponent(body)}` : ""}`;
 export const callHref = BOOKING_URL || mailto("Schedule a call");

@@ -13,7 +13,7 @@ const LINKS = [
   { label: "What We Automate", href: "/#automate" },
   { label: "Packages", href: "/#packages" },
   { label: "Work", href: "/#work" },
-  { label: "Studio", href: "/madfilms" },
+  { label: "Blog", href: "/blog" },
   { label: "About", href: "/#about" },
 ];
 const SOLUTIONS = [

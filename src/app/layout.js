@@ -12,6 +12,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
+  metadataBase: new URL("https://madcompany.in"),
   title: { default: "MAD Company", template: "%s | MAD Company" },
   description: "MAD Company builds AI agents, software, data and automation systems for businesses.",
 };

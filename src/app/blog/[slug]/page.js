@@ -6,6 +6,9 @@ import Card from "@/components/Blog/Card";
 import { SERVICES, formatDate, getPost, getPosts, parseBody } from "@/lib/blog";
 import { mailto } from "@/data/contact";
 
+// Blog topic -> its service page under /madfilms (src/data/services.js).
+const SERVICE_PAGE = { saas: "saas-explainer-videos", training: "training-videos", corporate: "corporate-films", motion: "motion-graphics" };
+
 const SITE = "https://madcompany.in";
 
 // Only the posts that exist at build time are pages. Any other address is a 404.
@@ -72,6 +75,7 @@ export default async function PostPage({ params }) {
           <p>Tell us what it&rsquo;s for and who will watch it. We reply by email with a fixed quote.</p>
           <p className="bl-cta-links">
             <Link className="bl-btn" href="/madfilms#contact">Start an enquiry</Link>
+            {SERVICE_PAGE[post.service] && <Link href={`/madfilms/${SERVICE_PAGE[post.service]}`}>See {service.label.toLowerCase()} and samples</Link>}
             <a href={mailto(`Enquiry: ${service.label}`)}>Or write to us</a>
           </p>
         </div>

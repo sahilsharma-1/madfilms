@@ -7,14 +7,24 @@ import { Edit, Motion, Space, Social, Decks } from "@/components/Studio/Tracks";
 import { Films, Work, Process } from "@/components/Studio/Showcase";
 import { Explain, Plans } from "@/components/Studio/Explain";
 import Enquiry from "@/components/Studio/Enquiry";
+import { SERVICES } from "@/data/services";
+import { SOCIAL } from "@/data/contact";
 import "@/components/home/home.css";
 import "@/components/Studio/studio.css";
 
-const TITLE = "MAD Films";
-const DESCRIPTION = "SaaS explainer videos, training videos, factory and industrial films and infographic animation from MAD Films, the video studio of MAD Company. Plus film, motion, 3D, social and design.";
+const TITLE = "MAD Films | SaaS Explainer, Training Video and Corporate Film Production";
+const DESCRIPTION = "MAD Films is a video production studio in India for SaaS explainer videos, corporate training videos, corporate and industrial films, and motion graphics and infographic animation.";
+const SITE = "https://madcompany.in";
+const jsonLd = {
+  "@context": "https://schema.org", "@type": "ProfessionalService", name: "MAD Films", url: `${SITE}/madfilms`, description: DESCRIPTION,
+  parentOrganization: { "@type": "Organization", name: "MAD Company", url: SITE }, areaServed: "Worldwide",
+  sameAs: [SOCIAL.youtube].filter(Boolean),
+  hasOfferCatalog: { "@type": "OfferCatalog", name: "Video production", itemListElement: SERVICES.map((s) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: s.title, url: `${SITE}/madfilms/${s.slug}` } })) },
+};
 export const metadata = {
   metadataBase: new URL("https://madcompany.in"),
-  title: TITLE,
+  title: { absolute: TITLE },
+  keywords: ["SaaS explainer video", "corporate training video production", "training video company India", "corporate film production", "industrial video", "factory video", "motion graphics", "infographic video", "MAD Films"],
   description: DESCRIPTION,
   alternates: { canonical: "/madfilms" },
   openGraph: { title: TITLE, description: DESCRIPTION, url: "/madfilms", images: ["/films/og.jpg"] },
@@ -24,6 +34,7 @@ export const metadata = {
 export default function MadfilmsPage() {
   return (
     <main className={`st ${fontVars}`}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <Navbar adaptive />
       <Hero />
       <Films />
