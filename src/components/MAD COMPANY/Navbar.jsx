@@ -88,7 +88,7 @@ export default function Navbar({ adaptive = false }) {
           </nav>
 
           <div className="hidden items-center gap-2 lg:flex">
-            <SocialLinks size={15} className="mr-1 flex items-center" linkClass={`grid h-9 w-8 place-items-center rounded-full transition-colors ${T.link}`} />
+            <SocialLinks size={15} className="mr-1 hidden items-center xl:flex" linkClass={`grid h-9 w-8 place-items-center rounded-full transition-colors ${T.link}`} />
             <Link href="/madfilms" className="rounded-full border border-[#8f3dff] px-4 py-2 text-sm font-semibold tracking-wide text-[#8f3dff] transition-colors hover:bg-[#8f3dff] hover:text-white">MAD FILMS</Link>
             <Link href="/#contact" className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-colors ${T.cta}`}>
               Talk to MAD <span aria-hidden>→</span>
