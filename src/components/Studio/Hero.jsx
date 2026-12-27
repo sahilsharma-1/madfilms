@@ -3,6 +3,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Pause, Play } from "lucide-react";
 import { useReducedMotion } from "framer-motion";
+import { BOOKING_URL, BOOKING_LABEL } from "@/data/contact";
 
 const FOCUS = [
   ["explain", "Explain", "& Train", "/films/750621517.webp"],
@@ -84,7 +85,10 @@ export default function Hero() {
         <p className="st-eyebrow">Explainers / Training / Motion / 3D / Social</p>
         <h1 id="st-h1">We make ideas <em>move.</em></h1>
         <p className="st-hero-lead">MAD Films is the video studio inside MAD Company. We make SaaS explainer videos, corporate training videos, corporate and industrial films and motion graphics, with one team for film, motion, 3D, social and design.</p>
-        <a href="#contact" className="st-go">Start a project <i><ArrowRight size={16} /></i></a>
+        <div className="st-hero-ctas">
+          <a href="#contact" className="st-go">Start a project <i><ArrowRight size={16} /></i></a>
+          {BOOKING_URL && <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="st-book">{BOOKING_LABEL}</a>}
+        </div>
       </div>
       <ul className="st-wrap st-focus">
         {FOCUS.map(([id, a, b, src]) => (

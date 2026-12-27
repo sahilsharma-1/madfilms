@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
-import { BOOKING_URL, EMAIL, mailto, whatsappHref } from "@/data/contact";
+import { ArrowRight } from "lucide-react";
+import { BOOKING_URL, BOOKING_LABEL, EMAIL, mailto, whatsappHref } from "@/data/contact";
 
 const SERVICES = ["SaaS explainer", "Training videos", "Corporate film", "Motion graphics", "Film & edit", "3D & AI", "Social & UGC", "Decks & design", "Not sure yet"];
 
@@ -27,11 +28,11 @@ export default function Enquiry() {
       <div className="st-wrap st-contact-grid">
         <div>
           <div><p className="st-eyebrow">Contact</p><h2 id="st-contact-t">What should <em>we make?</em></h2></div>
-          <p>Tell us a little and we will reply by email.</p>
+          <p>Tell us a little and we will reply by email.{BOOKING_URL && " Rather talk? Pick a time and we will call you."}</p>
+          {BOOKING_URL && <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="st-go st-contact-book">{BOOKING_LABEL} <i><ArrowRight size={16} /></i></a>}
           <ul>
             <li><a href={mailto("Project enquiry")}>{EMAIL}</a></li>
             {whatsappHref && <li><a href={whatsappHref} target="_blank" rel="noopener noreferrer">Message us on WhatsApp</a></li>}
-            {BOOKING_URL && <li><a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">Book a call</a></li>}
           </ul>
         </div>
         {state === "sent" ? <p className="st-done" role="status">Thank you. Your enquiry is with us.</p> : (

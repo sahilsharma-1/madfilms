@@ -9,7 +9,7 @@ import SamplePlayer from "@/components/Studio/SamplePlayer";
 import { SERVICES, serviceBySlug } from "@/data/services";
 import { FILMS } from "@/data/films";
 import { PHOTOS } from "@/data/photos";
-import { YOUTUBE, SOCIAL_URLS } from "@/data/contact";
+import { YOUTUBE, SOCIAL_URLS, BOOKING_URL, BOOKING_LABEL } from "@/data/contact";
 import "@/components/home/home.css";
 import "@/components/Studio/studio.css";
 
@@ -65,6 +65,7 @@ export default async function ServicePage({ params }) {
             <p className="sv-lead">{s.lead}</p>
             <div className="sv-ctas">
               <Link href="/madfilms#contact" className="st-go">Get a quote <i><ArrowRight size={16} /></i></Link>
+              {BOOKING_URL && <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="sv-ghost">{BOOKING_LABEL}</a>}
               {films.length > 0 && <a href="#samples" className="sv-ghost">Watch samples</a>}
             </div>
           </div>
@@ -112,7 +113,7 @@ export default async function ServicePage({ params }) {
         <div className="st-wrap">
           <div><p className="st-eyebrow">Also from MAD Films</p><h2 id="sv-more-t">Other ways <em>we help.</em></h2></div>
           <ul className="sv-more-grid">{others.map((o) => <li key={o.slug}><Link href={`/madfilms/${o.slug}`}><span>{o.for}</span><b>{o.name}</b><ArrowRight size={18} /></Link></li>)}</ul>
-          <div className="sv-end"><p>Tell us what you need explained. We reply with a plan and a fixed quote.</p><Link href="/madfilms#contact" className="st-go">Start a project <i><ArrowRight size={16} /></i></Link></div>
+          <div className="sv-end"><p>Tell us what you need explained. We reply with a plan and a fixed quote.</p><Link href="/madfilms#contact" className="st-go">Start a project <i><ArrowRight size={16} /></i></Link>{BOOKING_URL && <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="sv-book">or {BOOKING_LABEL.toLowerCase()}</a>}</div>
         </div>
       </section>
 

@@ -1,6 +1,7 @@
 // One place for every contact detail on the site. Fill in the empty ones and the buttons appear by themselves.
 export const EMAIL = "hello@madcompany.in";
-export const BOOKING_URL = ""; // e.g. "https://calendly.com/your-name/intro-call". Empty: "Schedule a call" opens an email instead.
+export const BOOKING_URL = "https://calendly.com/itsahil613/15-minute-call-with-mad-company"; // 15-minute call on Calendly. Empty: the booking buttons hide and "Schedule a call" opens an email instead.
+export const BOOKING_LABEL = "Book a 15-minute call";
 export const WHATSAPP = "";    // digits only with country code, e.g. "919876543210". Empty: no WhatsApp link is shown.
 export const YOUTUBE = "https://www.youtube.com/@whitehorseproduction-c3b"; // MAD Company's YouTube channel (the handle still says whitehorseproduction)
 // MAD Company's social pages, full URLs. Empty ones are not shown. They appear in the menu, the footer,
