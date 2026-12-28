@@ -2,7 +2,9 @@
 export const EMAIL = "hello@madcompany.in";
 export const BOOKING_URL = "https://calendly.com/itsahil613/15-minute-call-with-mad-company"; // 15-minute call on Calendly. Empty: the booking buttons hide and "Schedule a call" opens an email instead.
 export const BOOKING_LABEL = "Book a 15-minute call";
-export const WHATSAPP = "";    // digits only with country code, e.g. "919876543210". Empty: no WhatsApp link is shown.
+export const WHATSAPP = "919717368303"; // sales team, digits only with country code. Empty: no WhatsApp link is shown.
+export const PHONE = "+919717368303";    // sales team, for call links. Empty: no call link is shown.
+export const PHONE_DISPLAY = "+91 97173 68303";
 export const YOUTUBE = "https://www.youtube.com/@whitehorseproduction-c3b"; // MAD Company's YouTube channel (the handle still says whitehorseproduction)
 // MAD Company's social pages, full URLs. Empty ones are not shown. They appear in the menu, the footer,
 // the homepage hero and the sameAs list of the structured data.
@@ -16,4 +18,5 @@ export const SOCIAL_URLS = Object.values(SOCIAL).filter(Boolean);
 
 export const mailto = (subject, body) => `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}${body ? `&body=${encodeURIComponent(body)}` : ""}`;
 export const callHref = BOOKING_URL || mailto("Schedule a call");
-export const whatsappHref = WHATSAPP ? `https://wa.me/${WHATSAPP}` : null;
+export const whatsappHref = WHATSAPP ? `https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Hi MAD Company, I would like to talk to your sales team.")}` : null;
+export const telHref = PHONE ? `tel:${PHONE}` : null;
