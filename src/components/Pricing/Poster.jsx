@@ -19,7 +19,7 @@ export default function Poster({ picks }) {
         <h1 id="pr-h1"><span className="pp-name">{SALE.name} sale, <em>at least</em> </span><span className="pp-big">{Math.round(SALE.off * 100)}% off</span></h1>
         <div className="pp-low">
           <div>
-            <p className="pp-lead">Every video and monthly plan is at least {Math.round(SALE.off * 100)}% below its regular price until the end of <b>{SALE_UNTIL_FULL}</b>.</p>
+            <p className="pp-lead">Every video and monthly plan is at least {Math.round(SALE.off * 100)}% below its regular price until the end of <b>{SALE_UNTIL_FULL}</b>. On monthly plans, that price covers your first {SALE.months} months.</p>
             <Ask text={`Hi MAD Company, I would like to know more about the ${SALE.name} sale.`} />
           </div>
           <ul>{picks.map((p) => <li key={p.name}><a href={p.monthly ? "#monthly" : "#videos"}><span>{p.name}</span><b>{p.from ? "from " : ""}{rupees(p.now)}</b></a></li>)}</ul>

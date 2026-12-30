@@ -234,6 +234,8 @@ html:has(.st){scroll-behavior:smooth;scroll-padding-top:4rem}
 .st-contact input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}
 .st-contact .st-btn{background:var(--cobalt);color:#fff}.st-contact .st-btn:hover{background:var(--ink)}
 .st-contact-grid ul{font-weight:500;font-size:1.1rem}
+.st-send{display:flex;flex-wrap:wrap;gap:.8rem}
+.st-contact .st-btn-wa{background:#25d366;color:#06240f}.st-contact .st-btn-wa:hover{background:var(--ink);color:#fff}.st-btn-wa:hover svg{transform:none}
 .st-slim{background:#050506;color:#fff;border-color:#fff3}.st-slim-bar{background:#fff2}.st-slim li button{border-color:#fff2}
 @media(min-width:700px){.st-process li{grid-template-columns:1fr 1fr}}
 @media(min-width:900px){

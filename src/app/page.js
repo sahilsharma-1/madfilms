@@ -3,9 +3,11 @@ import Navbar from "@/components/MAD COMPANY/Navbar";
 import { HeroX, Cards, VideoBand, Automate, CustomAI, HowCustom, Packages, StudioIntro, Journey, Work, Process, RoiAndContact } from "@/components/home3/Home3";
 import AgentWorkforce from "@/components/agents/AgentWorkforce";
 import { MadFilmsBand } from "@/components/home2/Sections2";
+import { Reels } from "@/components/Studio/Rails";
 import Footer from "@/components/home/Footer";
 import "@/components/home/home.css";
 import "@/components/home2/home2.css";
+import "@/components/Studio/studio.css";
 import { EMAIL, SOCIAL_URLS } from "@/data/contact";
 
 const SITE = "https://madcompany.in";
@@ -39,6 +41,8 @@ export default function Home() {
       <StudioIntro />
       <Cards />
       <VideoBand />
+      {/* Same Instagram reels slider as /madfilms; .st gives it the MAD Films styles. */}
+      <div className="st st-home-reels"><Reels /></div>
       <CustomAI />
       <AgentWorkforce />
       <Automate />

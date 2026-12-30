@@ -9,7 +9,8 @@ export const rupees = (n) => `₹${n.toLocaleString("en-IN")}`;
 // The New Year sale. The poster and the sale prices switch off by themselves after `lastDay`, India time.
 // To move the end, change `lastDay` here and nowhere else.
 // The poster says "at least" 40% off, because the two plans with their own `sale` price are cut by more.
-export const SALE = { name: "New Year", lastDay: "2027-01-15", off: 0.4 };
+// A monthly plan booked by `lastDay` keeps its sale price for `months` months, then costs the regular price.
+export const SALE = { name: "New Year", lastDay: "2027-01-15", off: 0.4, months: 3 };
 const day = (iso, plus = 0, year = false) => {
   const d = new Date(`${iso}T00:00:00Z`);
   d.setUTCDate(d.getUTCDate() + plus);
@@ -25,17 +26,18 @@ export const saleOn = (now = Date.now()) => now <= Date.parse(`${SALE.lastDay}T2
 export function priced(p, on = saleOn()) {
   const now = on ? p.sale ?? Math.round(p.price * (1 - SALE.off)) : p.price;
   const amount = `${p.from ? "from " : ""}${rupees(now)}${p.monthly ? " a month" : ""}`;
+  const one = p.each && now / p.each[0];
   return {
     ...p, now, later: on ? p.price : null, until: SALE_UNTIL,
-    text: p.each ? `${p.d} Comes to ${p.from ? "about " : ""}${rupees(now / p.each[0])} a ${p.each[1]}.` : p.d,
-    msg: on ? `Hi MAD Company, I would like the ${SALE.name} price on ${p.ask} (${amount}).` : `Hi MAD Company, I would like a quote for ${p.ask} (${amount}).`,
+    text: p.each ? `${p.d} Comes to ${p.from || one % 1 ? "about " : ""}${rupees(Math.round(one))} a ${p.each[1]}.` : p.d,
+    msg: on ? `Hi MAD Company, I would like the ${SALE.name} price on ${p.ask} (${amount}${p.monthly ? ` for the first ${SALE.months} months` : ""}).` : `Hi MAD Company, I would like a quote for ${p.ask} (${amount}).`,
   };
 }
 
 // Monthly plans. `ask` completes the WhatsApp message. `each` works out the price of one video.
 export const REEL_PLANS = [
-  { name: "8 reels a month", for: "Regular posting", price: 20000, sale: 10000, monthly: true, each: [8, "reel"], ask: "the 8 reels a month plan",
-    d: "Two reels a week.",
+  { name: "6 reels a month", for: "Regular posting", price: 20000, sale: 10000, monthly: true, each: [6, "reel"], ask: "the 6 reels a month plan",
+    d: "One or two reels a week.",
     has: ["Topics planned with you each month", "Script, edit, captions and cover", "One look across every reel", "One round of changes on each reel"] },
 ];
 export const LANDSCAPE_PLANS = [
@@ -46,9 +48,9 @@ export const LANDSCAPE_PLANS = [
     d: "Four 60 second videos, one a week.",
     has: ["Made wide, 16:9", "Script and storyboard", "Voiceover in one language, music and captions", "Two rounds of changes on each video"] },
 ];
-export const COMBO = { name: "12 reels and an explainer", for: "Both together", price: 35000, from: true, monthly: true, ask: "the 12 reels and an explainer plan",
-  d: "Three reels a week and one new 60 second explainer every month.",
-  has: ["Everything in the 8 reel plan", "One 60 second explainer a month", "Script, voiceover and music for it", "Two rounds of changes on the explainer"] };
+export const COMBO = { name: "8 reels and an explainer", for: "Both together", price: 35000, from: true, monthly: true, ask: "the 8 reels and an explainer plan",
+  d: "Two reels a week and one new 60 second explainer every month.",
+  has: ["Everything in the reels plan", "One 60 second explainer a month", "Script, voiceover and music for it", "Two rounds of changes on the explainer"] };
 
 // Single videos.
 export const VIDEOS = [
@@ -78,7 +80,7 @@ export const EXTRAS = [
   ["Posting and ads", "Posting to your accounts, ad set-up and ad spend."],
 ];
 
-const SALE_FAQ = ["How long does the New Year price last?", `Until the end of ${SALE_UNTIL_FULL}, India time. For monthly plans, it covers the months you book by then. From ${REGULAR_FROM}, each plan costs the regular price shown under it.`];
+const SALE_FAQ = ["How long does the New Year price last?", `Until the end of ${SALE_UNTIL_FULL}, India time. Book a monthly plan by then and you pay the ${SALE.name} price for its first ${SALE.months} months, then the regular price. From ${REGULAR_FROM}, new orders cost the regular price.`];
 const FAQ = [
   ["Why do some prices say “from”?", "That is the price for a simple version at the length shown. More scenes, more detail or a more complex style costs more. You get a fixed quote before work starts."],
   ["What counts as a round of changes?", "One set of notes from your team, sent together. We make the changes and send you a new cut."],

@@ -20,7 +20,7 @@ const TITLE = "Video Pricing in India: Explainers, Training, Reels | MAD Films";
 
 const describe = (on) => {
   const [explainer, reels, wide] = [VIDEOS[0], REEL_PLANS[0], LANDSCAPE_PLANS[0]].map((p) => rupees(priced(p, on).now));
-  return `${on ? `${SALE.name} sale, at least ${Math.round(SALE.off * 100)}% off until ${SALE_UNTIL_FULL}. ` : ""}60 second explainers from ${explainer}, 8 reels a month for ${reels} and landscape videos from ${wide} a month.`;
+  return `${on ? `${SALE.name} sale, at least ${Math.round(SALE.off * 100)}% off until ${SALE_UNTIL_FULL}. ` : ""}60 second explainers from ${explainer}, 6 reels a month for ${reels} and landscape videos from ${wide} a month.`;
 };
 
 export async function generateMetadata() {
@@ -35,7 +35,7 @@ export async function generateMetadata() {
 
 const offer = (p) => ({
   "@type": "Offer", name: p.name, description: p.text, priceCurrency: "INR", ...(p.later && { priceValidUntil: SALE.lastDay }),
-  priceSpecification: { "@type": "UnitPriceSpecification", priceCurrency: "INR", [p.from ? "minPrice" : "price"]: p.now, ...(p.monthly && { unitCode: "MON" }) },
+  priceSpecification: { "@type": "UnitPriceSpecification", priceCurrency: "INR", [p.from ? "minPrice" : "price"]: p.now, ...(p.monthly && { unitCode: "MON", ...(p.later && { billingDuration: SALE.months }) }) },
 });
 
 const REEL_COVERS = [["mummy-ka-call", "Mummy ka call"], ["haridwar", "Haridwar ke bahane"], ["chhota-change", "Bas ek chhota sa change"], ["ek-feature", "50 features, 1 video"]];
