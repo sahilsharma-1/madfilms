@@ -13,7 +13,7 @@ const Burst = ({ className }) => (
 export default function Poster({ picks }) {
   return (
     <section className="pp" data-tone="dark" aria-labelledby="pr-h1">
-      <Burst className="pp-b1" /><Burst className="pp-b2" /><Burst className="pp-b3" />
+      <Burst className="pp-b1" /><Burst className="pp-b2" />
       <div className="st-wrap">
         <p className="st-eyebrow">MAD Films pricing</p>
         <h1 id="pr-h1"><span className="pp-name">{SALE.name} sale, <em>at least</em> </span><span className="pp-big">{Math.round(SALE.off * 100)}% off</span></h1>
