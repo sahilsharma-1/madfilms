@@ -89,6 +89,6 @@
   .pr-panel-reels{grid-template-columns:1fr 2fr}.pr-panel-landscape{grid-template-columns:repeat(3,1fr)}
   .pr-panel-landscape .pr-media>div{grid-template-columns:1fr}
   .pr-pair{grid-template-columns:2fr 1fr}
-  .pr-list>li{grid-template-columns:1.35fr 1.25fr 1fr;gap:3rem;padding:2.5rem 0}.pr-buy{justify-self:end;width:17rem}
+  .pr-list>li{grid-template-columns:1.35fr 1.25fr 1fr;gap:3rem;padding:2.5rem 0}.pr-buy{justify-self:end;width:min(100%,19rem)}
   .pr-extras dl{grid-template-columns:repeat(4,1fr)}
 }
