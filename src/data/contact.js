@@ -1,6 +1,7 @@
 // One place for every contact detail on the site. Fill in the empty ones and the buttons appear by themselves.
 export const EMAIL = "itsahil613@gmail.com"; // every email button and link, and the enquiry form, use this address
-export const BOOKING_URL = ""; // e.g. "https://calendly.com/your-name/intro-call". Empty: "Schedule a call" opens an email instead.
+export const BOOKING_URL = "https://calendly.com/itsahil613/15-minute-call-with-mad-company"; // 15-minute call on Calendly. Empty: the booking buttons hide and "Schedule a call" opens an email instead.
+export const BOOKING_LABEL = "Book a 15-minute call";
 export const WHATSAPP = "919717368303"; // sales team, digits only with country code. Empty: no WhatsApp link is shown.
 export const PHONE = "+919717368303";    // sales team, for call links. Empty: no call link is shown.
 export const PHONE_DISPLAY = "+91 97173 68303";

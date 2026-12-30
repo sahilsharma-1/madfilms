@@ -399,6 +399,11 @@ html:has(.st){scroll-behavior:smooth;scroll-padding-top:4rem}
   .sv-steps ol{grid-template-columns:repeat(5,1fr);border-top:0}.sv-steps li{grid-template-columns:1fr;border-bottom:0;border-top:1px solid #fff3;padding-right:1.5rem}.sv-steps li p{grid-column:1}
   .sv-faq-grid{grid-template-columns:1fr 1.4fr;gap:4rem}
 }
+/* 15-minute call booking (Calendly, opens in a new tab) */
+.st-hero-ctas{display:flex;flex-wrap:wrap;align-items:center;gap:0 1.8rem}
+.st-book{display:inline-flex;align-items:center;min-height:2.75rem;margin-top:1.6rem;padding:0 1.2rem;border:1px solid #fff6;font-weight:600;transition:background .2s,color .2s}.st-book:hover{background:#fff;color:#000}
+.st-contact a.st-contact-book{margin-top:1.4rem;text-decoration:none}.st-contact-book i{background:#fff;color:var(--ink)}.st-contact-book:hover i{background:var(--ink);color:#fff}
+.sv-book{font-weight:600;text-decoration:underline;text-underline-offset:.25em}
 
 /* Links to /pricing from MAD Films and the service pages. The page itself is styled in Pricing/pricing.css. */
 .st-more-prices{margin-top:2rem}:is(.st-more-prices a,.sv-prices){color:var(--cobalt);font-weight:600;text-decoration:underline;text-underline-offset:.25em}
