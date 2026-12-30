@@ -12,13 +12,17 @@ export function Ask({ text, children }) {
   return <a href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`} target="_blank" rel="noopener noreferrer" className="st-go">{inside}</a>;
 }
 
-// Today's price and, during the sale, what it costs afterwards.
+// Today's price and, during the sale, what it costs afterwards: after the first months of a plan, or after the sale.
 export function Price({ p }) {
   const per = p.monthly ? " a month" : "";
   return (
     <div className="pr-price">
       <p className="pr-now">{p.from && <span>from </span>}<b>{rupees(p.now)}</b>{per && <span>{per}</span>}</p>
-      {p.later && <p className="pr-later"><strong>{SALE.name} price</strong> {p.from ? "from " : ""}{rupees(p.later)} after {p.until}</p>}
+      {p.later && (
+        <p className={`pr-later${p.monthly ? " pr-later-plan" : ""}`}>
+          <strong>{SALE.name} price</strong> {p.monthly ? `First ${SALE.months} months, then ` : ""}{p.from ? "from " : ""}{rupees(p.later)}{p.monthly ? "" : ` after ${p.until}`}
+        </p>
+      )}
     </div>
   );
 }
