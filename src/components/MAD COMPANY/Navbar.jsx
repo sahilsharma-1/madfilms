@@ -91,7 +91,7 @@ export default function Navbar({ adaptive = false }) {
           <div className="hidden items-center gap-2 lg:flex">
             <SocialLinks size={15} className="mr-1 hidden items-center xl:flex" linkClass={`grid h-9 w-8 place-items-center rounded-full transition-colors ${T.link}`} />
             <Link href="/madfilms" className="rounded-full border border-[#8f3dff] px-4 py-2 text-sm font-semibold tracking-wide text-[#8f3dff] transition-colors hover:bg-[#8f3dff] hover:text-white">MAD FILMS</Link>
-            {BOOKING_URL && <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" aria-label={`${BOOKING_LABEL} (opens in a new tab)`} className={`rounded-full px-3 py-2 text-sm font-medium transition-colors ${T.link}`}>Book a call</a>}
+            {BOOKING_URL && <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" aria-label={`${BOOKING_LABEL} (opens in a new tab)`} className={`rounded-full px-3 py-2 text-sm font-medium transition-colors ${T.link}`}>Book a 15-min call</a>}
             <Link href="/#contact" className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-colors ${T.cta}`}>
               Talk to MAD <span aria-hidden>→</span>
             </Link>
