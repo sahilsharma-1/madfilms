@@ -2,13 +2,14 @@
 import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 
-// One lane per service. `id` must match the section id on the page.
+// One clip per section, in page order. `id` must match the section id on the page.
 export const TRACKS = [
+  { id: "social", name: "Social & UGC", color: "#a8325e", ink: "#fff" },
+  { id: "reels", name: "Our reels", color: "#ff8ad8", ink: "#111216" },
   { id: "explain", name: "Explain & train", color: "#d9c6ff", ink: "#111216" },
   { id: "edit", name: "Film & edit", color: "#8f3dff", ink: "#fff" },
   { id: "motion", name: "Motion", color: "#3d63d8", ink: "#fff" },
   { id: "space", name: "3D & AI", color: "#e4e2dc", ink: "#111216" },
-  { id: "social", name: "Social & UGC", color: "#a8325e", ink: "#fff" },
   { id: "decks", name: "Decks", color: "#c79a45", ink: "#111216" },
 ];
 const MARKS = [["films", "Films"], ["work", "Work"], ["process", "Process"], ["plans", "Packages"], ["contact", "Contact"]];
@@ -100,7 +101,8 @@ export default function Timeline() {
         <div className="st-slim-bar" aria-hidden><i ref={slim} /></div>
         {open && (
           <ul id="st-slim-menu">
-            {[...TRACKS.map((t) => [t.id, t.name, t.color]), ...MARKS.map((m) => [...m, null])].map(([id, name, c]) => (
+            {/* Listed in the order the sections appear on the page. */}
+            {[...TRACKS.map((t) => [t.id, t.name, t.color]), ...MARKS.map((m) => [...m, null])].sort((x, y) => (clips[x[0]]?.a ?? 1) - (clips[y[0]]?.a ?? 1)).map(([id, name, c]) => (
               <li key={id}><button type="button" onClick={() => { setOpen(false); go(id); }}><i style={{ background: c || "transparent" }} />{name}</button></li>
             ))}
           </ul>

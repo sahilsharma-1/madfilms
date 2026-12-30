@@ -1,52 +1,11 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { useInView, useReducedMotion } from "framer-motion";
-import { ArrowLeft, ArrowRight, Play } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 
 const clamp = (n, a = 0, b = 1) => Math.min(b, Math.max(a, n));
 /** Progress of t through the window a..b, eased. */
 const seg = (t, a, b) => { const x = clamp((t - a) / (b - a)); return 1 - Math.pow(1 - x, 3); };
-
-/* 1. FILM & EDIT: one clip, two states. The raw look is an overlay, so both stay perfectly in sync. */
-const CAPTIONS = ["Flat footage goes in.", "Then colour, pace, captions.", "A finished film comes out."];
-export function Edit() {
-  const box = useRef(null);
-  const vid = useRef(null);
-  const live = useInView(box, { margin: "-15% 0px" });
-  const still = useReducedMotion();
-  const [final, setFinal] = useState(false);
-  const [time, setTime] = useState(0);
-  const shown = useRef(false);
-  useEffect(() => {
-    const v = vid.current;
-    if (!live) { v.pause(); return; }
-    if (!still) v.play().catch(() => {});
-    if (shown.current) return;
-    const t = setTimeout(() => { shown.current = true; setFinal(true); }, 1400);
-    return () => clearTimeout(t);
-  }, [live, still]);
-  const pick = (v) => { shown.current = true; setFinal(v); };
-  return (
-    <section id="edit" className="st-sec st-edit" data-tone="light" aria-labelledby="st-edit-t">
-      <div className="st-wrap st-edit-top">
-        <div><p className="st-eyebrow">Film and edit</p><h2 id="st-edit-t">The edit is where it <em>becomes a film.</em></h2></div>
-        <div>
-          <p>Brand films, event cuts, adverts and explainers. We shape the story, the colour and the pace. Switch it while it plays.</p>
-          <div className="st-switch" role="group" aria-label="Compare footage">
-            <button type="button" aria-pressed={!final} onClick={() => pick(false)}>Raw footage</button>
-            <button type="button" aria-pressed={final} onClick={() => pick(true)}>Finished edit</button>
-          </div>
-        </div>
-      </div>
-      <div className={`st-screen ${final ? "is-final" : ""}`} ref={box}>
-        <video ref={vid} src="/films/interview.mp4" poster="/films/interview.webp" muted loop playsInline preload="metadata" onTimeUpdate={(e) => setTime(e.currentTarget.currentTime)} aria-label="Two people in conversation, shown raw and finished" />
-        <div className="st-raw" aria-hidden><span>REC</span><span>A001 C003</span></div>
-        <div className="st-final" aria-hidden><p key={Math.floor(time / 2)}>{CAPTIONS[Math.floor(time / 2) % 3]}</p></div>
-      </div>
-      <p className="st-wrap st-small">Demonstration on stock footage.</p>
-    </section>
-  );
-}
 
 /* 2. MOTION: the logo build is a pure function of t, so it can be scrubbed in either direction. */
 const KEYS = [0, 0.22, 0.45, 0.62, 0.8, 1];
@@ -128,44 +87,6 @@ export function Space() {
         <p>Product visuals, 3D worlds and AI-assisted film for ideas that would be too slow, too costly or impossible to shoot.</p>
         <p className="st-hint">Drag to turn</p>
       </div>
-    </section>
-  );
-}
-
-/* 4. SOCIAL: published Shorts, played in place. */
-const SHORTS = [
-  { id: "5vV5RcTTyDU", t: "Africa Youth Day", tall: true },
-  { id: "a-uD0fN_ErU", t: "Behind the Brew", tall: true },
-  { id: "qQuqxikwp6s", t: "Thailand launches", tall: true },
-  { id: "kkFpHUpqSWc", t: "NESTLEVEL: Binu Jacob" },
-  { id: "aaPOUV8Vjw4", t: "Marketing team, Thailand" },
-  { id: "vBK5k76EYT4", t: "NestGen is back" },
-  { id: "zpWo2-klVZk", t: "Meet Thalia Amrita" },
-  { id: "HkNF3tRG7v0", t: "NestGen: AI Edition" },
-];
-export function Social() {
-  const [on, setOn] = useState(null);
-  const row = useRef(null);
-  const by = (d) => row.current.scrollBy({ left: d * row.current.clientWidth * 0.7, behavior: "smooth" });
-  return (
-    <section id="social" className="st-sec st-social" data-tone="light" aria-labelledby="st-social-t">
-      <div className="st-wrap st-social-top">
-        <div><p className="st-eyebrow">Social and UGC</p><h2 id="st-social-t">Made to stop <em>the thumb.</em></h2></div>
-        <div><p>Vertical video, UGC and campaign cutdowns that earn the first second. These Shorts are live on the Nestlé Careers channel.</p>
-          <div className="st-arrows"><button type="button" onClick={() => by(-1)} aria-label="Previous shorts"><ArrowLeft size={20} /></button><button type="button" onClick={() => by(1)} aria-label="More shorts"><ArrowRight size={20} /></button></div></div>
-      </div>
-      <ul className="st-shorts" ref={row}>
-        {SHORTS.map((s) => (
-          <li key={s.id}>
-            {on === s.id
-              ? <iframe src={`https://www.youtube-nocookie.com/embed/${s.id}?autoplay=1&rel=0&playsinline=1`} title={s.t} allow="autoplay; encrypted-media; fullscreen" allowFullScreen />
-              : <button type="button" onClick={() => setOn(s.id)} aria-label={`Play ${s.t}`}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={`https://i.ytimg.com/vi/${s.id}/${s.tall ? "oardefault" : "hqdefault"}.jpg`} alt="" loading="lazy" />
-                <span><Play size={14} fill="currentColor" />{s.t}</span></button>}
-          </li>
-        ))}
-      </ul>
     </section>
   );
 }
