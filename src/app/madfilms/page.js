@@ -3,8 +3,9 @@ import Navbar from "@/components/MAD COMPANY/Navbar";
 import Footer from "@/components/home/Footer";
 import Timeline from "@/components/Studio/Timeline";
 import Hero from "@/components/Studio/Hero";
-import { Edit, Motion, Space, Social, Decks } from "@/components/Studio/Tracks";
-import { Films, Work, Process } from "@/components/Studio/Showcase";
+import { Motion, Space, Decks } from "@/components/Studio/Tracks";
+import { Social, Reels, Films, Edit } from "@/components/Studio/Rails";
+import { Work, Process } from "@/components/Studio/Showcase";
 import { Explain, Plans } from "@/components/Studio/Explain";
 import Enquiry from "@/components/Studio/Enquiry";
 import { SERVICES } from "@/data/services";
@@ -37,12 +38,13 @@ export default function MadfilmsPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <Navbar adaptive />
       <Hero />
+      <Social />
+      <Reels />
       <Films />
       <Explain />
       <Edit />
       <Motion />
       <Space />
-      <Social />
       <Decks />
       <Work />
       <Process />

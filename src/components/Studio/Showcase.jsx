@@ -1,44 +1,5 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Play, X } from "lucide-react";
-import { FILMS, player, poster } from "@/data/films";
-
-/* Index of real films. Pointing at a title swaps the large frame; clicking plays it. */
-export function Films() {
-  const [n, setN] = useState(0);
-  const [open, setOpen] = useState(null);
-  const dlg = useRef(null);
-  useEffect(() => { if (open) dlg.current?.showModal(); }, [open]);
-  const f = FILMS[n];
-  return (
-    <section id="films" className="st-sec st-index" data-tone="light" aria-labelledby="st-films-t">
-      <div className="st-wrap">
-        <div><p className="st-eyebrow">Our work</p><h2 id="st-films-t">Frames <em>that move.</em></h2></div>
-        <div className="st-index-grid">
-          <ol>
-            {FILMS.map((x, k) => (
-              <li key={x.id} data-on={k === n ? 1 : 0}>
-                <button type="button" onMouseEnter={() => setN(k)} onFocus={() => setN(k)} onClick={() => setOpen(x)} aria-label={`Play ${x.title}`}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={poster(x.id)} alt="" loading="lazy" />
-                  <b>{x.title}</b><span>{x.kind}</span><time>{x.len}</time>
-                </button>
-              </li>
-            ))}
-          </ol>
-          <button type="button" className="st-frame" tabIndex={-1} aria-hidden onClick={() => setOpen(f)}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            {FILMS.map((x, k) => <img key={x.id} src={poster(x.id)} alt="" loading="lazy" data-on={k === n ? 1 : 0} />)}
-            <i><Play size={26} fill="currentColor" /></i>
-          </button>
-        </div>
-      </div>
-      <dialog ref={dlg} className="st-dialog" aria-label={open?.title} onClose={() => setOpen(null)} onClick={(e) => { if (e.target === e.currentTarget) dlg.current.close(); }}>
-        {open && <div><iframe src={player(open.id)} title={open.title} allow="autoplay; fullscreen; picture-in-picture" allowFullScreen /><button type="button" onClick={() => dlg.current.close()} aria-label="Close film"><X size={22} /></button></div>}
-      </dialog>
-    </section>
-  );
-}
+import { ArrowUpRight } from "lucide-react";
 
 /* Copy and figures carried over from the previous version of this page. */
 const WORK = [
