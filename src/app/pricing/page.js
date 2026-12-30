@@ -20,7 +20,7 @@ const TITLE = "Video Pricing in India: Explainers, Training, Reels | MAD Films";
 
 const describe = (on) => {
   const [explainer, reels, wide] = [VIDEOS[0], REEL_PLANS[0], LANDSCAPE_PLANS[0]].map((p) => rupees(priced(p, on).now));
-  return `${on ? `${SALE.name} sale, at least ${Math.round(SALE.off * 100)}% off until ${SALE_UNTIL_FULL}. ` : ""}60 second explainers from ${explainer}, 8 reels a month for ${reels} and landscape videos from ${wide} a month.`;
+  return `${on ? `${SALE.name} sale, at least ${Math.round(SALE.off * 100)}% off until ${SALE_UNTIL_FULL}. ` : ""}60 second explainers from ${explainer}, 6 reels a month for ${reels} and landscape videos from ${wide} a month.`;
 };
 
 export async function generateMetadata() {
