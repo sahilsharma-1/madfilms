@@ -35,7 +35,7 @@ export async function generateMetadata() {
 
 const offer = (p) => ({
   "@type": "Offer", name: p.name, description: p.text, priceCurrency: "INR", ...(p.later && { priceValidUntil: SALE.lastDay }),
-  priceSpecification: { "@type": "UnitPriceSpecification", priceCurrency: "INR", [p.from ? "minPrice" : "price"]: p.now, ...(p.monthly && { unitCode: "MON" }) },
+  priceSpecification: { "@type": "UnitPriceSpecification", priceCurrency: "INR", [p.from ? "minPrice" : "price"]: p.now, ...(p.monthly && { unitCode: "MON", ...(p.later && { billingDuration: SALE.months }) }) },
 });
 
 const REEL_COVERS = [["mummy-ka-call", "Mummy ka call"], ["haridwar", "Haridwar ke bahane"], ["chhota-change", "Bas ek chhota sa change"], ["ek-feature", "50 features, 1 video"]];

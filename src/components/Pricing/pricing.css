@@ -58,6 +58,7 @@
 .pr-price b{font-family:var(--font-serif-mad),system-ui,sans-serif;font-weight:500;font-size:clamp(2.1rem,3vw,2.7rem);line-height:1.1;letter-spacing:-.03em;font-variant-numeric:lining-nums}
 .pr-now span{color:var(--soft)}.pr-later{color:var(--soft);font-size:.88rem;line-height:1.6}
 .pr-later strong{display:inline-block;margin-right:.35rem;padding:0 .45rem;background:var(--cobalt);color:#fff;font-weight:600}
+.pr-later-plan strong{display:table;margin:0 0 .15rem}
 .pr-combo :is(.pr-now span,.pr-later){color:#c9c9d1}
 .pr-has{display:grid;gap:.5rem;align-content:start;font-size:.95rem}
 .pr-has li{position:relative;padding-left:1.1rem}.pr-has li::before{content:"";position:absolute;left:0;top:.62em;width:.45rem;height:1px;background:var(--cobalt)}

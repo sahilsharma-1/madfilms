@@ -9,7 +9,8 @@ export const rupees = (n) => `₹${n.toLocaleString("en-IN")}`;
 // The New Year sale. The poster and the sale prices switch off by themselves after `lastDay`, India time.
 // To move the end, change `lastDay` here and nowhere else.
 // The poster says "at least" 40% off, because the two plans with their own `sale` price are cut by more.
-export const SALE = { name: "New Year", lastDay: "2027-01-15", off: 0.4 };
+// A monthly plan booked by `lastDay` keeps its sale price for `months` months, then costs the regular price.
+export const SALE = { name: "New Year", lastDay: "2027-01-15", off: 0.4, months: 3 };
 const day = (iso, plus = 0, year = false) => {
   const d = new Date(`${iso}T00:00:00Z`);
   d.setUTCDate(d.getUTCDate() + plus);
@@ -29,7 +30,7 @@ export function priced(p, on = saleOn()) {
   return {
     ...p, now, later: on ? p.price : null, until: SALE_UNTIL,
     text: p.each ? `${p.d} Comes to ${p.from || one % 1 ? "about " : ""}${rupees(Math.round(one))} a ${p.each[1]}.` : p.d,
-    msg: on ? `Hi MAD Company, I would like the ${SALE.name} price on ${p.ask} (${amount}).` : `Hi MAD Company, I would like a quote for ${p.ask} (${amount}).`,
+    msg: on ? `Hi MAD Company, I would like the ${SALE.name} price on ${p.ask} (${amount}${p.monthly ? ` for the first ${SALE.months} months` : ""}).` : `Hi MAD Company, I would like a quote for ${p.ask} (${amount}).`,
   };
 }
 
@@ -79,7 +80,7 @@ export const EXTRAS = [
   ["Posting and ads", "Posting to your accounts, ad set-up and ad spend."],
 ];
 
-const SALE_FAQ = ["How long does the New Year price last?", `Until the end of ${SALE_UNTIL_FULL}, India time. For monthly plans, it covers the months you book by then. From ${REGULAR_FROM}, each plan costs the regular price shown under it.`];
+const SALE_FAQ = ["How long does the New Year price last?", `Until the end of ${SALE_UNTIL_FULL}, India time. Book a monthly plan by then and you pay the ${SALE.name} price for its first ${SALE.months} months, then the regular price. From ${REGULAR_FROM}, new orders cost the regular price.`];
 const FAQ = [
   ["Why do some prices say “from”?", "That is the price for a simple version at the length shown. More scenes, more detail or a more complex style costs more. You get a fixed quote before work starts."],
   ["What counts as a round of changes?", "One set of notes from your team, sent together. We make the changes and send you a new cut."],
