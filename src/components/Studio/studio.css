@@ -252,7 +252,9 @@ html:has(.st){scroll-behavior:smooth;scroll-padding-top:4rem}
 .st-rail-count{font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
 .st-arrows button:disabled{opacity:.3;pointer-events:none}
 .st-rail-row{--pad:1.25rem;display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);padding:0 var(--pad) 1rem;scrollbar-width:none;overscroll-behavior-x:contain}
-.st-rail-row::-webkit-scrollbar{display:none}.st-rail-row::after{content:"";flex:0 0 1px}
+.st-rail-row::-webkit-scrollbar{display:none}
+/* Room after the last card, so it can scroll clear of the WhatsApp and call buttons (bottom right). */
+.st-rail-row::after{content:"";flex:0 0 3.5rem}
 .st-card{flex:0 0 var(--w);scroll-snap-align:start;display:flex;flex-direction:column;gap:.85rem}
 .st-card-media{position:relative;aspect-ratio:var(--ar);overflow:hidden;background:var(--ink);border-radius:var(--r,0)}
 .st-card-media :is(button,iframe,video){position:absolute;inset:0;display:block;width:100%;height:100%}
@@ -284,6 +286,7 @@ html:has(.st){scroll-behavior:smooth;scroll-padding-top:4rem}
   .st-rail-phone{--w:clamp(11rem,14vw,14rem)}
   .st-rail-wide{--w:clamp(26rem,46vw,48rem)}
   .st-rail-cut{--w:clamp(22rem,32vw,32rem)}
+  .st-rail-row::after{flex-basis:11rem}
 }
 @media(prefers-reduced-motion:reduce){html:has(.st){scroll-behavior:auto}.st *,.st *::before,.st *::after{animation:none!important;transition:none!important}}
 
