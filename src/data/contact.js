@@ -17,5 +17,12 @@ export const SOCIAL_URLS = Object.values(SOCIAL).filter(Boolean);
 
 export const mailto = (subject, body) => `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}${body ? `&body=${encodeURIComponent(body)}` : ""}`;
 export const callHref = BOOKING_URL || mailto("Schedule a call");
-export const whatsappHref = WHATSAPP ? `https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Hi MAD Company, I would like to talk to your sales team.")}` : null;
+// Opens WhatsApp to the sales team with `text` typed in. Very long text is cut (and ends in …) so that the link still opens.
+export const whatsapp = (text) => {
+  const chars = [...text]; // whole characters, so a cut never splits an emoji
+  while (encodeURIComponent(chars.join("")).length > 6000) chars.length -= 100;
+  const body = chars.join("");
+  return `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(body === text ? text : `${body}…`)}`;
+};
+export const whatsappHref = WHATSAPP ? whatsapp("Hi MAD Company, I would like to talk to your sales team.") : null;
 export const telHref = PHONE ? `tel:${PHONE}` : null;
