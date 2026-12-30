@@ -1,10 +1,11 @@
 import { SOCIAL } from "@/data/contact";
 
-// MAD Company's own Instagram reels (@madcompany.in), newest first. Shown in the reels slider on /madfilms.
+// MAD Company's own Instagram reels (@madcompany.in), newest first. Shown in the reels slider on /madfilms and the home page.
 // Each reel has two files in /public/reels: <file>.mp4 (540x960, about 2 MB) and <file>.webp (cover, 360 wide).
 // To add a reel: make both files, then add one line at the top. `ig` is the code in the reel's address,
 // instagram.com/reel/<ig>/. Leave it out and the reel links to the Instagram profile instead.
 export const REELS = [
+  { file: "12-angoor", t: "12 angoor, 12 wishes", ig: "DhkVBuovu5b" },
   { file: "mummy-ka-call", t: "Mummy ka call", ig: "DhiZ-hIT6cY" },
   { file: "ek-call", t: "1 missed call", ig: "Dhh5wtyNgCW" },
   { file: "haridwar", t: "Haridwar ke bahane", ig: "DhhnxxkNT5i" },
