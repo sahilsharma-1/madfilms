@@ -27,7 +27,7 @@ Plain, short sentences. Workflows are labelled illustrative/example; outcomes ar
 | `/agents` | `home/AgentLibrary`, `AgentExtras`, `CTA`; data in `home/agentsData.js` |
 | `/madfilms` | `components/Studio/*`: light page built as a video timeline (see below) |
 | `/madfilms/[service]` | One page per service in `src/data/services.js` (SaaS explainers, training videos, corporate films, motion graphics), with click-to-play samples (`Studio/SamplePlayer.jsx`, Vimeo or YouTube) |
-| `/pricing` | Starting prices for videos and monthly plans. Every number and inclusion is in `src/data/pricing.js`; change prices only when the owner says so |
+| `/pricing` | Sale poster, monthly plans in two tabs (Reels, Landscape videos), single videos. Parts and styles are in `src/components/Pricing/`. Every number and inclusion is in `src/data/pricing.js`; change prices only when the owner says so. The sale (`SALE` there) switches off by itself after its last day, so the page is built on every visit |
 | `/sitemap.xml`, `/robots.txt` | `app/sitemap.js` and `app/robots.js`; add new public routes to the sitemap |
 | `/studio/madfilms` | Permanent redirect to `/madfilms` (`next.config.mjs`); old links in emails and LinkedIn still use it |
 | `/studio/automate` | `components/Automate/*` (dark, pastel gradient text) |
