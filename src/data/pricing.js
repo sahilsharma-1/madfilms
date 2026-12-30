@@ -48,8 +48,8 @@ export const LANDSCAPE_PLANS = [
     d: "Four 60 second videos, one a week.",
     has: ["Made wide, 16:9", "Script and storyboard", "Voiceover in one language, music and captions", "Two rounds of changes on each video"] },
 ];
-export const COMBO = { name: "12 reels and an explainer", for: "Both together", price: 35000, from: true, monthly: true, ask: "the 12 reels and an explainer plan",
-  d: "Three reels a week and one new 60 second explainer every month.",
+export const COMBO = { name: "8 reels and an explainer", for: "Both together", price: 35000, from: true, monthly: true, ask: "the 8 reels and an explainer plan",
+  d: "Two reels a week and one new 60 second explainer every month.",
   has: ["Everything in the reels plan", "One 60 second explainer a month", "Script, voiceover and music for it", "Two rounds of changes on the explainer"] };
 
 // Single videos.
