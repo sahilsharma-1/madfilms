@@ -10,7 +10,7 @@ Commands: `npm run dev`, `npm run build`, `npm run lint`. No tests.
 - Offers: AI agents, business automation, software/SaaS, data, and creative (motion, 3D, AI video, UGC, product films).
 - Packages: MAD START (one workflow), MAD GROW (several), MAD ENTERPRISE (custom system). SaaS items are marked "Coming soon".
 - MAD Studio / MAD Films is the creative arm: "Technology should work. Ideas should move."
-- MAD Films leads with four video services, listed by buyer: SaaS explainers (product demos and launches), training videos (onboarding and HR), factory and industrial films (safety, process, plant tours) and infographic videos (reports and data) (owner's focus from Dec 2026). Films packages (One film, Training series, Video partner) show no prices: each project gets a fixed quote.
+- MAD Films leads with four video services, listed by buyer: SaaS explainers (product demos and launches), training videos (onboarding and HR), factory and industrial films (safety, process, plant tours) and infographic videos (reports and data) (owner's focus from Dec 2026). Films packages (One film, Training series, Video partner) show no prices themselves; they link to `/pricing`. Every project still gets a fixed quote.
 - Main conversion is email ("Talk to MAD") to `EMAIL` in `src/data/contact.js`, the only place the address is written. The owner chose that address on Dec 30, 2026 in place of hello@madcompany.in, which is not in use. madcompany.co does not accept mail; never use it.
 - Contact details, booking link, WhatsApp and social URLs all live in `src/data/contact.js`. Empty values hide their buttons.
 - The MAD Films page has an enquiry form. `/api/enquiry` sends through Resend when `RESEND_API_KEY` and `ENQUIRY_FROM` are set; otherwise the form opens the visitor's email app.
@@ -27,6 +27,7 @@ Plain, short sentences. Workflows are labelled illustrative/example; outcomes ar
 | `/agents` | `home/AgentLibrary`, `AgentExtras`, `CTA`; data in `home/agentsData.js` |
 | `/madfilms` | `components/Studio/*`: light page built as a video timeline (see below) |
 | `/madfilms/[service]` | One page per service in `src/data/services.js` (SaaS explainers, training videos, corporate films, motion graphics), with click-to-play samples (`Studio/SamplePlayer.jsx`, Vimeo or YouTube) |
+| `/pricing` | Sale poster, monthly plans in two tabs (Reels, Landscape videos), single videos. Parts and styles are in `src/components/Pricing/`. Every number and inclusion is in `src/data/pricing.js`; change prices only when the owner says so. The sale (`SALE` there) switches off by itself after its last day, so the page is built on every visit |
 | `/sitemap.xml`, `/robots.txt` | `app/sitemap.js` and `app/robots.js`; add new public routes to the sitemap |
 | `/studio/madfilms` | Permanent redirect to `/madfilms` (`next.config.mjs`); old links in emails and LinkedIn still use it |
 | `/studio/automate` | `components/Automate/*` (dark, pastel gradient text) |

@@ -3,7 +3,7 @@ import { EMAIL, SOCIAL } from "@/data/contact";
 import SocialLinks from "@/components/SocialLinks";
 import { INDUSTRIES } from "@/data/industries";
 
-const COMPANY = [["Work", "/#work"], ["About", "/#about"], ["Blog", "/blog"], ["Careers", `mailto:${EMAIL}?subject=Careers`], ["Contact", "/#contact"]];
+const COMPANY = [["Work", "/#work"], ["About", "/#about"], ["Pricing", "/pricing"], ["Blog", "/blog"], ["Careers", `mailto:${EMAIL}?subject=Careers`], ["Contact", "/#contact"]];
 const SOLUTIONS = [
   ["AI Agents", "/#workers"],
   ["Business Automation", "/#automate"],

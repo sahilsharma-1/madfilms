@@ -246,6 +246,48 @@ html:has(.st){scroll-behavior:smooth;scroll-padding-top:4rem}
   .st-tl-lane{border-color:#ffffff14}.st-tl-ruler{background-image:repeating-linear-gradient(90deg,#fff3 0 1px,transparent 1px 1.6667%)}.st-tl-ruler button{border-left:1px solid #fff}.st-tl-ruler button:hover{background:#fff;color:#000}
   .st-tl-head{background:#fff}.st-tl-head::before{border-top-color:#fff}
 }
+/* ---- Video sliders on /madfilms (Rails.jsx): one design, four card shapes ---- */
+.st-rail-top{display:grid;gap:1.5rem;margin-bottom:2.5rem}
+.st-rail-bar{display:flex;align-items:center;gap:1.25rem;margin-top:1.5rem}.st-rail-bar .st-arrows{margin-top:0}
+.st-rail-count{font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.st-arrows button:disabled{opacity:.3;pointer-events:none}
+.st-rail-row{--pad:1.25rem;display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);padding:0 var(--pad) 1rem;scrollbar-width:none;overscroll-behavior-x:contain}
+.st-rail-row::-webkit-scrollbar{display:none}
+/* Room after the last card, so it can scroll clear of the WhatsApp and call buttons (bottom right). */
+.st-rail-row::after{content:"";flex:0 0 3.5rem}
+.st-card{flex:0 0 var(--w);scroll-snap-align:start;display:flex;flex-direction:column;gap:.85rem}
+.st-card-media{position:relative;aspect-ratio:var(--ar);overflow:hidden;background:var(--ink);border-radius:var(--r,0)}
+.st-card-media :is(button,iframe,video){position:absolute;inset:0;display:block;width:100%;height:100%}
+.st-card-media video{object-fit:cover;background:#000}
+.st-card-media img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1)}.st-card-media button:hover img{transform:scale(1.05)}
+.st-card-play{position:absolute;left:50%;top:50%;translate:-50% -50%;width:3.5rem;height:3.5rem;display:grid;place-items:center;border-radius:50%;background:#fffffff2;color:var(--ink);box-shadow:0 8px 24px -8px #0009;transition:background .2s,color .2s,scale .3s}
+.st-card-media button:hover .st-card-play{background:var(--cobalt);color:#fff;scale:1.08}
+.st-card-n{position:absolute;left:.8rem;top:.8rem;padding:.25rem .55rem;background:#000c;color:#fff;font-size:.7rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase}
+.st-card-cap{display:flex;justify-content:space-between;align-items:flex-start;gap:.75rem}
+.st-card-cap b{display:block;font-weight:600;line-height:1.25}
+.st-card-cap span{display:block;margin-top:.15rem;font-size:.85rem;color:var(--soft)}
+.st-card-cap a{flex:none;display:inline-flex;align-items:center;gap:.15rem;padding:.4rem .55rem;border:1px solid currentColor;border-radius:999px;transition:background .2s,color .2s}.st-card-cap a:hover{background:#fff;color:#000}
+.st-rail-tall{--w:clamp(12rem,58vw,16rem);--ar:9/16}
+.st-rail-phone{--w:clamp(10.5rem,62vw,19rem);--ar:9/16;--r:1.1rem;background:radial-gradient(60% 70% at 85% 0,#3a0f6b 0,#0000 100%),#07070a;color:#fff}
+.st-rail-phone .st-card-media{box-shadow:0 0 0 1px #ffffff26,0 26px 50px -30px #b98aff}
+.st-rail-phone :is(.st-eyebrow,h2 em){color:#b98aff}
+.st-rail-phone .st-rail-top p,.st-rail-phone .st-card-cap span{color:#c9c9d1}.st-rail-phone .st-rail-count{color:#a2a4ae}
+.st-rail-phone .st-arrows button:hover{background:#fff;color:#000}
+.st .st-rail-phone :is(a,button):focus-visible{outline-color:#fff}
+.st-rail-more{margin-top:2rem}.st-rail-more i{color:#fff}
+.st-rail-wide{--w:clamp(17rem,84vw,46rem);--ar:16/9;background:#fff}
+.st-rail-wide .st-card-cap b{font-family:var(--font-serif-mad),system-ui,sans-serif;font-weight:500;font-size:clamp(1.15rem,1.7vw,1.6rem);letter-spacing:-.02em;line-height:1.1}
+.st-rail-cut{--w:clamp(15rem,74vw,30rem);--ar:16/9}
+.st-rail-cut .st-card-media{outline:1px solid var(--ink);outline-offset:5px}.st-rail-cut .st-card{padding:6px}
+@media(min-width:900px){
+  .st-rail-top{grid-template-columns:1.7fr 1fr;align-items:end;gap:3rem}
+  .st-rail-row{--pad:max(2.5rem,calc((100vw - 100rem)/2 + 2.5rem))}
+  .st-rail-tall{--w:clamp(12rem,17vw,16rem)}
+  .st-rail-phone{--w:clamp(11rem,14vw,14rem)}
+  .st-rail-wide{--w:clamp(26rem,46vw,48rem)}
+  .st-rail-cut{--w:clamp(22rem,32vw,32rem)}
+  .st-rail-row::after{flex-basis:11rem}
+}
 @media(prefers-reduced-motion:reduce){html:has(.st){scroll-behavior:auto}.st *,.st *::before,.st *::after{animation:none!important;transition:none!important}}
 
 /* ---- Explainers, training and packages (Explain.jsx) ---- */
@@ -360,3 +402,6 @@ html:has(.st){scroll-behavior:smooth;scroll-padding-top:4rem}
 .st-book{display:inline-flex;align-items:center;min-height:2.75rem;margin-top:1.6rem;padding:0 1.2rem;border:1px solid #fff6;font-weight:600;transition:background .2s,color .2s}.st-book:hover{background:#fff;color:#000}
 .st-contact a.st-contact-book{margin-top:1.4rem;text-decoration:none}.st-contact-book i{background:#fff;color:var(--ink)}.st-contact-book:hover i{background:var(--ink);color:#fff}
 .sv-book{font-weight:600;text-decoration:underline;text-underline-offset:.25em}
+
+/* Links to /pricing from MAD Films and the service pages. The page itself is styled in Pricing/pricing.css. */
+.st-more-prices{margin-top:2rem}:is(.st-more-prices a,.sv-prices){color:var(--cobalt);font-weight:600;text-decoration:underline;text-underline-offset:.25em}

@@ -6,7 +6,7 @@ const SITE = "https://madcompany.in";
 // Every public page. Blog posts are added automatically from src/content/blog.
 export default function sitemap() {
   const pages = [
-    ["/", 1], ["/madfilms", 0.9],
+    ["/", 1], ["/madfilms", 0.9], ["/pricing", 0.8],
     ...SERVICES.map((s) => [`/madfilms/${s.slug}`, 0.8]),
     ["/blog", 0.7], ["/agents", 0.7], ["/studio/automate", 0.6], ["/studio/reality", 0.6],
   ];
