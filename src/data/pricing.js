@@ -25,17 +25,18 @@ export const saleOn = (now = Date.now()) => now <= Date.parse(`${SALE.lastDay}T2
 export function priced(p, on = saleOn()) {
   const now = on ? p.sale ?? Math.round(p.price * (1 - SALE.off)) : p.price;
   const amount = `${p.from ? "from " : ""}${rupees(now)}${p.monthly ? " a month" : ""}`;
+  const one = p.each && now / p.each[0];
   return {
     ...p, now, later: on ? p.price : null, until: SALE_UNTIL,
-    text: p.each ? `${p.d} Comes to ${p.from ? "about " : ""}${rupees(now / p.each[0])} a ${p.each[1]}.` : p.d,
+    text: p.each ? `${p.d} Comes to ${p.from || one % 1 ? "about " : ""}${rupees(Math.round(one))} a ${p.each[1]}.` : p.d,
     msg: on ? `Hi MAD Company, I would like the ${SALE.name} price on ${p.ask} (${amount}).` : `Hi MAD Company, I would like a quote for ${p.ask} (${amount}).`,
   };
 }
 
 // Monthly plans. `ask` completes the WhatsApp message. `each` works out the price of one video.
 export const REEL_PLANS = [
-  { name: "8 reels a month", for: "Regular posting", price: 20000, sale: 10000, monthly: true, each: [8, "reel"], ask: "the 8 reels a month plan",
-    d: "Two reels a week.",
+  { name: "6 reels a month", for: "Regular posting", price: 20000, sale: 10000, monthly: true, each: [6, "reel"], ask: "the 6 reels a month plan",
+    d: "One or two reels a week.",
     has: ["Topics planned with you each month", "Script, edit, captions and cover", "One look across every reel", "One round of changes on each reel"] },
 ];
 export const LANDSCAPE_PLANS = [
@@ -48,7 +49,7 @@ export const LANDSCAPE_PLANS = [
 ];
 export const COMBO = { name: "12 reels and an explainer", for: "Both together", price: 35000, from: true, monthly: true, ask: "the 12 reels and an explainer plan",
   d: "Three reels a week and one new 60 second explainer every month.",
-  has: ["Everything in the 8 reel plan", "One 60 second explainer a month", "Script, voiceover and music for it", "Two rounds of changes on the explainer"] };
+  has: ["Everything in the reels plan", "One 60 second explainer a month", "Script, voiceover and music for it", "Two rounds of changes on the explainer"] };
 
 // Single videos.
 export const VIDEOS = [
