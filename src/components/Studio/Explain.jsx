@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import ServiceChooser from "./ServiceChooser";
 
@@ -17,7 +18,7 @@ export function Explain() {
   );
 }
 
-/* Packages. No prices on purpose: each project gets a fixed quote. */
+/* Packages. Starting prices are on /pricing (src/data/pricing.js); each project still gets a fixed quote. */
 const PLANS = [
   { t: "One film", tag: "Launches and websites",
     d: "One explainer, corporate film or motion graphics video, usually 60 to 90 seconds.",
@@ -49,6 +50,7 @@ export function Plans() {
             </li>
           ))}
         </ul>
+        <p className="st-more-prices"><Link href="/pricing">See starting prices for single videos and monthly plans</Link></p>
       </div>
     </section>
   );

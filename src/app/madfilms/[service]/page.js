@@ -112,7 +112,7 @@ export default async function ServicePage({ params }) {
         <div className="st-wrap">
           <div><p className="st-eyebrow">Also from MAD Films</p><h2 id="sv-more-t">Other ways <em>we help.</em></h2></div>
           <ul className="sv-more-grid">{others.map((o) => <li key={o.slug}><Link href={`/madfilms/${o.slug}`}><span>{o.for}</span><b>{o.name}</b><ArrowRight size={18} /></Link></li>)}</ul>
-          <div className="sv-end"><p>Tell us what you need explained. We reply with a plan and a fixed quote.</p><Link href="/madfilms#contact" className="st-go">Start a project <i><ArrowRight size={16} /></i></Link></div>
+          <div className="sv-end"><p>Tell us what you need explained. We reply with a plan and a fixed quote. <Link href="/pricing" className="sv-prices">See starting prices</Link></p><Link href="/madfilms#contact" className="st-go">Start a project <i><ArrowRight size={16} /></i></Link></div>
         </div>
       </section>
 
