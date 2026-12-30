@@ -268,7 +268,7 @@ html:has(.st){scroll-behavior:smooth;scroll-padding-top:4rem}
 .st-card-cap span{display:block;margin-top:.15rem;font-size:.85rem;color:var(--soft)}
 .st-card-cap a{flex:none;display:inline-flex;align-items:center;gap:.15rem;padding:.4rem .55rem;border:1px solid currentColor;border-radius:999px;transition:background .2s,color .2s}.st-card-cap a:hover{background:#fff;color:#000}
 .st-rail-tall{--w:clamp(12rem,58vw,16rem);--ar:9/16}
-.st-rail-phone{--w:clamp(10.5rem,60vw,15rem);--ar:9/16;--r:1.1rem;background:radial-gradient(60% 70% at 85% 0,#3a0f6b 0,#0000 100%),#07070a;color:#fff}
+.st-rail-phone{--w:clamp(10.5rem,62vw,19rem);--ar:9/16;--r:1.1rem;background:radial-gradient(60% 70% at 85% 0,#3a0f6b 0,#0000 100%),#07070a;color:#fff}
 .st-rail-phone .st-card-media{box-shadow:0 0 0 1px #ffffff26,0 26px 50px -30px #b98aff}
 .st-rail-phone :is(.st-eyebrow,h2 em){color:#b98aff}
 .st-rail-phone .st-rail-top p,.st-rail-phone .st-card-cap span{color:#c9c9d1}.st-rail-phone .st-rail-count{color:#a2a4ae}
