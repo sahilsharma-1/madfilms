@@ -25,6 +25,8 @@ MotionCube also lists SaaS and product demos on their own, at ₹50,000 to ₹1,
 
 The three agree most closely on motion graphics, which is also the style that suits most software products. They disagree most on 3D, because "3D" can mean a simple turning logo or a photoreal machine.
 
+Pricing staff training instead? See [what a corporate training video costs in India](/blog/corporate-training-video-cost-india).
+
 ## Six things that move the price
 
 1. **Style.** This is the biggest one. The same script costs more as 3D than as motion graphics, because every object has to be built, lit and rendered.
