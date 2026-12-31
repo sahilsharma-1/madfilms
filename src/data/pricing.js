@@ -8,7 +8,7 @@ export const rupees = (n) => `₹${n.toLocaleString("en-IN")}`;
 
 // The New Year sale. The poster and the sale prices switch off by themselves after `lastDay`, India time.
 // To move the end, change `lastDay` here and nowhere else.
-// The poster says "at least" 40% off, because the two plans with their own `sale` price are cut by more.
+// The poster says "at least" 40% off, because everything with its own `sale` price is cut by more.
 // A monthly plan booked by `lastDay` keeps its sale price for `months` months, then costs the regular price.
 export const SALE = { name: "New Year", lastDay: "2027-01-15", off: 0.4, months: 3 };
 const day = (iso, plus = 0, year = false) => {
@@ -41,23 +41,23 @@ export const REEL_PLANS = [
     has: ["Topics planned with you each month", "Script, edit, captions and cover", "One look across every reel", "One round of changes on each reel"] },
 ];
 export const LANDSCAPE_PLANS = [
-  { name: "2 landscape videos a month", for: "One product, one pitch", price: 28000, from: true, monthly: true, each: [2, "video"], ask: "the 2 landscape videos a month plan",
+  { name: "2 landscape videos a month", for: "One product, one pitch", price: 28000, sale: 8000, from: true, monthly: true, each: [2, "video"], ask: "the 2 landscape videos a month plan",
     d: "Two 60 second videos.",
     has: ["Made wide, 16:9", "Script and storyboard", "Voiceover in one language, music and captions", "Two rounds of changes on each video"] },
-  { name: "4 landscape videos a month", for: "SaaS and sales teams", price: 40000, sale: 20000, monthly: true, each: [4, "video"], ask: "the 4 landscape videos a month plan",
+  { name: "4 landscape videos a month", for: "SaaS and sales teams", price: 40000, sale: 14000, monthly: true, each: [4, "video"], ask: "the 4 landscape videos a month plan",
     d: "Four 60 second videos, one a week.",
     has: ["Made wide, 16:9", "Script and storyboard", "Voiceover in one language, music and captions", "Two rounds of changes on each video"] },
 ];
-export const COMBO = { name: "8 reels and an explainer", for: "Both together", price: 35000, from: true, monthly: true, ask: "the 8 reels and an explainer plan",
+export const COMBO = { name: "8 reels and an explainer", for: "Both together", price: 35000, sale: 18000, from: true, monthly: true, ask: "the 8 reels and an explainer plan",
   d: "Two reels a week and one new 60 second explainer every month.",
   has: ["Everything in the reels plan", "One 60 second explainer a month", "Script, voiceover and music for it", "Two rounds of changes on the explainer"] };
 
 // Single videos.
 export const VIDEOS = [
-  { name: "60 second explainer", for: "SaaS, products and launches", price: 15000, from: true, ask: "a 60 second explainer",
+  { name: "60 second explainer", for: "SaaS, products and launches", price: 15000, sale: 5000, from: true, ask: "a 60 second explainer",
     d: "An explainer, product demo or motion graphics video, animated from your brief.",
     has: ["Script and storyboard", "Voiceover in one language, music and captions", "Wide, square and vertical versions", "Two rounds of changes"] },
-  { name: "30 second video", for: "Ads and teasers", price: 9000, from: true, ask: "a 30 second video",
+  { name: "30 second video", for: "Ads and teasers", price: 9000, sale: 3000, from: true, ask: "a 30 second video",
     d: "A shorter animated video for an ad, a teaser or one new feature.",
     has: ["Script", "Voiceover in one language, music and captions", "Wide, square and vertical versions", "Two rounds of changes"] },
   { name: "Training video", for: "Onboarding, safety and process", price: 25000, from: true, ask: "a training video",
