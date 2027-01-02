@@ -1,0 +1,52 @@
+/* New Year sale strip (SaleStrip.jsx). It sits in the page under the fixed 4rem menu and scrolls away with the page.
+   The top padding fills the space behind the menu and the negative margin gives it back, so every page below
+   moves down by the strip's own height and nothing else changes. */
+.ss{--h:3.5rem;position:relative;z-index:20;flex:none;margin-bottom:-4rem;padding-top:4rem;background:#0b0410;font-family:var(--font-sans-mad),system-ui,sans-serif}
+[data-sale-over] .ss{display:none}
+.ss-bar{position:relative;display:flex;align-items:center;justify-content:center;gap:.55rem;height:var(--h);overflow:hidden;padding:0 .6rem;background:linear-gradient(90deg,#5a14c4,#8f3dff 50%,#5a14c4);color:#fff}
+.ss-bar:focus-visible{outline:3px solid #fff;outline-offset:-4px}
+/* moving stripes, and confetti that falls at both sides, clear of the words */
+.ss-bar::before{content:"";position:absolute;inset:0 -3rem 0 0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.1) 0 1.2rem,rgba(255,255,255,0) 1.2rem 2.4rem);animation:ss-slide 2.4s linear infinite}
+.ss-bar::after{content:"";position:absolute;inset:-100% 0 0;background:
+  radial-gradient(circle at 2% 22%,#ffe14a 2px,transparent 2.6px),radial-gradient(circle at 6% 74%,#ff8be0 2px,transparent 2.6px),
+  radial-gradient(circle at 10% 40%,#fff 1.5px,transparent 2.1px),radial-gradient(circle at 15% 88%,#ffe14a 2px,transparent 2.6px),
+  radial-gradient(circle at 18% 12%,#ff8be0 1.5px,transparent 2.1px),radial-gradient(circle at 82% 30%,#ff8be0 2px,transparent 2.6px),
+  radial-gradient(circle at 86% 80%,#ffe14a 2px,transparent 2.6px),radial-gradient(circle at 90% 15%,#fff 1.5px,transparent 2.1px),
+  radial-gradient(circle at 94% 62%,#ff8be0 2px,transparent 2.6px),radial-gradient(circle at 98% 35%,#ffe14a 2px,transparent 2.6px);
+  background-size:100% var(--h);background-repeat:repeat-y;animation:ss-fall 3.2s linear infinite}
+.ss-bar>*{position:relative;z-index:1}
+.ss-t{display:flex;flex-direction:column;align-items:flex-start;gap:.22rem;line-height:1.1}
+.ss-a{font-size:.74rem;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
+.ss-a b{font-weight:800}
+.ss-off{padding:.12rem .4rem .16rem;background:#ffe14a;color:#14051f;font-size:.95rem;font-weight:800;letter-spacing:-.02em;white-space:nowrap;transform:rotate(-2deg);animation:ss-wiggle 1.5s ease-in-out infinite alternate}
+.ss-more{display:none;font-size:.95rem;font-weight:500;white-space:nowrap}
+.ss-go{display:inline-flex;align-items:center;gap:.35rem;flex:none;height:2.1rem;padding:0 .7rem;background:#fff;color:#14051f;font-size:.82rem;font-weight:700;white-space:nowrap;text-transform:capitalize;transition:background .2s}
+.ss-see{display:none}
+.ss-go svg{animation:ss-nudge .8s ease-in-out infinite alternate}
+.ss-bar:hover .ss-go{background:#ffe14a}
+/* people: a little taller than the strip, so that they can sway without showing their lower edge */
+.ss-p{display:none;flex:none;align-self:flex-start;width:auto;max-width:none;height:calc(var(--h)*1.14);margin-top:.15rem;transform-origin:50% 100%;animation:ss-in .7s cubic-bezier(.2,1.6,.4,1) both,ss-sway 1.3s ease-in-out infinite alternate}
+.ss-stock{display:block;margin-left:-.3rem}
+.ss-acc{animation-delay:.25s,-.9s}.ss-sales{animation-delay:.12s,-.5s}.ss-hr{animation-delay:.37s,-.2s}
+@keyframes ss-slide{to{transform:translateX(-2.648rem)}}
+@keyframes ss-fall{to{transform:translateY(50%)}}
+@keyframes ss-wiggle{from{transform:rotate(-3deg)}to{transform:rotate(2deg) scale(1.05)}}
+@keyframes ss-nudge{to{transform:translateX(4px)}}
+@keyframes ss-in{from{translate:0 110%}}
+@keyframes ss-sway{from{transform:rotate(-4deg)}to{transform:translateY(-3%) rotate(4deg)}}
+@media(max-width:379px){.ss-go svg{display:none}}
+@media(min-width:420px){.ss-bar{gap:.8rem}.ss-a{font-size:.82rem}.ss-go{font-size:.88rem;padding:0 .85rem}}
+@media(min-width:520px){.ss-acc{display:block}}
+@media(min-width:900px){
+  .ss{--h:4rem}
+  .ss-bar{gap:1rem}
+  .ss-t{flex-direction:row;align-items:center;gap:.8rem}
+  .ss-a{font-size:1.1rem}.ss-off{font-size:1.2rem;padding:.2rem .6rem .25rem}
+  .ss-go{height:2.5rem;padding:0 1.1rem;font-size:.95rem;text-transform:none}.ss-see{display:inline}
+}
+@media(min-width:1000px){.ss-hr{display:block}}
+@media(min-width:1240px){.ss-more{display:inline}.ss-sales{display:block}}
+/* The MAD Films hero gives back part of the strip's height. */
+html:not([data-sale-over]) .ss~main .st-hero{padding-top:6.25rem}
+@media(prefers-reduced-motion:reduce){.ss *,.ss-bar::before,.ss-bar::after{animation:none!important}}
+@media print{.ss{display:none}}

@@ -34,6 +34,8 @@ Plain, short sentences. Workflows are labelled illustrative/example; outcomes ar
 | `/studio/reality` | `components/Reality/*` (AR/VR/3D, dark) plus `Madfilms/Reels` |
 | `/api/videos` | `src/lib/vimeo.js`: Vimeo showcase. No longer used by any page |
 
+**On every page:** `components/SaleStrip.jsx` (root layout) is the slim sale strip under the menu. It follows `SALE` in `src/data/pricing.js` and hides itself after the last day. `components/PeopleAtWork.jsx` is the section with photos of people on `/` (before `CustomAI`) and `/madfilms` (after `Explain`). Its photos are stock (`src/data/photos.js`): never call the people our team, office or clients.
+
 ## Homepage sections, top to bottom
 
 All in `components/home3/Home3.jsx` unless noted. Copy is in `home3/data.js` or inline; styles in `home3/home3.css`.

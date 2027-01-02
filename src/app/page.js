@@ -4,6 +4,7 @@ import { HeroX, Cards, VideoBand, Automate, CustomAI, HowCustom, Packages, Studi
 import AgentWorkforce from "@/components/agents/AgentWorkforce";
 import { MadFilmsBand } from "@/components/home2/Sections2";
 import { Reels } from "@/components/Studio/Rails";
+import PeopleAtWork from "@/components/PeopleAtWork";
 import Footer from "@/components/home/Footer";
 import "@/components/home/home.css";
 import "@/components/home2/home2.css";
@@ -43,6 +44,7 @@ export default function Home() {
       <VideoBand />
       {/* Same Instagram reels slider as /madfilms; .st gives it the MAD Films styles. */}
       <div className="st st-home-reels"><Reels /></div>
+      <PeopleAtWork set="home" />
       <CustomAI />
       <AgentWorkforce />
       <Automate />

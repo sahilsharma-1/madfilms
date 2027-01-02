@@ -6,7 +6,8 @@
 
 export const rupees = (n) => `₹${n.toLocaleString("en-IN")}`;
 
-// The New Year sale. The poster and the sale prices switch off by themselves after `lastDay`, India time.
+// The New Year sale. The poster, the sale prices and the strip under the top menu (components/SaleStrip.jsx) switch off
+// by themselves after `lastDay`, India time.
 // To move the end, change `lastDay` here and nowhere else.
 // The poster says "at least" 40% off, because everything with its own `sale` price is cut by more.
 // A monthly plan booked by `lastDay` keeps its sale price for `months` months, then costs the regular price.
@@ -19,7 +20,8 @@ const day = (iso, plus = 0, year = false) => {
 export const SALE_UNTIL = day(SALE.lastDay);              // "Jan 15"
 export const SALE_UNTIL_FULL = day(SALE.lastDay, 0, true); // "Jan 15, 2027"
 export const REGULAR_FROM = day(SALE.lastDay, 1);         // "Jan 16"
-export const saleOn = (now = Date.now()) => now <= Date.parse(`${SALE.lastDay}T23:59:59.999+05:30`);
+export const SALE_END = Date.parse(`${SALE.lastDay}T23:59:59.999+05:30`);
+export const saleOn = (now = Date.now()) => now <= SALE_END;
 
 // Adds what the page shows today: `now` (the price to charge), `later` (the regular price, during the sale only),
 // `text` (the line under the name) and `msg` (the WhatsApp message, which names the plan and its price).

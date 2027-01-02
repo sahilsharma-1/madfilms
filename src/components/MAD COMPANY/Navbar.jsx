@@ -26,6 +26,8 @@ const SOLUTIONS = [
   { name: "Creative & Motion", line: "Motion, 3D, product films and creative technology.", href: "/#madfilms" },
   { name: "UGC & Content", line: "Creator content and stories for social channels.", href: "/#madfilms" },
 ];
+// The whole bar has to fit on one line from 1024px. Text and padding grow at 1280px (xl) and 1360px (85rem).
+const NAV_LINK = "whitespace-nowrap px-2 py-2 text-[13px] transition-colors xl:px-2.5 xl:text-sm min-[85rem]:px-4";
 const EASE = [0.21, 0.47, 0.32, 0.98];
 const DARK = { bar: "text-white", solid: "bg-[#05070b]/85", link: "text-white/75 hover:bg-white/10 hover:text-white", sub: "text-white/50", rule: "border-white/10", hover: "hover:bg-white/8", cta: "bg-white text-black hover:bg-[#dbeafe]", edge: "border-white/10" };
 const LIGHT = { bar: "text-[#0f0e14]", solid: "bg-[#f7f6f3]/85", link: "text-black/65 hover:bg-black/5 hover:text-black", sub: "text-black/50", rule: "border-black/10", hover: "hover:bg-black/5", cta: "bg-[#0f0e14] text-white hover:bg-[#1d4ed8]", edge: "border-black/10" };
@@ -67,7 +69,7 @@ export default function Navbar({ adaptive = false }) {
 
   const Trigger = ({ id, children }) => (
     <button onMouseEnter={() => setMenu(id)} onFocus={() => setMenu(id)} onClick={() => setMenu((m) => (m === id ? null : id))} aria-expanded={menu === id} aria-haspopup="true"
-      className={`flex items-center gap-1 rounded-full px-4 py-2 text-sm transition-colors ${T.link}`}>
+      className={`flex items-center gap-1 rounded-full ${NAV_LINK} ${T.link}`}>
       {children} <ChevronDown size={14} className={`transition-transform ${menu === id ? "rotate-180" : ""}`} />
     </button>
   );
@@ -84,15 +86,15 @@ export default function Navbar({ adaptive = false }) {
           <nav aria-label="Primary" className="hidden items-center gap-0.5 lg:flex">
             {LINKS.map((l) => (
               l.label === "Solutions" ? <Trigger key={l.label} id="what">{l.label}</Trigger> :
-                <Link key={l.label} href={l.href} onMouseEnter={() => setMenu(null)} className={`rounded-full px-4 py-2 text-sm transition-colors ${T.link}`}>{l.label}</Link>
+                <Link key={l.label} href={l.href} onMouseEnter={() => setMenu(null)} className={`rounded-full ${NAV_LINK} ${T.link}`}>{l.label}</Link>
             ))}
           </nav>
 
           <div className="hidden items-center gap-2 lg:flex">
             <SocialLinks size={15} className="mr-1 hidden items-center xl:flex" linkClass={`grid h-9 w-8 place-items-center rounded-full transition-colors ${T.link}`} />
-            <Link href="/madfilms" className="rounded-full border border-[#8f3dff] px-4 py-2 text-sm font-semibold tracking-wide text-[#8f3dff] transition-colors hover:bg-[#8f3dff] hover:text-white">MAD FILMS</Link>
-            {BOOKING_URL && <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" aria-label={`${BOOKING_LABEL} (opens in a new tab)`} className={`rounded-full px-3 py-2 text-sm font-medium transition-colors ${T.link}`}>Book a 15-min call</a>}
-            <Link href="/#contact" className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-colors ${T.cta}`}>
+            <Link href="/madfilms" className="rounded-full border border-[#8f3dff] whitespace-nowrap px-3 py-2 text-[13px] font-semibold tracking-wide text-[#8f3dff] xl:px-3.5 xl:text-sm min-[85rem]:px-4 transition-colors hover:bg-[#8f3dff] hover:text-white">MAD FILMS</Link>
+            {BOOKING_URL && <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" aria-label={`${BOOKING_LABEL} (opens in a new tab)`} className={`whitespace-nowrap rounded-full px-2 py-2 text-[13px] font-medium transition-colors xl:px-2.5 xl:text-sm min-[85rem]:px-3 ${T.link}`}>Book a 15-min call</a>}
+            <Link href="/#contact" className={`inline-flex items-center gap-2 whitespace-nowrap rounded-full px-4 py-2.5 text-[13px] font-medium xl:text-sm min-[85rem]:px-5 transition-colors ${T.cta}`}>
               Talk to MAD <span aria-hidden>→</span>
             </Link>
           </div>

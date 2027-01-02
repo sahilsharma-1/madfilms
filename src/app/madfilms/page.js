@@ -8,6 +8,7 @@ import { Social, Reels, Films, Edit } from "@/components/Studio/Rails";
 import { Work, Process } from "@/components/Studio/Showcase";
 import { Explain, Plans } from "@/components/Studio/Explain";
 import Enquiry from "@/components/Studio/Enquiry";
+import PeopleAtWork from "@/components/PeopleAtWork";
 import { SERVICES } from "@/data/services";
 import { SOCIAL_URLS } from "@/data/contact";
 import "@/components/home/home.css";
@@ -42,6 +43,7 @@ export default function MadfilmsPage() {
       <Reels />
       <Films />
       <Explain />
+      <PeopleAtWork set="films" />
       <Edit />
       <Motion />
       <Space />

@@ -1,6 +1,6 @@
-// Real photographs used across the site. All four are from Pexels under the Pexels License
-// (free for commercial use, no attribution required; the people shown must not be presented as
-// endorsing MAD or as MAD's team or clients). Credits are kept here and in the pull request anyway.
+// Real photographs used across the site. All are from Pexels under the Pexels License (free for commercial
+// use, no attribution required; the people shown must not be presented as endorsing MAD or as MAD's team,
+// office or clients). Credits are kept here and in the pull request anyway.
 //
 // To swap a photo: save your own file as /public/media/people/<key>.jpg and set `src` to that path.
 // Nothing else needs to change.
@@ -30,5 +30,26 @@ export const PHOTOS = {
     alt: "A worker in a hard hat and ear defenders standing inside a factory hall",
     credit: "Cemrecan Yurtman, Pexels",
     page: "https://www.pexels.com/photo/industrial-worker-in-safety-gear-at-factory-29988954/",
+  },
+  // The next four are stored in /public/media/people, cropped to 4:5.
+  sales: {
+    src: "/media/people/sales.jpg",
+    alt: "A person in a blue blazer smiling at a desk",
+    page: "https://www.pexels.com/photo/woman-inside-her-office-7580948/",
+  },
+  order: {
+    src: "/media/people/order.jpg",
+    alt: "A person in an orange T-shirt looking down at their work",
+    page: "https://www.pexels.com/photo/9474025/",
+  },
+  hr: {
+    src: "/media/people/hr.jpg",
+    alt: "A person laughing while writing in a notebook at a shared table",
+    page: "https://www.pexels.com/photo/4308091/",
+  },
+  acc: {
+    src: "/media/people/acc.jpg",
+    alt: "A person in a turban smiling at a laptop by a window",
+    page: "https://www.pexels.com/photo/4308091/",
   },
 };
