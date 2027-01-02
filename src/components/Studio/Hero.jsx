@@ -14,12 +14,11 @@ const FOCUS = [
   ["decks", "Decks", "& Design", "/media/6.jpg"],
 ];
 
-// The reel cuts between these. Add your own showreel by replacing the list with one { v: "/films/reel.mp4" } entry.
+// A 12 second silent loop. Phones get `sm`; `poster` shows first, and stays for people who ask for less motion.
+// With more than one entry (videos, or stills as { i, t }) the frame cuts between them.
+// The people in it are from stock photos and clips: never call them our team or clients.
 const REEL = [
-  { i: "/films/1210987416.webp", t: "Athletics Championships" },
-  { i: "/films/1215370497.webp", t: "Nestlé Talent Attraction" },
-  { i: "/films/1171502135.webp", t: "mCURA" },
-  { i: "/films/1215376081.webp", t: "Nestlé Connected Planning" },
+  { v: "/films/saas-loop.mp4", sm: "/films/saas-loop-small.mp4", poster: "/films/saas-loop.webp", t: "SaaS video sample" },
 ];
 const clamp = (n, a, b) => Math.min(b, Math.max(a, n));
 
@@ -35,7 +34,7 @@ export default function Hero() {
   const run = !paused && !still;
 
   useEffect(() => {
-    if (!run) return;
+    if (!run || REEL.length < 2) return;
     const t = setInterval(() => setN((v) => (v + 1) % REEL.length), 2100);
     return () => clearInterval(t);
   }, [run]);
@@ -71,7 +70,10 @@ export default function Hero() {
         <div className={`st-canvas ${held ? "is-held" : ""}`} style={{ width: `${w}%` }}>
           <div className="st-reel">
             {REEL.map((r, k) => r.v
-              ? <video key={r.v} ref={(el) => { vids.current[k] = el; }} src={r.v} poster={r.v.replace(".mp4", ".webp")} muted loop playsInline preload={k < 2 ? "auto" : "metadata"} data-on={k === n ? 1 : 0} aria-hidden />
+              ? <video key={r.v} ref={(el) => { vids.current[k] = el; }} poster={r.poster} muted loop playsInline preload="metadata" data-on={k === n ? 1 : 0} aria-hidden>
+                  {r.sm && <source src={r.sm} type="video/mp4" media="(max-width: 699px)" />}
+                  <source src={r.v} type="video/mp4" />
+                </video>
               /* eslint-disable-next-line @next/next/no-img-element */
               : <img key={r.i} src={r.i} alt="" data-on={k === n ? 1 : 0} fetchPriority={k === 0 ? "high" : "low"} />)}
             <span className="st-reel-tag">{REEL[n].t}</span>
