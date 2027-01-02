@@ -17,10 +17,8 @@ const FOCUS = [
 // The reel cuts between these. Add your own showreel by replacing the list with one { v: "/films/reel.mp4" } entry.
 const REEL = [
   { i: "/films/1210987416.webp", t: "Athletics Championships" },
-  { v: "/films/hills.mp4", t: "3D study" },
   { i: "/films/1215370497.webp", t: "Nestlé Talent Attraction" },
   { i: "/films/1171502135.webp", t: "mCURA" },
-  { v: "/films/human.mp4", t: "3D study" },
   { i: "/films/1215376081.webp", t: "Nestlé Connected Planning" },
 ];
 const clamp = (n, a, b) => Math.min(b, Math.max(a, n));
